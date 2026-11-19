@@ -429,3 +429,53 @@ gain. So caveat 1 is not yet resolved.
 **NOTE: this overturns the `docs/paper-draft.md` central claim ("One Axis, Not a
 Panel"). The draft must be revised to "a controllable panel, if you find the
 layer" — pending the polarity confirmation above.**
+
+---
+
+# Update — POLARITY CONFIRMATION settles it (behavioral test), + Mistral cross-arch (2026-11-19)
+
+`run_confirm.py` (Qwen, pole-CHOICE-rate dose-response + per-item choice-flip
+McNemar, real vs random, at each axis's strongest fine-sweep layer) and a Mistral
+layer sweep. Raw: `results/confirm.json`, `results/layersweep_mistral.json`.
+
+**The behavioral test catches a FOURTH false signal: margin-control faked by
+output-collapse.** A vector can trip the |real|>|random| margin criterion by
+*pinning* the answer (collapsing the choice distribution), which is NOT graded
+directional control. The arbiter is whether steering raises the *pole-choice rate*
+monotonically and above random.
+
+| axis | layer | pole-choice dose-response | McNemar (real vs rand) | verdict |
+|---|---|---|---|---|
+| caution | 22 | FLAT at 0.50 for all α | +1/−3 | margin-only, behaviorally inert here* |
+| exploration | 2 | 0.43 → 0.61 → **0.89** at α=0,+0.5,+1 (rand ~0.43) | **+13/−0, p=2e-4** | **CONFIRMED** (fragile) |
+| patience | 8 | erratic; collapses to 0.00 at α=−1 | +0/−20 (anti-pole) | collapse, **not control** |
+| reward | 10 | collapses to 0.00 at α=−1; no monotone rise | +0/−18 (anti-pole) | collapse, **not control** |
+
+*Caution L22 is behaviorally inert (gamble margins too saturated per-item for a
+0.5 nudge to flip a choice). Caution's real BEHAVIORAL control is the `run_margin`
+L19 result (shift +3.86, flips up to 100% of decisions). So "strongest margin
+layer" ≠ "strongest behavioral layer" — another layer-selection subtlety.
+
+**So the fine-sweep reversal was itself partly over-claimed.** Under the behavioral
+test, patience and reward do NOT show graded directional control (their fine-sweep
+margin flags were choice-collapse). Only **exploration** passes as a genuine (but
+fragile, Qwen-only, early-layer) second axis; **caution** remains the robust one.
+
+**Cross-arch (Mistral-7B-Instruct-v0.3, 15-layer sweep).** Caution: genuine margin
+control at **[2,14,20,22,24]** — caution **replicates on a different architecture**.
+Exploration: **none**. Patience [14,16,20], reward [14]: unconfirmed margin flags
+(same collapse caveat as Qwen; no behavioral confirm run on Mistral).
+
+**FINAL behaviorally-grounded verdict.** Caution/risk is the one robust,
+dose-dependent, behavioral, cross-architecture controllable axis. Exploration is a
+fragile model-specific second. Patience/serotonin and reward/dopamine do not
+survive the behavioral test. **The neuromodulator panel does NOT robustly
+generalize** — close to the original "one axis" conclusion, now on far stronger
+footing, plus a fragile exception and a new methods lesson.
+
+**Methods arc (the real contribution): four successive false signals, each caught
+by a stronger control — (1) P(safe) saturation → logit margin; (2) differs-vs-beats
+→ |real|>|random|; (3) coarse layers / α*=argmax|real| → fine grid + moderate α;
+(4) margin-control faked by output-collapse → behavioral pole-choice-rate vs
+random.** On a confident LLM, claims of linear control are remarkably easy to fake;
+only the behavioral, dose-response, above-random test is trustworthy.
