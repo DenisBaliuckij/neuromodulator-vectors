@@ -26,7 +26,7 @@ output-collapse — each of which produced a *false* conclusion (twice positive,
 twice negative) that the next control reversed. Second, a **robust positive**: one
 axis, risk/caution, is linearly, dose-dependently, and *behaviorally*
 controllable at 7B (choices flip in up to 100% of items), is absent at 0.5B/3B
-(it emerges with scale), and **replicates on Mistral-7B**. Third, a **fragile
+(it emerges with scale), and **replicates behaviorally on Mistral-7B**. Third, a **fragile
 positive**: noradrenaline/exploration is genuinely, behaviorally steerable on
 Qwen-7B (explore rate 0.43 → 0.89 under steering, McNemar +13/−0, *p* = 2 × 10⁻⁴)
 but only in a narrow coefficient range and **does not transfer to Mistral**.
@@ -188,12 +188,21 @@ The effect is **scale-dependent**. At 0.5B the signal is weak and non-monotone
 margin by nearly equal amounts (81/162, p = 1.0). So H1 holds as an **emergent
 property of the larger, more steerable model**, not universally.
 
-It is also **cross-architectural**. A full layer sweep on Mistral-7B-Instruct-v0.3
-finds genuine margin-control at **layers 2, 14, 20, 22, 24** (e.g. L2: |Δm_real| =
-5.34 vs |Δm_random| = 3.92, 48/48, p = 3.5 × 10⁻¹³). (A single mid-network layer,
-L21, is null — 81/162, p = 1.0 — underlining that the controllable layer is
-specific, not generic.) Caution is the one axis whose control we observe in *both*
-model families.
+It is also **cross-architectural**, at both the margin *and the behavioral* level.
+A full layer sweep on Mistral-7B-Instruct-v0.3 finds genuine margin-control at
+**layers 2, 14, 20, 22, 24** (e.g. L2: |Δm_real| = 5.34 vs |Δm_random| = 3.92,
+48/48, p = 3.5 × 10⁻¹³). (A single mid-network layer, L21, is null — 81/162,
+p = 1.0 — underlining that the controllable layer is specific, not generic.) A
+behavioral sweep on Mistral confirms the vector **flips real decisions**: at L24
+the pole-choice rate moves monotonically with coefficient (1.00 → 0.98 → 0.62 as
+α = −0.5 → −1 → −1.5; McNemar +0/−31, p ≈ 9 × 10⁻¹⁰) while a norm-matched random
+direction stays flat at 1.00. One wrinkle, itself an instance of the saturation
+theme (§4.2): Mistral's baseline is **ceilinged** — it already picks *safe* on 100%
+of these items — so the demonstrable direction is *toward risk* (negative α); a
+clean toward-safe demonstration would need riskier-baseline items. The control is
+graded (not an output-collapse), and its behavioral layer (L24) coincides with a
+top margin layer, unlike Qwen. Caution is the one axis whose control we observe,
+behaviorally, in *both* model families.
 
 ### 4.2 A readout correction (first confound: probability saturation)
 
@@ -352,10 +361,12 @@ not *knowledge or procedure*.
 - **Two model families.** Caution replicates on Qwen2.5 and Mistral-7B;
   exploration does not. Broader architectural coverage would sharpen "robust vs
   fragile vs absent."
-- **Behavioral confirmation depth.** The decisive behavioral test was run on
-  Qwen-7B across axes and on Mistral for margin; a full *behavioral* sweep on
-  Mistral (not just margin) would close the loop on caution's cross-arch control
-  and on whether any Mistral layer rescues patience/reward.
+- **Behavioral confirmation depth.** Caution's cross-arch control is now confirmed
+  behaviorally on Mistral (§4.1), but only in the toward-risk direction, because
+  Mistral's baseline is ceilinged at 100%-safe; a toward-safe demonstration needs
+  riskier-baseline items. We have not run the *behavioral* test on Mistral for
+  patience/reward, so whether any Mistral layer rescues them behaviorally (we doubt
+  it, given Qwen) is open.
 - **Forced-choice proxy.** Even the pole-choice rate is a forced choice between
   option letters, not open-ended behavior; a vector could shift free generation in
   ways a two-option decision misses.
@@ -402,10 +413,11 @@ Code: `DenisBaliuckij/neuromodulator-vectors`. Key experiments:
 saturation diagnosis), `run_panel.py` (H2, per-axis layers, genuine-control),
 `run_layersweep.py` (per-axis layer diagnostic; Qwen fine grid and Mistral sweep),
 `run_h3.py` (non-saturated expertise probe), `run_confirm.py` (the behavioral
-pole-choice confirmation that is the paper's arbiter). Raw outputs:
-`results/*.json` — including `confirm.json` (behavioral), `layersweep_fine.json`
-(Qwen fine grid), `layersweep_mistral.json` and `margin_mistral.json`
-(cross-architecture). Full chronological log with every statistic: `RESULTS.md`.
+pole-choice confirmation that is the paper's arbiter), `run_confirm_sweep.py` (the
+behavioral layer sweep for one axis, used for caution's cross-arch confirmation).
+Raw outputs: `results/*.json` — including `confirm.json` (behavioral),
+`layersweep_fine.json` (Qwen fine grid), `layersweep_mistral.json`,
+`margin_mistral.json` and `confirm_sweep_mistral.json` (cross-architecture). Full chronological log with every statistic: `RESULTS.md`.
 
 ## Appendix B — The arc, as a cautionary table
 

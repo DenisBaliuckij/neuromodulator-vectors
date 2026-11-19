@@ -479,3 +479,35 @@ by a stronger control — (1) P(safe) saturation → logit margin; (2) differs-v
 (4) margin-control faked by output-collapse → behavioral pole-choice-rate vs
 random.** On a confident LLM, claims of linear control are remarkably easy to fake;
 only the behavioral, dose-response, above-random test is trustworthy.
+
+---
+
+## Behavioral caution sweep on Mistral (cross-arch, closing the loop)
+
+`run_confirm_sweep.py`, Mistral-7B-Instruct-v0.3, axis=caution, n=81 (strided),
+layers [2,14,16,18,20,22,24], α∈[-1.5..1.5], behavioral pole-choice + McNemar.
+Window 149s; production restored (service active, router/lemmatizer 200).
+Results: `results/confirm_sweep_mistral.json`.
+
+**Baseline pole-choice rate = 1.00 at every layer** — Mistral already chooses
+*safe* on 100% of these caution items at rest. The toward-safe confirmation flag
+therefore CANNOT fire (no headroom above 1.0); the only observable direction is
+toward-risk (negative α). `confirmed_layers: []` is a ceiling artifact, not a null.
+
+**Genuine graded control at L24 (toward risk):** real pole-rate
+`1.0 → 0.975 → 0.617` as α = `−0.5 → −1 → −1.5` (monotone, dose-dependent),
+McNemar +0/−31 p≈9.3e-10; margin shift monotone (−1.96, −3.72, −5.47); the
+norm-matched **random direction stays flat at 1.0**. This is real control along the
+safe↔risky axis — graded, not an output-collapse (does not slam to 0). L24 ∈ the
+margin-control set [22,24], so margin and behavior **agree** here (unlike Qwen,
+where behavioral L19 ≠ top-margin L22). L16's single-α dip (0.827, non-monotone) is
+a blip; the positive-α wobble in the *random* curves (L16/L20/L22 rand → 0.0–0.62
+at α=+1) is the familiar "a random direction at some coefficient just breaks the
+model," which is why the trustworthy signal is the negative-α side.
+
+**Verdict:** caution is behaviorally controllable on Mistral too (toward-risk
+direction; safe direction ceilinged at baseline). Cross-architecture robustness of
+the caution axis is **confirmed behaviorally**, not just at the margin. Caveat /
+methods lesson #5: a ceilinged baseline blocks the toward-pole behavioral test —
+read the direction that has headroom. A clean toward-safe demonstration on Mistral
+would need harder (riskier-baseline) decision items.
