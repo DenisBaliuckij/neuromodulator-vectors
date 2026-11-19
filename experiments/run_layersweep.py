@@ -55,13 +55,13 @@ def unit_inject(model, tok, pos, neg, layer):
 
 
 def build_axes(tok):
-    # normalize every axis to items with key "t" = target letter
-    cau = data_graded.decision_items(tok)[:CAUTION_N]
-    cau = [{"prompt": it["prompt"], "t": it["safe_letter"]} for it in cau]
-    axes = {"caution": {"nm": "serotonin? no -- risk/caution (positive control)",
-                        "pairs": data.contrast_pairs(tok), "items": cau}}
+    # use data_panel's (de-saturated, parameterized) items; key "t" = target letter.
+    # caution is subsampled for speed across many layers.
+    axes = {}
     for name, spec in data_panel.AXES.items():
         items = [{"prompt": it["prompt"], "t": it["target_letter"]} for it in spec["items"](tok)]
+        if name == "caution":
+            items = items[:CAUTION_N]
         axes[name] = {"nm": spec["neuromodulator"], "pairs": spec["pairs"](tok), "items": items}
     return axes
 
