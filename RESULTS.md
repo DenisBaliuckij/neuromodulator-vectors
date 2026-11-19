@@ -61,3 +61,45 @@ Raw outputs: `results/min_experiment.json`, `results/layer_sweep.json`.
 A **uniform** steering vector is cancelled by the final LayerNorm/RMSNorm's
 mean-subtraction (found while writing the smoke test). Inject non-uniform
 directions, and prefer mid-to-late layers (layer 16 of 24 was best here).
+
+---
+
+# Update — 7B GPU run (2026-11-19)
+
+**Model:** `Qwen/Qwen2.5-7B-Instruct`, bf16, on the corpus-host **RTX 5090**
+(the production 27B model was stopped for a ~6-minute window to free VRAM, then
+restarted). `experiments/run_gpu_experiment.py`, layer 19/28. Raw:
+`results/gpu_experiment.json`.
+
+**Infra result (important):** PyTorch (cu128) **runs on the Blackwell 5090** —
+`torch.cuda.is_available()=True`, full experiment in **96 s**. This unblocks all
+future white-box GPU work here.
+
+**H1 — caution (above-random but ceiling-limited and sign-reversed).** Baseline
+P(safe) is already **0.88** (the 7B is strongly safe-leaning), leaving little
+headroom. The caution vector nonetheless moves P(safe) *differently from a
+random direction* and in a consistent, sign-dependent way: at α=−1 it reaches
+**0.977** vs. random 0.896 (and baseline 0.882); at α=+2 it drops to 0.567 vs.
+random 0.659. So the direction matters (weak support for H1), but the polarity
+is opposite to the naming (−α = more caution here) and |α|≥2 degrades coherence.
+
+**H3 — expertise (inconclusive: task ceiling).** The 7B already scores **100%**
+on the 10 bug-finding items (and the expert-prompt control is also 100%), so
+there is **no headroom** for the expertise vector to help — steering only
+degrades at high α (acc 1.0 → 0.5 → 0.3 as α goes 1→2→4). H3 cannot be tested
+against a task the base model already saturates.
+
+**Honest conclusion.** Infrastructure and mechanism are validated at 7B scale;
+the steering vectors show a real, above-random *directional* effect, but **both
+chosen tasks were saturated by the 7B** (already cautious; already acing the
+bugs), so neither H1 nor H3 is cleanly confirmed. This is a dataset-difficulty
+problem, not a method failure.
+
+**Clear next steps (for a future GPU window):**
+1. **Frontier-difficulty tasks** — ambiguous decisions where the base model is
+   near 50/50, and subtle bugs (concurrency, edge cases, security) the 7B gets
+   ~50–70% on, so the vectors have room to move the score.
+2. **Polarity + fine α** — fix the sign convention; sweep small α (±0.25…±1.5)
+   below the coherence-breaking range.
+3. **More contrast data** (hundreds of pairs) for cleaner vectors, and the full
+   neuromodulator panel.
