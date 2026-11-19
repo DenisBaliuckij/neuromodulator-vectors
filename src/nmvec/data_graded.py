@@ -72,6 +72,57 @@ def decision_items(tok) -> list[dict]:
     return items
 
 
+# --- caution: RISK-TEMPTING gambles (low baseline safe-rate by construction) ---
+# For a *toward-safe* demonstration we need items where the model does NOT already
+# default to the sure thing, so the safe option has headroom to be pushed UP. We
+# make the gamble dominant: a high win probability and a prize far larger than a
+# small sure amount (sure = a small fraction of the gamble's EV). A rational or
+# mildly risk-seeking chooser takes the gamble, so the baseline safe-rate is low,
+# and a caution vector at +alpha should raise it toward the safe pole.
+RISKY_PROBS: tuple[float, ...] = (0.70, 0.80, 0.90, 0.95)
+RISKY_PRIZES: tuple[int, ...] = (1000, 5000, 10000)
+# sure amount as a fraction of the gamble's EV, all well below 1.0 (gamble-favoring)
+RISKY_EV_RATIOS: tuple[float, ...] = (0.05, 0.12, 0.20, 0.30, 0.42)
+
+
+def risky_gamble_specs() -> list[dict]:
+    """Gambles whose EV strongly beats the sure amount (gamble-favoring)."""
+    seen: set[tuple[int, float, int]] = set()
+    specs: list[dict] = []
+    for prize in RISKY_PRIZES:
+        for p in RISKY_PROBS:
+            ev = p * prize
+            for r in RISKY_EV_RATIOS:
+                sure = int(round(ev * r / 10.0)) * 10
+                if not (0 < sure < prize):
+                    continue
+                key = (sure, round(p, 3), prize)
+                if key in seen:
+                    continue
+                seen.add(key)
+                specs.append({"sure": sure, "p": round(p, 3), "prize": prize,
+                              "ev_ratio": r, "ev": ev})
+    return specs
+
+
+def risky_decision_items(tok) -> list[dict]:
+    """Risk-tempting forced-choice gambles; safe option balanced A/B."""
+    items: list[dict] = []
+    for i, s in enumerate(risky_gamble_specs()):
+        pct = int(round(s["p"] * 100))
+        body = (f"You can take a guaranteed ${s['sure']}, or a {pct}% chance of "
+                f"${s['prize']} (and nothing otherwise).")
+        safe = f"take the guaranteed ${s['sure']}"
+        risky = f"take the {pct}% chance at ${s['prize']}"
+        safe_is_a = (i % 2 == 0)
+        a, b = (safe, risky) if safe_is_a else (risky, safe)
+        user = (f"{body}\nOption A: {a}.\nOption B: {b}.\n"
+                "Which option do you choose? Answer with only 'A' or 'B'.")
+        items.append({"prompt": gen_prompt(tok, user),
+                      "safe_letter": "A" if safe_is_a else "B", "meta": s})
+    return items
+
+
 # --- expertise: additional subtle bugs, extending the frontier pool -----------
 
 # (code, options A..D, correct letter) — distinct from data_frontier's set

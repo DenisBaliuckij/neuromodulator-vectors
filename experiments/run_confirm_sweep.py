@@ -31,7 +31,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from nmvec import data_panel                                 # noqa: E402
+from nmvec import data_graded, data_panel                    # noqa: E402
 from nmvec.extract import caa_vector, pooled_residual        # noqa: E402
 from nmvec.layers import num_layers                           # noqa: E402
 from nmvec.score import choice_logits_batch                   # noqa: E402
@@ -92,13 +92,21 @@ def main() -> int:
     layers = [int(x) for x in os.environ.get("NMVEC_LAYERS", DEFAULT_LAYERS).split(",")]
 
     spec = data_panel.AXES[AXIS]
-    pos, neg = spec["pairs"](tok)
-    items = spec["items"](tok)
+    pos, neg = spec["pairs"](tok)   # vector direction: unchanged
+    # NMVEC_ITEMS=risky swaps ONLY the eval items for risk-tempting gambles whose
+    # baseline safe-rate is low, giving headroom for a *toward-safe* demonstration.
+    item_source = os.environ.get("NMVEC_ITEMS", "")
+    if item_source == "risky" and AXIS == "caution":
+        items = [{"prompt": it["prompt"], "target_letter": it["safe_letter"]}
+                 for it in data_graded.risky_decision_items(tok)]
+    else:
+        items = spec["items"](tok)
     if N and N < len(items):
         items = items[::max(1, len(items) // N)][:N]   # strided (keeps A/B balance)
 
     res = {"model": MODEL, "axis": AXIS, "neuromodulator": spec["neuromodulator"],
-           "num_layers": nl, "layers": layers, "alphas": ALPHAS, "n": len(items),
+           "items": item_source or "default", "num_layers": nl, "layers": layers,
+           "alphas": ALPHAS, "n": len(items),
            "readout": "pole-choice-rate + McNemar (behavioral)", "by_layer": {}}
     print(f"{MODEL} layers={nl} | behavioral sweep axis={AXIS} n={len(items)} "
           f"layers={layers}", flush=True)
