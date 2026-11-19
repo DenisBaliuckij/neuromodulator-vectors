@@ -222,3 +222,39 @@ harder items or a weaker model where the correct-answer margin isn't pinned.
 **Bottom line.** The sufficiency claim's control half (H1) holds cleanly and with
 real statistical power at 7B scale; the fast-expertise half (H3) is untested, not
 refuted — blocked purely by task ceiling, with a clear path (harder bugs / 3B).
+
+---
+
+# Update — margin readout on Qwen2.5-3B: neither H1 nor H3 replicates (2026-11-19)
+
+Same `run_margin.py` on Qwen2.5-3B-Instruct (layer 24/36). Raw:
+`results/margin_3b.json`. Ran to test whether a weaker model gives the expertise
+task the headroom the 7B lacked.
+
+**H1 — caution: does NOT replicate on the 3B.** Baseline margin `m0 = +11.08`
+(the 3B is strongly safe-leaning). At *every* α, the caution vector and the
+random control both drive the margin **down by ~10** (toward risky) by nearly
+equal amounts — the per-α `real − random` separation is tiny and sign-flipping
+(+0.35, +1.14, −1.52, +0.41, +2.91, −0.42, …), and the per-item sign test at α*
+is **81/162, p = 1.00**. There is no regime where the caution direction beats a
+random direction. The 3B is simply **less cleanly steerable** at this layer:
+steering of any direction mostly degrades coherence.
+
+**H3 — expertise: still null on the 3B.** `m0 = +12.8` (lower than the 7B's 19.3
+but still confidently correct — not the headroom hoped for). Every steered shift
+is ≤ 0 (no α raises the correct-answer margin), the sign test is **17/34,
+p = 1.00**, and the expert prompt doesn't help (−1.18). H3 is unsupported here too.
+
+**Honest synthesis across 0.5B / 3B / 7B.** The clean, powered control result
+(H1) is **specific to the 7B** — it is absent at 0.5B (too weak) and at 3B (not
+cleanly steerable), and strong at 7B (p≈2×10⁻¹²). So low-dimensional CAA control
+appears to **emerge with scale/steerability**, not universally; "a cheap vector
+controls the disposition" is true for the capable model, not the small one — an
+honest and interesting caveat (loosely consistent with the brain-as-*capable*-LLM
+framing: cleaner controllable axes in the more capable system). H3 (the "cook" /
+fast-expertise transplant) is **not demonstrated on any model tested** — ceilinged
+on the 7B, null on the 3B. It is not refuted (the bug task may be the wrong probe,
+or the code-review vector the wrong direction), but there is no positive evidence
+for it yet. Next, if pursued: a non-saturated expertise probe (a domain the base
+model is genuinely mediocre at, measured by margin), and an H1 layer/α sweep on
+the 3B to check whether *any* layer is cleanly steerable there.
