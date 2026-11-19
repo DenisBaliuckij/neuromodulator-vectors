@@ -26,7 +26,8 @@ output-collapse — each of which produced a *false* conclusion (twice positive,
 twice negative) that the next control reversed. Second, a **robust positive**: one
 axis, risk/caution, is linearly, dose-dependently, and *behaviorally*
 controllable at 7B (choices flip in up to 100% of items), is absent at 0.5B/3B
-(it emerges with scale), and **replicates behaviorally on Mistral-7B**. Third, a **fragile
+(it emerges with scale), and **replicates behaviorally on Mistral-7B** (toward
+risk; the toward-safe direction is Qwen-specific). Third, a **fragile
 positive**: noradrenaline/exploration is genuinely, behaviorally steerable on
 Qwen-7B (explore rate 0.43 → 0.89 under steering, McNemar +13/−0, *p* = 2 × 10⁻⁴)
 but only in a narrow coefficient range and **does not transfer to Mistral**.
@@ -196,13 +197,21 @@ p = 1.0 — underlining that the controllable layer is specific, not generic.) A
 behavioral sweep on Mistral confirms the vector **flips real decisions**: at L24
 the pole-choice rate moves monotonically with coefficient (1.00 → 0.98 → 0.62 as
 α = −0.5 → −1 → −1.5; McNemar +0/−31, p ≈ 9 × 10⁻¹⁰) while a norm-matched random
-direction stays flat at 1.00. One wrinkle, itself an instance of the saturation
+direction stays flat at 1.00. Two wrinkles. First, an instance of the saturation
 theme (§4.2): Mistral's baseline is **ceilinged** — it already picks *safe* on 100%
-of these items — so the demonstrable direction is *toward risk* (negative α); a
-clean toward-safe demonstration would need riskier-baseline items. The control is
-graded (not an output-collapse), and its behavioral layer (L24) coincides with a
-top margin layer, unlike Qwen. Caution is the one axis whose control we observe,
-behaviorally, in *both* model families.
+of these items — so on them the only observable direction is *toward risk*
+(negative α). Second, and more interesting: re-running on **risk-tempting** items
+that de-ceiling the baseline (safe-rate 1.00 → 0.45, n = 60) gives a clear headroom
+to push *toward safe*, **and the vector does not take it** — at +α the safe-rate
+barely moves off baseline (≈ 0.50, like random) at every layer, while the
+toward-risk control reappears strong and graded at L24 (0.45 → 0.00 as α → −1.5,
+McNemar +0/−27). So Mistral's caution vector is **directionally one-sided**: graded
+behavioral control toward risk, but inert toward safe even with headroom. The
+control is graded (not an output-collapse), and its behavioral layer (L24)
+coincides with a top margin layer, unlike Qwen. Caution is thus the one axis whose
+behavioral control we observe in *both* model families — with the caveat that the
+cross-model replication is one-directional on Mistral (risk-ward); the "add caution
+→ safer" direction is a Qwen property that does not transfer.
 
 ### 4.2 A readout correction (first confound: probability saturation)
 
@@ -361,12 +370,13 @@ not *knowledge or procedure*.
 - **Two model families.** Caution replicates on Qwen2.5 and Mistral-7B;
   exploration does not. Broader architectural coverage would sharpen "robust vs
   fragile vs absent."
-- **Behavioral confirmation depth.** Caution's cross-arch control is now confirmed
-  behaviorally on Mistral (§4.1), but only in the toward-risk direction, because
-  Mistral's baseline is ceilinged at 100%-safe; a toward-safe demonstration needs
-  riskier-baseline items. We have not run the *behavioral* test on Mistral for
-  patience/reward, so whether any Mistral layer rescues them behaviorally (we doubt
-  it, given Qwen) is open.
+- **Directional asymmetry on Mistral.** Caution's cross-arch behavioral control is
+  confirmed, but one-sided: graded toward risk, inert toward safe even on
+  risk-tempting items with headroom (§4.1). Why the "add caution" direction fails on
+  Mistral while it works on Qwen — vector orientation, a representational ceiling on
+  caution, or evidence-amplification that can only ride the economic gradient toward
+  risk — is unresolved and mechanistically interesting. We also have not run the
+  *behavioral* test on Mistral for patience/reward (we expect null, given Qwen).
 - **Forced-choice proxy.** Even the pole-choice rate is a forced choice between
   option letters, not open-ended behavior; a vector could shift free generation in
   ways a two-option decision misses.
@@ -417,7 +427,9 @@ pole-choice confirmation that is the paper's arbiter), `run_confirm_sweep.py` (t
 behavioral layer sweep for one axis, used for caution's cross-arch confirmation).
 Raw outputs: `results/*.json` — including `confirm.json` (behavioral),
 `layersweep_fine.json` (Qwen fine grid), `layersweep_mistral.json`,
-`margin_mistral.json` and `confirm_sweep_mistral.json` (cross-architecture). Full chronological log with every statistic: `RESULTS.md`.
+`margin_mistral.json`, `confirm_sweep_mistral.json` and
+`confirm_sweep_mistral_safe.json` (cross-architecture; the latter the risk-tempting
+toward-safe probe). Full chronological log with every statistic: `RESULTS.md`.
 
 ## Appendix B — The arc, as a cautionary table
 

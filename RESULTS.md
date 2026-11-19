@@ -511,3 +511,26 @@ the caution axis is **confirmed behaviorally**, not just at the margin. Caveat /
 methods lesson #5: a ceilinged baseline blocks the toward-pole behavioral test —
 read the direction that has headroom. A clean toward-safe demonstration on Mistral
 would need harder (riskier-baseline) decision items.
+
+### Toward-safe demonstration with risk-tempting items (the asymmetry)
+
+`run_confirm_sweep.py NMVEC_ITEMS=risky`, Mistral-7B, caution, n=60 risk-tempting
+gambles (high win-prob/high-prize vs a small sure amount), layers [14,18,20,22,24].
+Window 133s; production restored. Results: `results/confirm_sweep_mistral_safe.json`.
+
+The risky items **de-ceiling the baseline**: safe-rate drops from 1.00 → **0.45**
+(Mistral now takes the gamble 55% of the time), so there IS headroom to push up
+toward safe. **But the toward-safe push does not happen.** At every layer the real
+safe-rate at +α barely moves off baseline (0.45 → ~0.50, same as the random
+direction). Meanwhile the **toward-risk** control reappears, strong and graded, at
+L24: real safe-rate `0.45 → 0.42 → 0.32 → 0.00` as α = `0 → −0.5 → −1 → −1.5`
+(monotone), McNemar +0/−27 p≈1.5e-8, random flat at 0.50.
+
+**Finding: on Mistral the caution vector is DIRECTIONALLY ONE-SIDED** — clean graded
+behavioral control toward *risk*, but **inert toward safe even with headroom**. This
+resolves the earlier ceiling caveat: it was not merely the 100%-safe ceiling; the
+safe direction genuinely does not transfer to Mistral. So caution replicates
+behaviorally cross-architecture only in the risk-ward direction; the arguably more
+useful "add caution → safer" direction is a Qwen property that does not generalize
+to Mistral. (L24 is again THE Mistral behavioral layer; L14/18/20/22 are weak both
+ways.)
