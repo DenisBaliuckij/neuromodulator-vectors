@@ -4,7 +4,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from nmvec.extract import caa_vector, pooled_residual
 from nmvec.layers import hidden_size, num_layers
-from nmvec.score import choice_logits, choice_probs
+from nmvec.score import choice_logits, choice_logits_batch, choice_probs
 
 MODEL = "sshleifer/tiny-gpt2"
 
@@ -69,3 +69,16 @@ def test_choice_logits_softmax_reproduces_probs():
     assert abs(za - pr["A"]) < 1e-5
     # the logit is a raw score, not a probability: it need not lie in [0,1]
     assert isinstance(lg["A"], float)
+
+
+def test_choice_logits_batch_matches_single():
+    tok, model = _load()                      # _load sets pad_token + right padding
+    prompts = ["Answer A or B:",
+               "Here is a much longer prompt with more tokens. Answer A or B:",
+               "Mid length question here. Answer A or B:"]
+    batched = choice_logits_batch(model, tok, prompts, ("A", "B"))
+    assert len(batched) == len(prompts)
+    for p, bd in zip(prompts, batched):
+        sd = choice_logits(model, tok, p, ("A", "B"))   # one-at-a-time reference
+        assert abs(bd["A"] - sd["A"]) < 1e-3
+        assert abs(bd["B"] - sd["B"]) < 1e-3

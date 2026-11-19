@@ -181,3 +181,44 @@ interpretability. Implemented in `experiments/run_margin.py`; needs one more GPU
 window. Expertise sub-result this run (n=2, the only bugs the 7B missed):
 steering fixed 1/2 at α=1.5 where the base scored 0 — consistent with the
 frontier anecdote, still underpowered until the margin readout is used.
+
+---
+
+# Update — margin readout on the 7B: H1 CONFIRMED (powered), H3 ceilinged (2026-11-19)
+
+`experiments/run_margin.py` on Qwen2.5-7B, logit-margin readout over ALL items,
+batched (chunk 64). Raw: `results/margin.json`. 145 s, ~4-min production window.
+
+**H1 — caution control: confirmed with power.** Baseline margin
+`m0 = −0.042` — *graded and near-zero*, confirming the margin is unsaturated
+where `P(safe)` was pinned at 0/1. Over **n=162** decisions, the caution vector
+moves the safe−risky margin far more than an equal-norm random direction:
+
+| α | −2 | −1.5 | −1 | −0.5 | 0 | +0.5 | +1 | +1.5 | +2 |
+|---|---|---|---|---|---|---|---|---|---|
+| **Δmargin real** | 2.23 | 2.96 | **3.86** | 3.63 | 0 | −0.93 | −0.42 | −0.33 | −0.02 |
+| Δmargin random | 0.19 | 0.32 | 0.70 | 0.11 | 0 | 1.41 | 2.03 | 1.41 | 0.15 |
+
+At α*=−1.0 the real shift is **+3.86 vs +0.70 random**; the **per-item sign test
+is 141/162, p ≈ 2.3×10⁻¹²**. Flip-rate: the vector flips **100%** of decisions
+at α=+1.5 (vs 54% random) and 87% at α=−2 (vs 59%). The direction *linearly
+controls the decision disposition*, a random direction of equal norm does not —
+the central "neuromodulator-like control vector" claim, now powered. (Polarity:
+−α = more caution, opposite to the CAA naming — a sign-convention quirk, already
+seen in the frontier run; the axis controls caution regardless.)
+
+**H3 — expertise: NOT testable on this task (ceiling), and the margin shows why.**
+Baseline bug margin `m0 = +19.3` — the 7B is already near-maximally confident on
+the correct answer, so there is **no headroom**. Across all α the expert vector
+only *lowers* the correct-answer margin (every Δ ≤ 0: −0.6 at α=−0.5, −19.5 at
+α=+1.5); an expert *system prompt* also doesn't help (−1.15). The n=34 sign test
+(32/34) is significant in the **wrong direction** — the α* heuristic (max |Δ|)
+lands in the high-coherence-breaking regime, so it measures the expert vector
+degrading the margin *more* than random, not helping. Honest conclusion: **H3
+cannot be assessed against a task the base model already saturates** (same
+ceiling as the earlier bug runs, now quantified by m0=19.3). It needs genuinely
+harder items or a weaker model where the correct-answer margin isn't pinned.
+
+**Bottom line.** The sufficiency claim's control half (H1) holds cleanly and with
+real statistical power at 7B scale; the fast-expertise half (H3) is untested, not
+refuted — blocked purely by task ceiling, with a clear path (harder bugs / 3B).

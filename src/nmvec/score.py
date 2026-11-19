@@ -49,6 +49,25 @@ def choice_logits(model, tok, prompt: str, letters: tuple[str, ...] = ("A", "B")
     return {l: float(logits[ids[l]]) for l in letters}
 
 
+def choice_logits_batch(model, tok, prompts: list[str], letters: tuple[str, ...] = ("A", "B"),
+                        steer: dict[int, torch.Tensor] | None = None, coeff: float = 0.0,
+                        device: str = "cpu") -> list[dict[str, float]]:
+    """Raw option-letter logits for many prompts in a single forward pass.
+
+    Needs right padding (set on the tokenizer). For each row we read the logits
+    at the last real token (attention-mask length - 1); causal masking makes that
+    identical to scoring the prompt alone, but ~100x fewer forward passes. Returns
+    one {letter: logit} dict per prompt, in order."""
+    enc = tok(prompts, return_tensors="pt", padding=True).to(device)
+    ids = _letter_token_ids(tok, letters)
+    ctx = Steerer(model, steer, coeff) if steer else _Null()
+    with torch.no_grad(), ctx:
+        out = model(**enc).logits                      # [B, T, V]
+    last = enc["attention_mask"].sum(1) - 1            # last real token per row
+    rows = out[torch.arange(out.shape[0]), last, :]    # [B, V]
+    return [{l: float(rows[b, ids[l]]) for l in letters} for b in range(rows.shape[0])]
+
+
 def choice_probs(model, tok, prompt: str, letters: tuple[str, ...] = ("A", "B"),
                  steer: dict[int, torch.Tensor] | None = None, coeff: float = 0.0,
                  device: str = "cpu") -> dict[str, float]:

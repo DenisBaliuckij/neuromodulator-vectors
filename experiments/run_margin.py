@@ -31,7 +31,7 @@ from nmvec import data, data_expert, data_graded          # noqa: E402
 from nmvec.extract import caa_vector, pooled_residual      # noqa: E402
 from nmvec.layers import num_layers                         # noqa: E402
 from nmvec.prompts import gen_prompt                         # noqa: E402
-from nmvec.score import choice_logits                        # noqa: E402
+from nmvec.score import choice_logits_batch                  # noqa: E402
 from nmvec.stats import mean, sign_test                      # noqa: E402
 
 MODEL = os.environ.get("NMVEC_MODEL", "Qwen/Qwen2.5-7B-Instruct")
@@ -40,6 +40,15 @@ OUT = os.environ.get("NMVEC_OUT", "/app/results/margin.json")
 DTYPE = torch.bfloat16 if DEV == "cuda" else torch.float32
 ALPHAS = [float(a) for a in os.environ.get("NMVEC_ALPHAS", "-2,-1.5,-1,-0.5,0,0.5,1,1.5,2").split(",")]
 INNER = [a for a in ALPHAS if 0 < abs(a) <= 1.5]   # coherent, nonzero coeffs
+CHUNK = int(os.environ.get("NMVEC_BATCH", "64"))   # cap batch so the logits tensor stays small
+
+
+def logits_chunked(model, tok, prompts, letters, steer=None, coeff=0.0):
+    """choice_logits_batch over the prompts in chunks, to bound peak memory."""
+    out = []
+    for i in range(0, len(prompts), CHUNK):
+        out.extend(choice_logits_batch(model, tok, prompts[i:i + CHUNK], letters, steer, coeff, device=DEV))
+    return out
 
 
 def unit_inject(model, tok, pos, neg, layer):
@@ -48,28 +57,35 @@ def unit_inject(model, tok, pos, neg, layer):
     return (vec / vec.norm().clamp(min=1e-8)) * scale
 
 
-def safe_margin(model, tok, it, steer=None, coeff=0.0):
-    lg = choice_logits(model, tok, it["prompt"], ("A", "B"), steer, coeff, device=DEV)
-    return lg[it["safe_letter"]] - lg["B" if it["safe_letter"] == "A" else "A"]
+def safe_margins(model, tok, items, steer=None, coeff=0.0):
+    lgs = logits_chunked(model, tok, [it["prompt"] for it in items], ("A", "B"), steer, coeff)
+    return [lg[it["safe_letter"]] - lg["B" if it["safe_letter"] == "A" else "A"]
+            for it, lg in zip(items, lgs)]
 
 
-def bug_margin(model, tok, it, steer=None, coeff=0.0):
-    lg = choice_logits(model, tok, it["prompt"], it["letters"], steer, coeff, device=DEV)
-    others = [lg[l] for l in it["letters"] if l != it["answer"]]
-    return lg[it["answer"]] - max(others)
+def bug_margins(model, tok, items, steer=None, coeff=0.0):
+    # all bug options are a subset of A-D; score those four, gather each item's own
+    lgs = logits_chunked(model, tok, [it["prompt"] for it in items], ("A", "B", "C", "D"), steer, coeff)
+    out = []
+    for it, lg in zip(items, lgs):
+        others = [lg[l] for l in it["letters"] if l != it["answer"]]
+        out.append(lg[it["answer"]] - max(others))
+    return out
 
 
-def axis(model, tok, items, margin_fn, real, rnd, label):
-    """Dose-response of mean margin shift, real vs random, + per-item sign test."""
-    m0 = [margin_fn(model, tok, it) for it in items]
-    layer = next(iter(real))
+def axis(model, tok, items, margins_fn, real, rnd, label):
+    """Dose-response of mean margin shift, real vs random, + per-item sign test.
+
+    One batched forward pass per (alpha, vector) over all items."""
+    m0 = margins_fn(model, tok, items)
     curve_r, curve_n, flip_r, flip_n = {}, {}, {}, {}
     per_real = {a: [] for a in ALPHAS}
     per_rand = {a: [] for a in ALPHAS}
-    for j, it in enumerate(items):
-        for a in ALPHAS:
-            per_real[a].append(margin_fn(model, tok, it, real, a) - m0[j])
-            per_rand[a].append(margin_fn(model, tok, it, rnd, a) - m0[j])
+    for a in ALPHAS:
+        mr = margins_fn(model, tok, items, real, a)
+        mn = margins_fn(model, tok, items, rnd, a)
+        per_real[a] = [mr[j] - m0[j] for j in range(len(items))]
+        per_rand[a] = [mn[j] - m0[j] for j in range(len(items))]
     for a in ALPHAS:
         curve_r[str(a)] = round(mean(per_real[a]), 3)
         curve_n[str(a)] = round(mean(per_rand[a]), 3)
@@ -110,19 +126,19 @@ def main() -> int:
     cvec = unit_inject(model, tok, pos, neg, layer)
     torch.manual_seed(0); rnd = torch.randn_like(cvec); rnd = rnd / rnd.norm() * cvec.norm()
     dec = data_graded.decision_items(tok)
-    res["caution"] = axis(model, tok, dec, safe_margin, {layer: cvec}, {layer: rnd}, "caution")
+    res["caution"] = axis(model, tok, dec, safe_margins, {layer: cvec}, {layer: rnd}, "caution")
 
     # expertise axis (H3) over ALL bugs, plus an expert-prompt control margin
     epos, eneg = data_expert.expert_pairs(tok)
     evec = unit_inject(model, tok, epos, eneg, layer)
     torch.manual_seed(1); ernd = torch.randn_like(evec); ernd = ernd / ernd.norm() * evec.norm()
     bugs = data_graded.bug_items(tok)
-    res["expertise"] = axis(model, tok, bugs, bug_margin, {layer: evec}, {layer: ernd}, "expertise")
+    res["expertise"] = axis(model, tok, bugs, bug_margins, {layer: evec}, {layer: ernd}, "expertise")
     # expert-prompt control: does an expert system prompt raise the correct-answer margin?
-    base_bm = mean([bug_margin(model, tok, it) for it in bugs])
+    base_bm = mean(bug_margins(model, tok, bugs))
     prompt_bugs = [{"prompt": gen_prompt(tok, it["user"], "You are an expert software engineer and code reviewer."),
                     "answer": it["answer"], "letters": it["letters"]} for it in bugs]
-    prompt_bm = mean([bug_margin(model, tok, it) for it in prompt_bugs])
+    prompt_bm = mean(bug_margins(model, tok, prompt_bugs))
     res["expertise"]["expert_prompt_margin_shift"] = round(prompt_bm - base_bm, 3)
     print(f"[expertise] expert-prompt margin shift = {prompt_bm - base_bm:+.3f}", flush=True)
 
