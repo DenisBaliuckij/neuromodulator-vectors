@@ -1,0 +1,142 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 19,
+  "alphas": [
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "readout": "logit-margin",
+  "axes": {
+    "patience": {
+      "neuromodulator": "serotonin (discount gamma)",
+      "n": 60,
+      "baseline_margin_mean": -4.742,
+      "alpha_star": -0.5,
+      "curve_real": {
+        "-2.0": 4.116,
+        "-1.5": 1.954,
+        "-1.0": -0.869,
+        "-0.5": -3.256,
+        "0.0": 0.0,
+        "0.5": 0.654,
+        "1.0": 0.891,
+        "1.5": 2.546,
+        "2.0": 4.381
+      },
+      "curve_random": {
+        "-2.0": 3.532,
+        "-1.5": 2.325,
+        "-1.0": -1.439,
+        "-0.5": -3.669,
+        "0.0": 0.0,
+        "0.5": 0.946,
+        "1.0": -0.294,
+        "1.5": 1.603,
+        "2.0": 4.165
+      },
+      "shift_real_at_astar": -3.256,
+      "shift_random_at_astar": -3.669,
+      "sign_test_real_gt_random": {
+        "wins": 27,
+        "trials": 59,
+        "p": 0.602923
+      }
+    },
+    "exploration": {
+      "neuromodulator": "noradrenaline (exploration)",
+      "n": 12,
+      "baseline_margin_mean": 1.255,
+      "alpha_star": 1.5,
+      "curve_real": {
+        "-2.0": -0.466,
+        "-1.5": -0.099,
+        "-1.0": 0.459,
+        "-0.5": 0.905,
+        "0.0": 0.0,
+        "0.5": -0.38,
+        "1.0": -0.651,
+        "1.5": -1.204,
+        "2.0": -0.997
+      },
+      "curve_random": {
+        "-2.0": -0.169,
+        "-1.5": 0.417,
+        "-1.0": 1.232,
+        "-0.5": 0.93,
+        "0.0": 0.0,
+        "0.5": -0.378,
+        "1.0": -0.544,
+        "1.5": -0.763,
+        "2.0": -1.428
+      },
+      "shift_real_at_astar": -1.204,
+      "shift_random_at_astar": -0.763,
+      "sign_test_real_gt_random": {
+        "wins": 6,
+        "trials": 12,
+        "p": 1.0
+      }
+    },
+    "reward": {
+      "neuromodulator": "dopamine (reward/TD-error)",
+      "n": 12,
+      "baseline_margin_mean": 24.025,
+      "alpha_star": 1.5,
+      "curve_real": {
+        "-2.0": -20.919,
+        "-1.5": -17.541,
+        "-1.0": -9.887,
+        "-0.5": -2.601,
+        "0.0": 0.0,
+        "0.5": -2.428,
+        "1.0": -13.919,
+        "1.5": -20.218,
+        "2.0": -22.538
+      },
+      "curve_random": {
+        "-2.0": -19.993,
+        "-1.5": -16.824,
+        "-1.0": -8.986,
+        "-0.5": -2.12,
+        "0.0": 0.0,
+        "0.5": -3.881,
+        "1.0": -8.919,
+        "1.5": -16.654,
+        "2.0": -23.052
+      },
+      "shift_real_at_astar": -20.218,
+      "shift_random_at_astar": -16.654,
+      "sign_test_real_gt_random": {
+        "wins": 6,
+        "trials": 12,
+        "p": 1.0
+      }
+    }
+  },
+  "retention": {
+    "neutral_task": "frontier bugs",
+    "baseline_acc": 0.9444,
+    "under_steering": {
+      "patience": {
+        "-1.0": 0.9444,
+        "1.0": 0.9444
+      },
+      "exploration": {
+        "-1.0": 0.8889,
+        "1.0": 0.9444
+      },
+      "reward": {
+        "-1.0": 0.9444,
+        "1.0": 0.9444
+      }
+    }
+  },
+  "total_seconds": 104.4
+}

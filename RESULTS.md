@@ -258,3 +258,43 @@ or the code-review vector the wrong direction), but there is no positive evidenc
 for it yet. Next, if pursued: a non-saturated expertise probe (a domain the base
 model is genuinely mediocre at, measured by margin), and an H1 layer/α sweep on
 the 3B to check whether *any* layer is cleanly steerable there.
+
+---
+
+# Update — neuromodulator panel (H2) + retention (H5) on the 7B (2026-11-19)
+
+`experiments/run_panel.py` on Qwen2.5-7B, logit-margin readout. Raw:
+`results/panel.json`. 104 s window.
+
+**H2 — the panel does NOT generalize; only the caution axis (H1) replicated.**
+For each axis, the CAA vector's margin shift toward the target pole was compared
+to an equal-norm random control, per item (sign test):
+
+| axis (neuromodulator) | n | m0 | real shift @α* | random | sign test |
+|---|---|---|---|---|---|
+| patience (serotonin / γ) | 60 | −4.74 | −3.26 | −3.67 | 27/59, **p=0.60** |
+| exploration (noradrenaline) | 12 | 1.26 | −1.20 | −0.76 | 6/12, p=1.0 |
+| reward (dopamine / TD) | 12 | 24.0 | −20.2 | −16.7 | 6/12, p=1.0 |
+
+The real and random dose-response curves **overlap on every axis** — the vectors
+move the margin, but no more than a random direction. Patience is the decisive
+null: n=60, graded baseline (no ceiling), overlapping curves, p=0.60.
+Exploration/reward are additionally underpowered (n=12) and reward is ceilinged
+(m0=24). **None reproduce the caution result (H1, p≈2×10⁻¹²).**
+
+**H5 — capability retention holds.** Neutral frontier-bug accuracy stays
+0.89–0.94 under every axis's vector at α=±1 (baseline 0.94): steering does not
+destroy general capability. (Caveat: these panel vectors have little effect, so
+this is a weak retention test; the caution vector is the one worth retention-testing.)
+
+**Honest synthesis.** The powered control effect is **axis-specific to
+caution/risk**, not a general property of "neuromodulator-like" directions. Two
+live explanations, not yet distinguished: (a) caution/risk is an unusually
+salient linear direction in the model while patience/exploration/reward are not
+cleanly linearly steerable at layer 19; (b) methodological — the panel's contrast
+pairs (10 each) are weaker/noisier than caution's, and exploration/reward have
+too few decision items (n=12) to detect anything. Distinguishing them is the next
+step: sharpen + enlarge the contrast sets, parameterize exploration/reward
+decisions for power (as patience/gambles were), and layer-sweep each axis. Until
+then, the defensible claim is narrow: **one cleanly-controllable axis (caution)
+at 7B scale**, not a controllable panel.
