@@ -341,3 +341,43 @@ layer-dependent (caution + dopamine yes, serotonin no, noradrenaline maybe) —
 the real, nuanced result. H3 cook: not supported. H5 retention: holds. Next to
 tighten H2: parameterize exploration/reward for power and re-run each at ITS best
 layer; a finer layer grid; non-saturated reward items.
+
+---
+
+# Update — H2 TIGHTENED (per-axis best layer, parameterized, de-saturated), 7B (2026-11-19)
+
+`run_panel.py` with each axis at its own sweep-best layer, exploration/reward
+now parameterized (bandit / reward-vs-cost), proper genuine_control criterion
+(|real|>1.3|random| AND p<0.05). Raw: `results/panel_tight.json`.
+
+| axis | layer | n | m0 | |real| @α* | |rand| | sign test | control? |
+|---|---|---|---|---|---|---|---|
+| **caution** (control) | 22 | 162 | −0.04 | **0.53** | 0.23 | **156/160, p=1.6e-12** | ✅ |
+| patience (serotonin) | 10 | 60 | −4.74 | 4.64 | 4.72 | 30/60, p=1.0 | ❌ |
+| exploration (noradrenaline) | 18 | 28 | 1.71 | 4.82 | 1.82 | 14/28, p=1.0 | ❌ |
+| reward (dopamine) | 22 | 24 | **5.37** | 4.33 | 3.15 | 12/24, p=1.0 | ❌ |
+
+**This overturns the layer-sweep's apparent reward signal — it was a saturation
+artifact.** The sweep saw reward "control" (12/12, p=5e-4) on the OLD hand-written
+items whose margin was pinned at m0=+24; a strong vector collapsing a saturated
+margin consistently looks like control. The parameterized reward-vs-cost items
+**de-saturate it (m0 24 → 5.4)**, and then reward shows NO per-item-consistent
+above-random control (12/24 = chance). Exploration's larger mean |real| is
+likewise not backed per-item (14/28 = chance). Patience is null as before.
+
+**Clean verdict: only CAUTION/risk is genuinely, reliably linearly controllable
+on this 7B** (156/160, p≈1.6e-12, at L22; the big L19 run agreed). The original
+"caution is special" was right; the intermediate "panel partially generalizes"
+was itself an artifact (saturated margin + a differs-vs-beats metric). Under full
+controls — own layer, powered n, de-saturated items, |real|>|random| — **H2 does
+NOT generalize.**
+
+Honest caveat: null at each axis's best-of-6-layers does not prove
+uncontrollable at EVERY layer; a finer sweep could still find something. But with
+best layers + power + de-saturation, there is no evidence of clean control for
+serotonin/noradrenaline/dopamine and strong evidence for caution.
+(Retention aside: the exploration vector at α=+1 collapsed neutral accuracy to 0
+-- that vector breaks the model at high α; caution/patience/reward retained.)
+
+**Scientific arc (worth keeping): flat-L19 null -> sweep "reward!" -> tightened
+"only caution". Each stage removed a confound; the last is the trustworthy one.**
