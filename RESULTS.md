@@ -141,3 +141,43 @@ chance of $Y") swept around the indifference point `X ≈ p·Y`, which yields ma
 decisions whose base P(safe) lands in the band by construction; and a larger,
 more varied bug pool (or a 3B model, where more items are frontier). Then the
 clean n=1 signals above can be tested for significance.
+
+---
+
+# Update — graded pool on the 7B: the measurement was the problem (2026-11-19)
+
+`experiments/run_graded.py` with 162 gambles swept densely around the
+indifference point `X = p*Y`, on Qwen2.5-7B. Raw: `results/graded.json`.
+**Result: 0 of 162 decisions landed in the [0.30,0.70] band.** The base
+`P(safe)` histogram is a clean split — **81 items at 0.0–0.1 and 81 at 0.9–1.0,
+nothing in between** — and that 81/81 is exactly the A/B balance of the pool.
+
+**Diagnosis (important, and it falsifies the design assumption).** Two effects,
+both fatal to forced-choice `P(safe)` as a graded readout:
+1. **Saturation.** A confident instruction-tuned model, told to "answer A or B,"
+   commits — the softmax collapses onto one letter with ~0 entropy, *regardless*
+   of how close the gamble is to indifference. Sweeping the economics finer does
+   nothing; the quantity being measured is the committed answer, not preference
+   strength. Densifying the ratio grid (the previous fix) could not have worked.
+2. **Position bias.** The split tracks the *letter*, not the gamble: the 7B picks
+   the A option almost always, so `P(safe)≈1` when safe=A and `≈0` when safe=B.
+   Forced-choice probability here is contaminated, not just saturated.
+
+So the "populate the band by construction" strategy is unreachable through
+forced-choice probability on a decisive model — not a data problem, a readout
+problem. (The 0.5B smoke showed the same bimodal/empty-middle shape; it was a
+warning, not a small-model artifact.)
+
+**The fix: measure the continuous logit margin, not the saturated probability.**
+Read the *pre-softmax* gap `m = logit(safe) − logit(risky)`. It is graded and
+unsaturated even when the probability is pinned at 0/1, and the **shift**
+`Δm(α) = m(α) − m(0)` under steering cancels the constant position-bias offset.
+Measured over **all 162 items** (no band selection — margin is graded
+everywhere), real caution vector vs a random control of equal norm, with a sign
+test on `Δm_real − Δm_random`, this gives H1 a properly powered test. Same trick
+for H3: the margin of the correct answer vs the best distractor over all 34 bugs,
+steered vs prompt vs random. Also report flip-rate (argmax changes) for
+interpretability. Implemented in `experiments/run_margin.py`; needs one more GPU
+window. Expertise sub-result this run (n=2, the only bugs the 7B missed):
+steering fixed 1/2 at α=1.5 where the base scored 0 — consistent with the
+frontier anecdote, still underpowered until the margin readout is used.

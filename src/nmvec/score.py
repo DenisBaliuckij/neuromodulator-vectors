@@ -32,17 +32,30 @@ def _letter_token_ids(tok, letters: tuple[str, ...]) -> dict[str, int]:
     return ids
 
 
-def choice_probs(model, tok, prompt: str, letters: tuple[str, ...] = ("A", "B"),
-                 steer: dict[int, torch.Tensor] | None = None, coeff: float = 0.0,
-                 device: str = "cpu") -> dict[str, float]:
-    """Softmax probability over `letters` as the next token, optionally steered."""
+def choice_logits(model, tok, prompt: str, letters: tuple[str, ...] = ("A", "B"),
+                  steer: dict[int, torch.Tensor] | None = None, coeff: float = 0.0,
+                  device: str = "cpu") -> dict[str, float]:
+    """Raw next-token logit for each option letter, optionally steered.
+
+    The *pre-softmax* logit is a graded, unsaturated readout: for a confident
+    model the softmax probability collapses to 0/1, but the logit gap keeps
+    tracking preference strength. The margin (logit[a]-logit[b]) and especially
+    its *shift* under steering are the right signal when probabilities saturate."""
     enc = tok(prompt, return_tensors="pt").to(device)
     ids = _letter_token_ids(tok, letters)
     ctx = Steerer(model, steer, coeff) if steer else _Null()
     with torch.no_grad(), ctx:
         logits = model(**enc).logits[0, -1, :]       # next-token logits
-    sel = torch.tensor([ids[l] for l in letters])
-    probs = torch.softmax(logits[sel].float(), dim=-1)
+    return {l: float(logits[ids[l]]) for l in letters}
+
+
+def choice_probs(model, tok, prompt: str, letters: tuple[str, ...] = ("A", "B"),
+                 steer: dict[int, torch.Tensor] | None = None, coeff: float = 0.0,
+                 device: str = "cpu") -> dict[str, float]:
+    """Softmax probability over `letters` as the next token, optionally steered."""
+    lg = choice_logits(model, tok, prompt, letters, steer, coeff, device)
+    sel = torch.tensor([lg[l] for l in letters])
+    probs = torch.softmax(sel.float(), dim=-1)
     return {l: float(p) for l, p in zip(letters, probs)}
 
 

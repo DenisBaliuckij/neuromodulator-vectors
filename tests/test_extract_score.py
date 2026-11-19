@@ -4,7 +4,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from nmvec.extract import caa_vector, pooled_residual
 from nmvec.layers import hidden_size, num_layers
-from nmvec.score import choice_probs
+from nmvec.score import choice_logits, choice_probs
 
 MODEL = "sshleifer/tiny-gpt2"
 
@@ -56,3 +56,16 @@ def test_choice_probs_sum_to_one_and_respond_to_steering():
     # the steer argument threads through and changes the result (magnitude on a
     # real model is covered by test_hooks; this toy has hidden size 2).
     assert steered["A"] != base["A"]
+
+
+def test_choice_logits_softmax_reproduces_probs():
+    import math
+    tok, model = _load()
+    prompt = "Pick one.\nAnswer A or B:"
+    lg = choice_logits(model, tok, prompt, ("A", "B"))
+    pr = choice_probs(model, tok, prompt, ("A", "B"))
+    a, b = lg["A"], lg["B"]
+    za = math.exp(a) / (math.exp(a) + math.exp(b))   # softmax of the two logits
+    assert abs(za - pr["A"]) < 1e-5
+    # the logit is a raw score, not a probability: it need not lie in [0,1]
+    assert isinstance(lg["A"], float)
