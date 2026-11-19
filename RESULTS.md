@@ -298,3 +298,46 @@ step: sharpen + enlarge the contrast sets, parameterize exploration/reward
 decisions for power (as patience/gambles were), and layer-sweep each axis. Until
 then, the defensible claim is narrow: **one cleanly-controllable axis (caution)
 at 7B scale**, not a controllable panel.
+
+---
+
+# Update — layer sweep (H2) + non-saturated H3 probe, 7B (2026-11-19)
+
+`experiments/run_layersweep.py` (layers 6/10/14/18/22/25, α=±1) and
+`experiments/run_h3.py`. Raw: `results/layersweep.json`, `results/h3.json`.
+~6.5-min window for both.
+
+**Metric correction (important).** The layer-sweep sign test flags "real DIFFERS
+from random", not "real CONTROLS more than random": it can fire when the RANDOM
+vector moves the margin more than the real one (an anti-effect). Genuine control
+requires |mean_real| > |mean_random| with per-item consistency. Re-read that way
+(code now emits `genuine_control`):
+
+| axis | genuine-control layers | verdict |
+|---|---|---|
+| caution (risk, control) | **L10, L22** | ✓ controllable, layer-sensitive (L18 null) |
+| reward / dopamine | **L22 (12/12, \|15.2\|>\|6.3\|, p=5e-4), L6, L18** | ✓ controllable (saturated m0=24, n=12) |
+| exploration / noradrenaline | L18 only (9/12, p=0.15) | ~ suggestive, underpowered |
+| patience / serotonin | **none** | ✗ no control at any layer (L10 "p≈0" was the artifact: random moved 14× more) |
+
+**So the earlier "caution is uniquely special / panel is null" was wrong on both
+counts.** Control GENERALIZES to several axes (caution, reward, maybe
+exploration) but is **strongly layer-dependent** — the flat panel run at L19
+missed reward/exploration because 19 is a poor layer for them. The panel is
+**partial**, not universal: patience/serotonin genuinely resists linear control
+here. Caveats: reward is saturated and n=12; exploration/reward need
+parameterized items for power; the sweep used α=±1 and n≤48.
+
+**H3 — refuted even on a non-saturated probe.** 18 cognitive-reflection / trick
+questions, base acc **0.778** (NOT ceilinged — 4 wrong, headroom present),
+m0=+7.96. The careful-reasoner vector gives **no accuracy gain** (best = baseline
+at α=0; α≥1 degrades: 0.67, 0.33, 0.22), margin null vs random (8/18, p=0.82),
+McNemar **+0/−0**. A careful *prompt* nudges +1 item (0.833). The "cook"
+hypothesis — a cheap vector transplants a skill — is not supported; prompting
+beats steering for this.
+
+**Overall standing.** H1 control: confirmed (caution). H2 panel: PARTIAL &
+layer-dependent (caution + dopamine yes, serotonin no, noradrenaline maybe) —
+the real, nuanced result. H3 cook: not supported. H5 retention: holds. Next to
+tighten H2: parameterize exploration/reward for power and re-run each at ITS best
+layer; a finer layer grid; non-saturated reward items.

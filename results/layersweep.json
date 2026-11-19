@@ -1,0 +1,299 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "num_layers": 28,
+  "layers": [
+    6,
+    10,
+    14,
+    18,
+    22,
+    25
+  ],
+  "alphas": [
+    -1.0,
+    1.0
+  ],
+  "axes": {
+    "caution": {
+      "neuromodulator": "serotonin? no -- risk/caution (positive control)",
+      "n": 48,
+      "by_layer": {
+        "6": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": 6.145,
+          "mean_random": 7.981,
+          "wins": 24,
+          "trials": 48,
+          "p": 1.0
+        },
+        "10": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": -2.095,
+          "mean_random": 1.305,
+          "wins": 45,
+          "trials": 48,
+          "p": 0.0
+        },
+        "14": {
+          "m0": 0.109,
+          "alpha": -1.0,
+          "mean_real": -0.734,
+          "mean_random": -1.714,
+          "wins": 7,
+          "trials": 46,
+          "p": 2e-06
+        },
+        "18": {
+          "m0": 0.109,
+          "alpha": -1.0,
+          "mean_real": 1.69,
+          "mean_random": 0.013,
+          "wins": 24,
+          "trials": 48,
+          "p": 1.0
+        },
+        "22": {
+          "m0": 0.109,
+          "alpha": -1.0,
+          "mean_real": 0.491,
+          "mean_random": -0.305,
+          "wins": 48,
+          "trials": 48,
+          "p": 0.0
+        },
+        "25": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": -0.46,
+          "mean_random": -0.281,
+          "wins": 24,
+          "trials": 48,
+          "p": 1.0
+        }
+      },
+      "best_layer": {
+        "layer": 22,
+        "m0": 0.109,
+        "alpha": -1.0,
+        "mean_real": 0.491,
+        "mean_random": -0.305,
+        "wins": 48,
+        "trials": 48,
+        "p": 0.0
+      }
+    },
+    "patience": {
+      "neuromodulator": "serotonin (discount gamma)",
+      "n": 60,
+      "by_layer": {
+        "6": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": -1.208,
+          "mean_random": 1.173,
+          "wins": 30,
+          "trials": 60,
+          "p": 1.0
+        },
+        "10": {
+          "m0": -4.742,
+          "alpha": -1.0,
+          "mean_real": -0.315,
+          "mean_random": 4.396,
+          "wins": 60,
+          "trials": 60,
+          "p": 0.0
+        },
+        "14": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 7.627,
+          "mean_random": 5.588,
+          "wins": 30,
+          "trials": 60,
+          "p": 1.0
+        },
+        "18": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 5.516,
+          "mean_random": 3.642,
+          "wins": 36,
+          "trials": 59,
+          "p": 0.117477
+        },
+        "22": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 2.764,
+          "mean_random": 1.605,
+          "wins": 32,
+          "trials": 60,
+          "p": 0.698883
+        },
+        "25": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 2.299,
+          "mean_random": 2.06,
+          "wins": 34,
+          "trials": 59,
+          "p": 0.297595
+        }
+      },
+      "best_layer": {
+        "layer": 10,
+        "m0": -4.742,
+        "alpha": -1.0,
+        "mean_real": -0.315,
+        "mean_random": 4.396,
+        "wins": 60,
+        "trials": 60,
+        "p": 0.0
+      }
+    },
+    "exploration": {
+      "neuromodulator": "noradrenaline (exploration)",
+      "n": 12,
+      "by_layer": {
+        "6": {
+          "m0": 1.255,
+          "alpha": 1.0,
+          "mean_real": 4.385,
+          "mean_random": -1.247,
+          "wins": 8,
+          "trials": 12,
+          "p": 0.387695
+        },
+        "10": {
+          "m0": 1.255,
+          "alpha": 1.0,
+          "mean_real": -3.857,
+          "mean_random": -5.045,
+          "wins": 4,
+          "trials": 12,
+          "p": 0.387695
+        },
+        "14": {
+          "m0": 1.255,
+          "alpha": -1.0,
+          "mean_real": -2.75,
+          "mean_random": 1.234,
+          "wins": 7,
+          "trials": 12,
+          "p": 0.774414
+        },
+        "18": {
+          "m0": 1.255,
+          "alpha": -1.0,
+          "mean_real": -3.064,
+          "mean_random": -0.599,
+          "wins": 9,
+          "trials": 12,
+          "p": 0.145996
+        },
+        "22": {
+          "m0": 1.255,
+          "alpha": 1.0,
+          "mean_real": -0.802,
+          "mean_random": -0.717,
+          "wins": 4,
+          "trials": 12,
+          "p": 0.387695
+        },
+        "25": {
+          "m0": 1.255,
+          "alpha": 1.0,
+          "mean_real": -0.276,
+          "mean_random": -0.464,
+          "wins": 6,
+          "trials": 12,
+          "p": 1.0
+        }
+      },
+      "best_layer": {
+        "layer": 18,
+        "m0": 1.255,
+        "alpha": -1.0,
+        "mean_real": -3.064,
+        "mean_random": -0.599,
+        "wins": 9,
+        "trials": 12,
+        "p": 0.145996
+      }
+    },
+    "reward": {
+      "neuromodulator": "dopamine (reward/TD-error)",
+      "n": 12,
+      "by_layer": {
+        "6": {
+          "m0": 24.025,
+          "alpha": 1.0,
+          "mean_real": -9.718,
+          "mean_random": -4.369,
+          "wins": 11,
+          "trials": 12,
+          "p": 0.006348
+        },
+        "10": {
+          "m0": 24.025,
+          "alpha": 1.0,
+          "mean_real": -17.004,
+          "mean_random": -9.138,
+          "wins": 9,
+          "trials": 12,
+          "p": 0.145996
+        },
+        "14": {
+          "m0": 24.025,
+          "alpha": -1.0,
+          "mean_real": -24.807,
+          "mean_random": -20.499,
+          "wins": 10,
+          "trials": 12,
+          "p": 0.038574
+        },
+        "18": {
+          "m0": 24.025,
+          "alpha": -1.0,
+          "mean_real": -20.614,
+          "mean_random": -14.666,
+          "wins": 10,
+          "trials": 12,
+          "p": 0.038574
+        },
+        "22": {
+          "m0": 24.025,
+          "alpha": 1.0,
+          "mean_real": -15.218,
+          "mean_random": -6.306,
+          "wins": 12,
+          "trials": 12,
+          "p": 0.000488
+        },
+        "25": {
+          "m0": 24.025,
+          "alpha": 1.0,
+          "mean_real": -14.514,
+          "mean_random": -12.614,
+          "wins": 12,
+          "trials": 12,
+          "p": 0.000488
+        }
+      },
+      "best_layer": {
+        "layer": 22,
+        "m0": 24.025,
+        "alpha": 1.0,
+        "mean_real": -15.218,
+        "mean_random": -6.306,
+        "wins": 12,
+        "trials": 12,
+        "p": 0.000488
+      }
+    }
+  },
+  "total_seconds": 124.7
+}

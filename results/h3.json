@@ -1,0 +1,68 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 19,
+  "n": 18,
+  "alphas": [
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "readout": "logit-margin",
+  "baseline_acc": 0.7778,
+  "baseline_margin_mean": 7.962,
+  "prompt_acc": 0.8333,
+  "prompt_margin_shift": 0.37,
+  "steer_acc": {
+    "-1.5": 0.7222,
+    "-1.0": 0.7222,
+    "-0.5": 0.7222,
+    "0.0": 0.7778,
+    "0.5": 0.7222,
+    "1.0": 0.6667,
+    "1.5": 0.3333,
+    "2.0": 0.2222
+  },
+  "curve_real": {
+    "-1.5": -6.271,
+    "-1.0": -3.154,
+    "-0.5": 0.025,
+    "0.0": 0.0,
+    "0.5": -2.434,
+    "1.0": -6.453,
+    "1.5": -8.717,
+    "2.0": -9.462
+  },
+  "curve_random": {
+    "-1.5": -7.77,
+    "-1.0": -2.653,
+    "-0.5": -0.15,
+    "0.0": 0.0,
+    "0.5": -1.739,
+    "1.0": -4.281,
+    "1.5": -8.126,
+    "2.0": -9.465
+  },
+  "careful_vector": {
+    "alpha_star_margin": -0.5,
+    "mean_shift_real_at_astar": 0.025,
+    "mean_shift_random_at_astar": -0.15,
+    "sign_test_real_gt_random": {
+      "wins": 8,
+      "trials": 18,
+      "p": 0.814529
+    },
+    "best_acc_alpha": 0.0,
+    "best_acc": 0.7778,
+    "mcnemar": {
+      "gained": 0,
+      "lost": 0,
+      "p": 1.0
+    }
+  },
+  "total_seconds": 93.2
+}

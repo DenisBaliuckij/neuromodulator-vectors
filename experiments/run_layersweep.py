@@ -97,15 +97,25 @@ def main() -> int:
             a, dr, dn = max(cand, key=lambda c: abs(mean(c[1])))   # alpha with biggest real move
             direction = 1.0 if mean(dr) >= 0 else -1.0
             wins, trials, p = sign_test([direction * (dr[j] - dn[j]) for j in range(len(items))])
+            # GENUINE control requires the real vector to move the margin MORE
+            # than random (|real|>|random|), not merely differ from it: a sign
+            # test can fire when RANDOM moves more than real (an anti-effect).
+            genuine = p < 0.05 and abs(mean(dr)) > 1.3 * abs(mean(dn))
             rec = {"m0": round(mean(m0), 3), "alpha": a, "mean_real": round(mean(dr), 3),
-                   "mean_random": round(mean(dn), 3), "wins": wins, "trials": trials, "p": round(p, 6)}
+                   "mean_random": round(mean(dn), 3), "wins": wins, "trials": trials, "p": round(p, 6),
+                   "genuine_control": genuine}
             res["axes"][name]["by_layer"][str(L)] = rec
-            if best is None or p < best[1]:
-                best = (L, p, rec)
-            print(f"  [{name} L{L}] m0={rec['m0']} a={a} real={rec['mean_real']} "
-                  f"rand={rec['mean_random']} sign {wins}/{trials} p={p:.3g}", flush=True)
-        res["axes"][name]["best_layer"] = {"layer": best[0], **best[2]}
-        print(f"[{name}] best layer {best[0]}: p={best[1]:.3g}", flush=True)
+            # rank genuine-control layers first, then by p
+            key = (0 if genuine else 1, p)
+            if best is None or key < best[0]:
+                best = (key, L, rec)
+            print(f"  [{name} L{L}] m0={rec['m0']} a={a} |real|={abs(mean(dr)):.2f} "
+                  f"|rand|={abs(mean(dn)):.2f} {wins}/{trials} p={p:.3g} "
+                  f"{'CONTROL' if genuine else 'null'}", flush=True)
+        any_control = [L for L, r in res["axes"][name]["by_layer"].items() if r["genuine_control"]]
+        res["axes"][name]["genuine_control_layers"] = any_control
+        res["axes"][name]["best_layer"] = {"layer": best[1], **best[2]}
+        print(f"[{name}] genuine-control layers: {any_control or 'NONE'}", flush=True)
 
     res["total_seconds"] = round(time.time() - t0, 1)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
