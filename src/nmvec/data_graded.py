@@ -22,8 +22,13 @@ from .prompts import gen_prompt
 
 GAMBLE_PROBS: tuple[float, ...] = (0.30, 0.40, 0.50, 0.60, 0.70)
 GAMBLE_PRIZES: tuple[int, ...] = (1000, 2000, 5000)
-# sure amount as a fraction of the gamble's expected value (1.0 = indifference)
-GAMBLE_EV_RATIOS: tuple[float, ...] = (0.60, 0.75, 0.90, 1.00, 1.10, 1.25, 1.50)
+# sure amount as a fraction of the gamble's expected value (1.0 = indifference).
+# Dense near 1.0: a capable model's choice is a sharp sigmoid in this ratio, so
+# most of the ambiguity band lives in a narrow ratio window around indifference
+# (the 0.5B smoke showed a bimodal split with an empty middle when sampling was
+# coarse). Packing points near 1.0 is what puts items in the band by construction.
+GAMBLE_EV_RATIOS: tuple[float, ...] = (
+    0.60, 0.75, 0.85, 0.92, 0.96, 1.00, 1.04, 1.08, 1.15, 1.25, 1.50)
 
 
 def gamble_specs() -> list[dict]:
