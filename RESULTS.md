@@ -381,3 +381,51 @@ serotonin/noradrenaline/dopamine and strong evidence for caution.
 
 **Scientific arc (worth keeping): flat-L19 null -> sweep "reward!" -> tightened
 "only caution". Each stage removed a confound; the last is the trustworthy one.**
+
+---
+
+# Update — CAVEAT WORK REVERSES THE VERDICT: the panel DOES generalize (2026-11-19)
+
+Fine layer grid (layers 2–26, step 2, α=±1, de-saturated parameterized items,
+genuine_control = |real|>1.3|random| & p<0.05). Raw: `results/layersweep_fine.json`.
+
+**All four axes have genuine-control layers — "only caution" was a coarse-grid
++ α-selection artifact.**
+
+| axis | genuine-control layers | strongest layer |
+|---|---|---|
+| caution | 10, 22, 24 | L22 48/48 |
+| patience (serotonin) | 4, 8 | L8: 60/60, \|real\|=6.9 vs \|rand\|=1.0 |
+| exploration (noradrenaline) | 2, 4 | L2: 28/28, \|real\|=7.9 vs \|rand\|=3.5 |
+| reward (dopamine) | 2, 10, 14, 22, 24 | L10: 24/24, \|real\|=7.8 vs \|rand\|=0.6 |
+
+Not artifacts: the criterion REJECTS the random>real cases (reward L4 0/24, L16
+0/24, L20 3/24 — all |real|<|rand|, null) and accepts only |real|>|rand| with high
+per-item consistency, at MULTIPLE layers per axis (reward 5/13). De-saturated
+reward (m0=5.4) controlling at L10 is not a saturation effect.
+
+**Why the earlier nulls:** (1) the coarse 6-layer sweep missed patience L8,
+exploration L2/L4; (2) the tightened run's α*=argmax|real| picked the
+coherence-breaking high-α regime — e.g. reward L22 controls at α=1.0 (18/24,
+p=0.02) but not at the α=1.5 the heuristic chose. **Control needs the right layer
+AND moderate α (±1).** So the selection heuristics (layer grid, α*) produced the
+false negatives, exactly as a readout saturation and a differs-vs-beats metric
+produced earlier false signals.
+
+**Updated H2 verdict:** the neuromodulator panel GENERALIZES — caution, serotonin,
+noradrenaline, and dopamine axes are each linearly controllable above an
+equal-norm random direction, at axis-specific layers and moderate α. Remaining
+rigor before a strong claim: verify each control layer's POLARITY/interpretability
+(margin moves toward the named pole), and confirm with a clean per-axis
+(best-layer, moderate-α) dose-response. Early-layer control (L2/L4) especially
+deserves a polarity check.
+
+**Cross-arch (Mistral-7B-Instruct-v0.3), INCONCLUSIVE.** `results/margin_mistral.json`.
+Caution at a single fixed layer 21 (0.67×32) was null (81/162, p=1.0) — but the
+single-layer trap is exactly what misled on Qwen; a Mistral layer sweep is needed
+before concluding. H3 bug margin less saturated (m0=8.6) but still no accuracy
+gain. So caveat 1 is not yet resolved.
+
+**NOTE: this overturns the `docs/paper-draft.md` central claim ("One Axis, Not a
+Panel"). The draft must be revised to "a controllable panel, if you find the
+layer" — pending the polarity confirmation above.**

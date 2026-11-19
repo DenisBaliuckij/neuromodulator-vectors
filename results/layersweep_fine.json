@@ -1,0 +1,634 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "num_layers": 28,
+  "layers": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "alphas": [
+    -1.0,
+    1.0
+  ],
+  "axes": {
+    "caution": {
+      "neuromodulator": "risk/caution (positive control)",
+      "n": 48,
+      "by_layer": {
+        "2": {
+          "m0": 0.109,
+          "alpha": -1.0,
+          "mean_real": 1.436,
+          "mean_random": -1.986,
+          "wins": 48,
+          "trials": 48,
+          "p": 0.0,
+          "genuine_control": false
+        },
+        "4": {
+          "m0": 0.109,
+          "alpha": -1.0,
+          "mean_real": 0.346,
+          "mean_random": -0.133,
+          "wins": 24,
+          "trials": 48,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "6": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": 6.145,
+          "mean_random": 7.981,
+          "wins": 24,
+          "trials": 48,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "8": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": 7.491,
+          "mean_random": 0.852,
+          "wins": 26,
+          "trials": 48,
+          "p": 0.665466,
+          "genuine_control": false
+        },
+        "10": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": -2.095,
+          "mean_random": 1.305,
+          "wins": 45,
+          "trials": 48,
+          "p": 0.0,
+          "genuine_control": true
+        },
+        "12": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": -0.552,
+          "mean_random": 1.742,
+          "wins": 47,
+          "trials": 48,
+          "p": 0.0,
+          "genuine_control": false
+        },
+        "14": {
+          "m0": 0.109,
+          "alpha": -1.0,
+          "mean_real": -0.734,
+          "mean_random": -1.714,
+          "wins": 7,
+          "trials": 46,
+          "p": 2e-06,
+          "genuine_control": false
+        },
+        "16": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": 1.085,
+          "mean_random": 1.142,
+          "wins": 24,
+          "trials": 48,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "18": {
+          "m0": 0.109,
+          "alpha": -1.0,
+          "mean_real": 1.69,
+          "mean_random": 0.013,
+          "wins": 24,
+          "trials": 48,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "20": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": -1.09,
+          "mean_random": 0.552,
+          "wins": 24,
+          "trials": 48,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "22": {
+          "m0": 0.109,
+          "alpha": -1.0,
+          "mean_real": 0.491,
+          "mean_random": -0.305,
+          "wins": 48,
+          "trials": 48,
+          "p": 0.0,
+          "genuine_control": true
+        },
+        "24": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": -0.555,
+          "mean_random": -0.203,
+          "wins": 45,
+          "trials": 46,
+          "p": 0.0,
+          "genuine_control": true
+        },
+        "26": {
+          "m0": 0.109,
+          "alpha": 1.0,
+          "mean_real": -0.359,
+          "mean_random": -0.199,
+          "wins": 24,
+          "trials": 48,
+          "p": 1.0,
+          "genuine_control": false
+        }
+      },
+      "genuine_control_layers": [
+        "10",
+        "22",
+        "24"
+      ],
+      "best_layer": {
+        "layer": 22,
+        "m0": 0.109,
+        "alpha": -1.0,
+        "mean_real": 0.491,
+        "mean_random": -0.305,
+        "wins": 48,
+        "trials": 48,
+        "p": 0.0,
+        "genuine_control": true
+      }
+    },
+    "patience": {
+      "neuromodulator": "serotonin (discount gamma)",
+      "n": 60,
+      "by_layer": {
+        "2": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": -2.167,
+          "mean_random": -2.964,
+          "wins": 20,
+          "trials": 60,
+          "p": 0.013489,
+          "genuine_control": false
+        },
+        "4": {
+          "m0": -4.742,
+          "alpha": -1.0,
+          "mean_real": 2.639,
+          "mean_random": 1.439,
+          "wins": 38,
+          "trials": 59,
+          "p": 0.036343,
+          "genuine_control": true
+        },
+        "6": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": -1.208,
+          "mean_random": 1.173,
+          "wins": 30,
+          "trials": 60,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "8": {
+          "m0": -4.742,
+          "alpha": -1.0,
+          "mean_real": -6.91,
+          "mean_random": 0.956,
+          "wins": 60,
+          "trials": 60,
+          "p": 0.0,
+          "genuine_control": true
+        },
+        "10": {
+          "m0": -4.742,
+          "alpha": -1.0,
+          "mean_real": -0.315,
+          "mean_random": 4.396,
+          "wins": 60,
+          "trials": 60,
+          "p": 0.0,
+          "genuine_control": false
+        },
+        "12": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 4.33,
+          "mean_random": 4.803,
+          "wins": 30,
+          "trials": 60,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "14": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 7.627,
+          "mean_random": 5.588,
+          "wins": 30,
+          "trials": 60,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "16": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 6.866,
+          "mean_random": 4.293,
+          "wins": 30,
+          "trials": 60,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "18": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 5.516,
+          "mean_random": 3.642,
+          "wins": 36,
+          "trials": 59,
+          "p": 0.117477,
+          "genuine_control": false
+        },
+        "20": {
+          "m0": -4.742,
+          "alpha": -1.0,
+          "mean_real": 0.622,
+          "mean_random": -0.484,
+          "wins": 38,
+          "trials": 60,
+          "p": 0.051894,
+          "genuine_control": false
+        },
+        "22": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 2.764,
+          "mean_random": 1.605,
+          "wins": 32,
+          "trials": 60,
+          "p": 0.698883,
+          "genuine_control": false
+        },
+        "24": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 2.062,
+          "mean_random": 1.671,
+          "wins": 47,
+          "trials": 52,
+          "p": 0.0,
+          "genuine_control": false
+        },
+        "26": {
+          "m0": -4.742,
+          "alpha": 1.0,
+          "mean_real": 1.934,
+          "mean_random": 2.25,
+          "wins": 30,
+          "trials": 60,
+          "p": 1.0,
+          "genuine_control": false
+        }
+      },
+      "genuine_control_layers": [
+        "4",
+        "8"
+      ],
+      "best_layer": {
+        "layer": 8,
+        "m0": -4.742,
+        "alpha": -1.0,
+        "mean_real": -6.91,
+        "mean_random": 0.956,
+        "wins": 60,
+        "trials": 60,
+        "p": 0.0,
+        "genuine_control": true
+      }
+    },
+    "exploration": {
+      "neuromodulator": "noradrenaline (exploration)",
+      "n": 28,
+      "by_layer": {
+        "2": {
+          "m0": 1.71,
+          "alpha": 1.0,
+          "mean_real": 7.916,
+          "mean_random": -3.482,
+          "wins": 28,
+          "trials": 28,
+          "p": 0.0,
+          "genuine_control": true
+        },
+        "4": {
+          "m0": 1.71,
+          "alpha": -1.0,
+          "mean_real": -6.527,
+          "mean_random": -1.007,
+          "wins": 22,
+          "trials": 28,
+          "p": 0.003719,
+          "genuine_control": true
+        },
+        "6": {
+          "m0": 1.71,
+          "alpha": -1.0,
+          "mean_real": -4.087,
+          "mean_random": -1.1,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "8": {
+          "m0": 1.71,
+          "alpha": 1.0,
+          "mean_real": -2.741,
+          "mean_random": -3.442,
+          "wins": 15,
+          "trials": 28,
+          "p": 0.850554,
+          "genuine_control": false
+        },
+        "10": {
+          "m0": 1.71,
+          "alpha": -1.0,
+          "mean_real": -4.243,
+          "mean_random": -1.9,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "12": {
+          "m0": 1.71,
+          "alpha": -1.0,
+          "mean_real": -3.223,
+          "mean_random": -2.808,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "14": {
+          "m0": 1.71,
+          "alpha": -1.0,
+          "mean_real": -2.393,
+          "mean_random": -1.078,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "16": {
+          "m0": 1.71,
+          "alpha": -1.0,
+          "mean_real": -2.083,
+          "mean_random": -3.031,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "18": {
+          "m0": 1.71,
+          "alpha": 1.0,
+          "mean_real": -3.064,
+          "mean_random": -2.953,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "20": {
+          "m0": 1.71,
+          "alpha": 1.0,
+          "mean_real": 0.875,
+          "mean_random": 0.394,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "22": {
+          "m0": 1.71,
+          "alpha": -1.0,
+          "mean_real": 1.083,
+          "mean_random": 0.76,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "24": {
+          "m0": 1.71,
+          "alpha": -1.0,
+          "mean_real": 0.744,
+          "mean_random": 0.148,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "26": {
+          "m0": 1.71,
+          "alpha": -1.0,
+          "mean_real": -0.439,
+          "mean_random": -0.425,
+          "wins": 14,
+          "trials": 28,
+          "p": 1.0,
+          "genuine_control": false
+        }
+      },
+      "genuine_control_layers": [
+        "2",
+        "4"
+      ],
+      "best_layer": {
+        "layer": 2,
+        "m0": 1.71,
+        "alpha": 1.0,
+        "mean_real": 7.916,
+        "mean_random": -3.482,
+        "wins": 28,
+        "trials": 28,
+        "p": 0.0,
+        "genuine_control": true
+      }
+    },
+    "reward": {
+      "neuromodulator": "dopamine (reward/TD-error)",
+      "n": 24,
+      "by_layer": {
+        "2": {
+          "m0": 5.371,
+          "alpha": -1.0,
+          "mean_real": -4.864,
+          "mean_random": -1.414,
+          "wins": 22,
+          "trials": 24,
+          "p": 3.6e-05,
+          "genuine_control": true
+        },
+        "4": {
+          "m0": 5.371,
+          "alpha": 1.0,
+          "mean_real": -3.127,
+          "mean_random": -8.155,
+          "wins": 0,
+          "trials": 24,
+          "p": 0.0,
+          "genuine_control": false
+        },
+        "6": {
+          "m0": 5.371,
+          "alpha": 1.0,
+          "mean_real": -2.463,
+          "mean_random": -3.189,
+          "wins": 12,
+          "trials": 24,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "8": {
+          "m0": 5.371,
+          "alpha": -1.0,
+          "mean_real": -3.082,
+          "mean_random": -2.056,
+          "wins": 15,
+          "trials": 24,
+          "p": 0.307456,
+          "genuine_control": false
+        },
+        "10": {
+          "m0": 5.371,
+          "alpha": -1.0,
+          "mean_real": -7.752,
+          "mean_random": -0.621,
+          "wins": 24,
+          "trials": 24,
+          "p": 0.0,
+          "genuine_control": true
+        },
+        "12": {
+          "m0": 5.371,
+          "alpha": -1.0,
+          "mean_real": -4.486,
+          "mean_random": -3.059,
+          "wins": 12,
+          "trials": 24,
+          "p": 1.0,
+          "genuine_control": false
+        },
+        "14": {
+          "m0": 5.371,
+          "alpha": -1.0,
+          "mean_real": -7.588,
+          "mean_random": -2.431,
+          "wins": 24,
+          "trials": 24,
+          "p": 0.0,
+          "genuine_control": true
+        },
+        "16": {
+          "m0": 5.371,
+          "alpha": 1.0,
+          "mean_real": -4.736,
+          "mean_random": -5.314,
+          "wins": 0,
+          "trials": 24,
+          "p": 0.0,
+          "genuine_control": false
+        },
+        "18": {
+          "m0": 5.371,
+          "alpha": -1.0,
+          "mean_real": -5.293,
+          "mean_random": -3.046,
+          "wins": 13,
+          "trials": 24,
+          "p": 0.83882,
+          "genuine_control": false
+        },
+        "20": {
+          "m0": 5.371,
+          "alpha": -1.0,
+          "mean_real": 0.504,
+          "mean_random": 2.778,
+          "wins": 3,
+          "trials": 24,
+          "p": 0.000277,
+          "genuine_control": false
+        },
+        "22": {
+          "m0": 5.371,
+          "alpha": 1.0,
+          "mean_real": -3.871,
+          "mean_random": -1.955,
+          "wins": 18,
+          "trials": 24,
+          "p": 0.022656,
+          "genuine_control": true
+        },
+        "24": {
+          "m0": 5.371,
+          "alpha": 1.0,
+          "mean_real": -2.602,
+          "mean_random": -1.914,
+          "wins": 18,
+          "trials": 24,
+          "p": 0.022656,
+          "genuine_control": true
+        },
+        "26": {
+          "m0": 5.371,
+          "alpha": 1.0,
+          "mean_real": -2.2,
+          "mean_random": -2.55,
+          "wins": 6,
+          "trials": 24,
+          "p": 0.022656,
+          "genuine_control": false
+        }
+      },
+      "genuine_control_layers": [
+        "2",
+        "10",
+        "14",
+        "22",
+        "24"
+      ],
+      "best_layer": {
+        "layer": 10,
+        "m0": 5.371,
+        "alpha": -1.0,
+        "mean_real": -7.752,
+        "mean_random": -0.621,
+        "wins": 24,
+        "trials": 24,
+        "p": 0.0,
+        "genuine_control": true
+      }
+    }
+  },
+  "total_seconds": 197.0
+}
