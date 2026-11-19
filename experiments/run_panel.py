@@ -85,14 +85,17 @@ def run_axis(model, tok, name, spec, layer):
     direction = 1.0 if curve_r[str(astar)] >= 0 else -1.0
     diffs = [direction * (per_r[astar][j] - per_n[astar][j]) for j in range(len(items))]
     wins, trials, p = sign_test(diffs)
-    out = {"neuromodulator": spec["neuromodulator"], "n": len(items),
+    # genuine control = real moves the margin MORE than random (not merely differs)
+    genuine = p < 0.05 and abs(curve_r[str(astar)]) > 1.3 * abs(curve_n[str(astar)])
+    out = {"neuromodulator": spec["neuromodulator"], "layer": layer, "n": len(items),
            "baseline_margin_mean": round(mean(m0), 3), "alpha_star": astar,
            "curve_real": curve_r, "curve_random": curve_n,
            "shift_real_at_astar": curve_r[str(astar)], "shift_random_at_astar": curve_n[str(astar)],
-           "sign_test_real_gt_random": {"wins": wins, "trials": trials, "p": round(p, 6)}}
-    print(f"[{name}/{spec['neuromodulator']}] n={len(items)} m0={out['baseline_margin_mean']} "
-          f"a*={astar} shift real={curve_r[str(astar)]} rand={curve_n[str(astar)]} "
-          f"| sign {wins}/{trials} p={p:.3g}", flush=True)
+           "sign_test_real_gt_random": {"wins": wins, "trials": trials, "p": round(p, 6)},
+           "genuine_control": genuine}
+    print(f"[{name}/{spec['neuromodulator']} L{layer}] n={len(items)} m0={out['baseline_margin_mean']} "
+          f"a*={astar} |real|={abs(curve_r[str(astar)]):.2f} |rand|={abs(curve_n[str(astar)]):.2f} "
+          f"sign {wins}/{trials} p={p:.3g} {'CONTROL' if genuine else 'null'}", flush=True)
     return out, vec
 
 
@@ -104,21 +107,23 @@ def main() -> int:
     tok.padding_side = "right"
     model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=DTYPE).to(DEV).eval()
     nl = num_layers(model)
-    layer = int(os.environ.get("NMVEC_LAYER", round(nl * 0.67)))
-    res = {"model": MODEL, "layer": layer, "alphas": ALPHAS, "readout": "logit-margin", "axes": {}}
-    print(f"{MODEL} layers={nl} steer_layer={layer} readout=logit-margin", flush=True)
+    res = {"model": MODEL, "alphas": ALPHAS, "readout": "logit-margin",
+           "note": "each axis measured at its own best layer", "axes": {}}
+    print(f"{MODEL} layers={nl} per-axis best layers; readout=logit-margin", flush=True)
 
-    vecs = {}
+    vecs, layers = {}, {}
     for name, spec in data_panel.AXES.items():
+        layer = int(os.environ.get(f"NMVEC_LAYER_{name.upper()}", spec.get("best_layer", round(nl * 0.67))))
+        layers[name] = layer
         res["axes"][name], vecs[name] = run_axis(model, tok, name, spec, layer)
 
-    # H5 capability retention: neutral bug accuracy under each axis's vector
+    # H5 capability retention: neutral bug accuracy under each axis's vector @ its layer
     bugs = data_frontier.bug_items(tok)
     base_acc = bug_accuracy(model, tok, bugs)
     retention = {"neutral_task": "frontier bugs", "baseline_acc": round(base_acc, 4), "under_steering": {}}
     for name, vec in vecs.items():
         retention["under_steering"][name] = {
-            str(a): round(bug_accuracy(model, tok, bugs, {layer: vec}, a), 4) for a in (-1.0, 1.0)}
+            str(a): round(bug_accuracy(model, tok, bugs, {layers[name]: vec}, a), 4) for a in (-1.0, 1.0)}
     res["retention"] = retention
     print(f"[retention] base bug acc={base_acc:.3f} | " +
           " ".join(f"{n}:{retention['under_steering'][n]}" for n in vecs), flush=True)

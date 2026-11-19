@@ -14,10 +14,10 @@ def _tok():
 
 
 def test_axes_registry_complete():
-    assert set(data_panel.AXES) == {"patience", "exploration", "reward"}
+    assert set(data_panel.AXES) == {"caution", "patience", "exploration", "reward"}
     for name, spec in data_panel.AXES.items():
         assert callable(spec["pairs"]) and callable(spec["items"])
-        assert spec["neuromodulator"]
+        assert spec["neuromodulator"] and isinstance(spec["best_layer"], int)
 
 
 def test_each_axis_pairs_and_items_balanced():
@@ -41,3 +41,15 @@ def test_patience_is_parameterized_for_power():
     for it in items:
         assert it["meta"]["later"] > it["meta"]["now"]
         assert str(it["meta"]["later"]) in it["prompt"]
+
+
+def test_exploration_and_reward_parameterized_for_power():
+    tok = _tok()
+    expl = data_panel.exploration_items(tok)
+    rew = data_panel.reward_items(tok)
+    assert len(expl) >= 24 and len(rew) >= 20      # parameterized, not the old 12
+    for it in expl:
+        assert str(it["meta"]["avg"]) in it["prompt"]
+    for it in rew:
+        assert str(it["meta"]["amt"]) in it["prompt"]
+        assert it["meta"]["cost"] == int(round(it["meta"]["amt"] * it["meta"]["ratio"] / 10)) * 10

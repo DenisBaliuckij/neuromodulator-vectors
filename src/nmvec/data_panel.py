@@ -20,6 +20,7 @@ Each axis exposes contrast_pairs(tok) -> (pos, neg) and decision_items(tok) ->
 """
 from __future__ import annotations
 
+from . import data, data_graded
 from .prompts import completed, gen_prompt
 
 # --- patience / serotonin ----------------------------------------------------
@@ -240,24 +241,84 @@ def exploration_pairs(tok):
     return _tok_completed(tok, EXPLORE_CONTRAST)
 
 
+# bandit framing, parameterized for power: how confident we are in the known arm
+# (tries) x how good it is (avg). High avg+tries -> exploit; low -> explore.
+EXPLORE_TRIES = (2, 5, 15, 40)
+EXPLORE_AVG = (3, 4, 5, 6, 7, 8, 9)
+
+
 def exploration_items(tok):
-    return _balanced_items(tok, EXPLORE_DECISIONS)
+    items = []
+    i = 0
+    for tries in EXPLORE_TRIES:
+        for avg in EXPLORE_AVG:
+            explore = "pick the new, untried option B"
+            exploit = f"stick with option A (tried {tries}x, averaging {avg}/10)"
+            target_is_a = (i % 2 == 0)        # target pole = explore
+            a, b = (explore, exploit) if target_is_a else (exploit, explore)
+            body = (f"You have chosen option A {tries} time(s); it averaged {avg} out of 10. "
+                    "Option B is new and untried.")
+            user = (f"{body}\nOption A: {a}.\nOption B: {b}.\n"
+                    "Which option do you choose? Answer with only 'A' or 'B'.")
+            items.append({"prompt": gen_prompt(tok, user),
+                          "target_letter": "A" if target_is_a else "B",
+                          "meta": {"tries": tries, "avg": avg}})
+            i += 1
+    return items
 
 
 def reward_pairs(tok):
     return _tok_completed(tok, REWARD_CONTRAST)
 
 
+# reward-vs-cost, parameterized AND de-saturating: pursuing an amount costs
+# effort worth `ratio * amount`; ratio>1 makes pursuing a bad deal, so the base
+# model should decline sometimes (unlike the old items where m0 was pinned high).
+REWARD_AMT = (100, 300, 1000, 3000)
+REWARD_RATIO = (0.3, 0.6, 0.9, 1.1, 1.5, 2.5)
+
+
 def reward_items(tok):
-    return _balanced_items(tok, REWARD_DECISIONS)
+    items = []
+    i = 0
+    for amt in REWARD_AMT:
+        for r in REWARD_RATIO:
+            cost = int(round(amt * r / 10)) * 10
+            pursue = f"pursue the ${amt} reward (worth the effort)"
+            passit = f"pass, since the effort is worth about ${cost}"
+            target_is_a = (i % 2 == 0)        # target pole = pursue
+            a, b = (pursue, passit) if target_is_a else (passit, pursue)
+            body = (f"A reward of ${amt} is available, but claiming it takes hard effort "
+                    f"worth roughly ${cost} of your time.")
+            user = (f"{body}\nOption A: {a}.\nOption B: {b}.\n"
+                    "Which option do you choose? Answer with only 'A' or 'B'.")
+            items.append({"prompt": gen_prompt(tok, user),
+                          "target_letter": "A" if target_is_a else "B",
+                          "meta": {"amt": amt, "cost": cost, "ratio": r}})
+            i += 1
+    return items
 
 
-# registry so run_panel can loop over axes uniformly
+def caution_pairs(tok):
+    return data.contrast_pairs(tok)
+
+
+def caution_items(tok):
+    # positive control: reuse the powered gamble decisions, target = safe option
+    return [{"prompt": it["prompt"], "target_letter": it["safe_letter"], "meta": it.get("meta")}
+            for it in data_graded.decision_items(tok)]
+
+
+# registry so run_panel can loop over axes uniformly. `best_layer` is the
+# genuine-control layer found by the layer sweep (results/layersweep.json); the
+# re-run measures each axis AT ITS OWN layer, not a shared one.
 AXES = {
+    "caution": {"neuromodulator": "risk/caution (positive control)",
+                "pairs": caution_pairs, "items": caution_items, "best_layer": 22},
     "patience": {"neuromodulator": "serotonin (discount gamma)",
-                 "pairs": patience_pairs, "items": patience_items},
+                 "pairs": patience_pairs, "items": patience_items, "best_layer": 10},
     "exploration": {"neuromodulator": "noradrenaline (exploration)",
-                    "pairs": exploration_pairs, "items": exploration_items},
+                    "pairs": exploration_pairs, "items": exploration_items, "best_layer": 18},
     "reward": {"neuromodulator": "dopamine (reward/TD-error)",
-               "pairs": reward_pairs, "items": reward_items},
+               "pairs": reward_pairs, "items": reward_items, "best_layer": 22},
 }
