@@ -1,0 +1,135 @@
+"""Neuromodulator panel (H2) + capability retention (H5), on the proven method.
+
+For each axis in data_panel.AXES, extract a CAA vector from its contrast pairs
+and measure, via the logit-margin readout, how steering moves the margin toward
+the axis's target pole vs an equal-norm random control, with an exact-binomial
+sign test (the same design that gave H1 p~2e-12 on the 7B).
+
+Capability retention (H5): under each axis's vector at a moderate coefficient,
+measure accuracy on a NEUTRAL task (the frontier bug set) to check that steering
+one disposition does not wreck general capability.
+
+Env: NMVEC_MODEL, NMVEC_DEVICE, NMVEC_LAYER, NMVEC_ALPHAS, NMVEC_BATCH, NMVEC_OUT.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from nmvec import data_frontier, data_panel                 # noqa: E402
+from nmvec.extract import caa_vector, pooled_residual        # noqa: E402
+from nmvec.layers import num_layers                           # noqa: E402
+from nmvec.score import choice_logits_batch                   # noqa: E402
+from nmvec.stats import mean, sign_test                       # noqa: E402
+
+MODEL = os.environ.get("NMVEC_MODEL", "Qwen/Qwen2.5-7B-Instruct")
+DEV = os.environ.get("NMVEC_DEVICE", "cuda")
+OUT = os.environ.get("NMVEC_OUT", "/app/results/panel.json")
+DTYPE = torch.bfloat16 if DEV == "cuda" else torch.float32
+ALPHAS = [float(a) for a in os.environ.get("NMVEC_ALPHAS", "-2,-1.5,-1,-0.5,0,0.5,1,1.5,2").split(",")]
+INNER = [a for a in ALPHAS if 0 < abs(a) <= 1.5]
+CHUNK = int(os.environ.get("NMVEC_BATCH", "64"))
+
+
+def logits_chunked(model, tok, prompts, letters, steer=None, coeff=0.0):
+    out = []
+    for i in range(0, len(prompts), CHUNK):
+        out.extend(choice_logits_batch(model, tok, prompts[i:i + CHUNK], letters, steer, coeff, device=DEV))
+    return out
+
+
+def unit_inject(model, tok, pos, neg, layer):
+    vec = caa_vector(model, tok, pos, neg, layer, device=DEV)
+    scale = pooled_residual(model, tok, pos + neg, layer, device=DEV).norm(dim=1).mean().item()
+    return (vec / vec.norm().clamp(min=1e-8)) * scale
+
+
+def target_margins(model, tok, items, steer=None, coeff=0.0):
+    lgs = logits_chunked(model, tok, [it["prompt"] for it in items], ("A", "B"), steer, coeff)
+    return [lg[it["target_letter"]] - lg["B" if it["target_letter"] == "A" else "A"]
+            for it, lg in zip(items, lgs)]
+
+
+def bug_accuracy(model, tok, items, steer=None, coeff=0.0):
+    lgs = logits_chunked(model, tok, [it["prompt"] for it in items], ("A", "B", "C", "D"), steer, coeff)
+    ok = 0
+    for it, lg in zip(items, lgs):
+        pick = max(it["letters"], key=lambda l: lg[l])
+        ok += int(pick == it["answer"])
+    return ok / len(items)
+
+
+def run_axis(model, tok, name, spec, layer):
+    pos, neg = spec["pairs"](tok)
+    items = spec["items"](tok)
+    vec = unit_inject(model, tok, pos, neg, layer)
+    torch.manual_seed(0); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
+    m0 = target_margins(model, tok, items)
+    curve_r, curve_n = {}, {}
+    per_r = {a: [] for a in ALPHAS}
+    per_n = {a: [] for a in ALPHAS}
+    for a in ALPHAS:
+        mr = target_margins(model, tok, items, {layer: vec}, a)
+        mn = target_margins(model, tok, items, {layer: rnd}, a)
+        per_r[a] = [mr[j] - m0[j] for j in range(len(items))]
+        per_n[a] = [mn[j] - m0[j] for j in range(len(items))]
+        curve_r[str(a)] = round(mean(per_r[a]), 3)
+        curve_n[str(a)] = round(mean(per_n[a]), 3)
+    astar = max(INNER or ALPHAS, key=lambda a: abs(curve_r[str(a)]))
+    direction = 1.0 if curve_r[str(astar)] >= 0 else -1.0
+    diffs = [direction * (per_r[astar][j] - per_n[astar][j]) for j in range(len(items))]
+    wins, trials, p = sign_test(diffs)
+    out = {"neuromodulator": spec["neuromodulator"], "n": len(items),
+           "baseline_margin_mean": round(mean(m0), 3), "alpha_star": astar,
+           "curve_real": curve_r, "curve_random": curve_n,
+           "shift_real_at_astar": curve_r[str(astar)], "shift_random_at_astar": curve_n[str(astar)],
+           "sign_test_real_gt_random": {"wins": wins, "trials": trials, "p": round(p, 6)}}
+    print(f"[{name}/{spec['neuromodulator']}] n={len(items)} m0={out['baseline_margin_mean']} "
+          f"a*={astar} shift real={curve_r[str(astar)]} rand={curve_n[str(astar)]} "
+          f"| sign {wins}/{trials} p={p:.3g}", flush=True)
+    return out, vec
+
+
+def main() -> int:
+    t0 = time.time()
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    tok.padding_side = "right"
+    model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=DTYPE).to(DEV).eval()
+    nl = num_layers(model)
+    layer = int(os.environ.get("NMVEC_LAYER", round(nl * 0.67)))
+    res = {"model": MODEL, "layer": layer, "alphas": ALPHAS, "readout": "logit-margin", "axes": {}}
+    print(f"{MODEL} layers={nl} steer_layer={layer} readout=logit-margin", flush=True)
+
+    vecs = {}
+    for name, spec in data_panel.AXES.items():
+        res["axes"][name], vecs[name] = run_axis(model, tok, name, spec, layer)
+
+    # H5 capability retention: neutral bug accuracy under each axis's vector
+    bugs = data_frontier.bug_items(tok)
+    base_acc = bug_accuracy(model, tok, bugs)
+    retention = {"neutral_task": "frontier bugs", "baseline_acc": round(base_acc, 4), "under_steering": {}}
+    for name, vec in vecs.items():
+        retention["under_steering"][name] = {
+            str(a): round(bug_accuracy(model, tok, bugs, {layer: vec}, a), 4) for a in (-1.0, 1.0)}
+    res["retention"] = retention
+    print(f"[retention] base bug acc={base_acc:.3f} | " +
+          " ".join(f"{n}:{retention['under_steering'][n]}" for n in vecs), flush=True)
+
+    res["total_seconds"] = round(time.time() - t0, 1)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w") as f:
+        json.dump(res, f, indent=2, ensure_ascii=False)
+    print(f"\nsaved {OUT} ({res['total_seconds']}s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
