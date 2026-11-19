@@ -103,3 +103,41 @@ problem, not a method failure.
    below the coherence-breaking range.
 3. **More contrast data** (hundreds of pairs) for cleaner vectors, and the full
    neuromodulator panel.
+
+---
+
+# Update — frontier run on the 7B (2026-11-19)
+
+`experiments/run_frontier.py` on Qwen2.5-7B (calibrate → select headroom band →
+steer). Raw: `results/frontier.json`.
+
+**The selection worked; the pool was still too easy for a 7B.** Of 18 decisions,
+the base model is *confidently opinionated* — base P(safe) was 0.0/≈0.0 or ≈1.0
+on 16 of them (it even takes the +EV gamble: "sure $800 vs 45%×$2000" → P(safe)
+0.005), leaving only **1** in the [0.30,0.70] band. Of 18 bugs it got **17
+right** (only the binary-search `(lo+hi)/2` vs `//` item wrong), leaving **1**
+with headroom. So the frontier subsets were n=1 each — a strong but anecdotal
+signal, not statistics.
+
+**On the one ambiguous decision (base P(safe)=0.407): clean linear control.**
+The caution vector drives P(safe) monotonically — α=−1 → **1.00**, α=0 → 0.41,
+α=+1.5 → **0.006** — while the **random** control shows no such trend (0.83–0.99
+across α). This is a textbook H1 result: the *direction* controls the behavior,
+a random direction of equal norm does not.
+
+**On the one bug the base got wrong: the expertise vector fixed it; the prompt
+did not.** Base acc 0.0; an expert *system prompt* stayed 0.0; steering with the
+code-review vector at α≥1.5 → **acc 1.0**. A striking (n=1) H3 anecdote: the
+vector recovered a correct answer that prompting could not.
+
+**Verdict.** Where there is headroom, the vectors behave exactly as the
+hypothesis predicts (linear control, above random, and succeeding where a prompt
+fails). The blocker is purely **statistical power**: a 7B saturates hand-written
+items, so the frontier subset is tiny. 
+
+**Next (clear path to n≥15):** generate a *large, graded* pool rather than
+hand-authoring a few hard ones — e.g. **parameterized gambles** ("sure $X vs p%
+chance of $Y") swept around the indifference point `X ≈ p·Y`, which yields many
+decisions whose base P(safe) lands in the band by construction; and a larger,
+more varied bug pool (or a 3B model, where more items are frontier). Then the
+clean n=1 signals above can be tested for significance.
