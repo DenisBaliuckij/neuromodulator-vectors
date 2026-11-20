@@ -122,7 +122,7 @@
     "sign_test_real_gt_random": {
       "wins": 29,
       "trials": 34,
-      "p": 3.9e-05
+      "p": 3.8558151572942734e-05
     },
     "expert_prompt_margin_shift": 0.169
   },

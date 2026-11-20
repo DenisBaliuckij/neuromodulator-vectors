@@ -66,7 +66,7 @@
     "sign_test_real_gt_random": {
       "wins": 141,
       "trials": 162,
-      "p": 0.0
+      "p": 5.082822286996561e-23
     }
   },
   "expertise": {
@@ -122,7 +122,7 @@
     "sign_test_real_gt_random": {
       "wins": 32,
       "trials": 34,
-      "p": 0.0
+      "p": 6.938353180885315e-08
     },
     "expert_prompt_margin_shift": -1.15
   },

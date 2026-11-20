@@ -180,7 +180,7 @@ logit margin monotonically with α and far beyond a random direction, and — th
 part that matters — it **flips actual decisions**. On Qwen2.5-7B at the behavioral
 layer (L19, n = 162, baseline margin ≈ 0), the vector shifts the margin by
 **+3.86** at α = −1 versus **+0.70** for the random control (per-item sign test
-**141/162, p ≈ 2.3 × 10⁻¹²**) and moves the chosen option in up to **100%** of
+**141/162, p ≈ 5.08 × 10⁻²³**) and moves the chosen option in up to **100%** of
 items under modest α. The caution *prompt* also works, but the vector's control is
 cleaner and graded.
 
@@ -192,7 +192,7 @@ property of the larger, more steerable model**, not universally.
 It is also **cross-architectural**, at both the margin *and the behavioral* level.
 A full layer sweep on Mistral-7B-Instruct-v0.3 finds genuine margin-control at
 **layers 2, 14, 20, 22, 24** (e.g. L2: |Δm_real| = 5.34 vs |Δm_random| = 3.92,
-48/48, p = 3.5 × 10⁻¹³). (A single mid-network layer, L21, is null — 81/162,
+48/48, p = 7.11 × 10⁻¹⁵). (A single mid-network layer, L21, is null — 81/162,
 p = 1.0 — underlining that the controllable layer is specific, not generic.) A
 behavioral sweep on Mistral confirms the vector **flips real decisions**: at L24
 the pole-choice rate moves monotonically with coefficient (1.00 → 0.98 → 0.62 as

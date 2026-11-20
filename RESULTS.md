@@ -200,7 +200,7 @@ moves the safe−risky margin far more than an equal-norm random direction:
 | Δmargin random | 0.19 | 0.32 | 0.70 | 0.11 | 0 | 1.41 | 2.03 | 1.41 | 0.15 |
 
 At α*=−1.0 the real shift is **+3.86 vs +0.70 random**; the **per-item sign test
-is 141/162, p ≈ 2.3×10⁻¹²**. Flip-rate: the vector flips **100%** of decisions
+is 141/162, p ≈ 5.08×10⁻²³**. Flip-rate: the vector flips **100%** of decisions
 at α=+1.5 (vs 54% random) and 87% at α=−2 (vs 59%). The direction *linearly
 controls the decision disposition*, a random direction of equal norm does not —
 the central "neuromodulator-like control vector" claim, now powered. (Polarity:
@@ -247,7 +247,7 @@ p = 1.00**, and the expert prompt doesn't help (−1.18). H3 is unsupported here
 
 **Honest synthesis across 0.5B / 3B / 7B.** The clean, powered control result
 (H1) is **specific to the 7B** — it is absent at 0.5B (too weak) and at 3B (not
-cleanly steerable), and strong at 7B (p≈2×10⁻¹²). So low-dimensional CAA control
+cleanly steerable), and strong at 7B (p≈5×10⁻²³). So low-dimensional CAA control
 appears to **emerge with scale/steerability**, not universally; "a cheap vector
 controls the disposition" is true for the capable model, not the small one — an
 honest and interesting caveat (loosely consistent with the brain-as-*capable*-LLM
@@ -280,7 +280,7 @@ The real and random dose-response curves **overlap on every axis** — the vecto
 move the margin, but no more than a random direction. Patience is the decisive
 null: n=60, graded baseline (no ceiling), overlapping curves, p=0.60.
 Exploration/reward are additionally underpowered (n=12) and reward is ceilinged
-(m0=24). **None reproduce the caution result (H1, p≈2×10⁻¹²).**
+(m0=24). **None reproduce the caution result (H1, p≈5×10⁻²³).**
 
 **H5 — capability retention holds.** Neutral frontier-bug accuracy stays
 0.89–0.94 under every axis's vector at α=±1 (baseline 0.94): steering does not
@@ -352,7 +352,7 @@ now parameterized (bandit / reward-vs-cost), proper genuine_control criterion
 
 | axis | layer | n | m0 | |real| @α* | |rand| | sign test | control? |
 |---|---|---|---|---|---|---|---|
-| **caution** (control) | 22 | 162 | −0.04 | **0.53** | 0.23 | **156/160, p=1.6e-12** | ✅ |
+| **caution** (control) | 22 | 162 | −0.04 | **0.53** | 0.23 | **156/160, p=3.7e-41** | ✅ |
 | patience (serotonin) | 10 | 60 | −4.74 | 4.64 | 4.72 | 30/60, p=1.0 | ❌ |
 | exploration (noradrenaline) | 18 | 28 | 1.71 | 4.82 | 1.82 | 14/28, p=1.0 | ❌ |
 | reward (dopamine) | 22 | 24 | **5.37** | 4.33 | 3.15 | 12/24, p=1.0 | ❌ |
@@ -366,7 +366,7 @@ above-random control (12/24 = chance). Exploration's larger mean |real| is
 likewise not backed per-item (14/28 = chance). Patience is null as before.
 
 **Clean verdict: only CAUTION/risk is genuinely, reliably linearly controllable
-on this 7B** (156/160, p≈1.6e-12, at L22; the big L19 run agreed). The original
+on this 7B** (156/160, p≈3.7e-41, at L22; the big L19 run agreed). The original
 "caution is special" was right; the intermediate "panel partially generalizes"
 was itself an artifact (saturated margin + a differs-vs-beats metric). Under full
 controls — own layer, powered n, de-saturated items, |real|>|random| — **H2 does

@@ -46,7 +46,7 @@
       "sign_test_real_gt_random": {
         "wins": 27,
         "trials": 59,
-        "p": 0.602923
+        "p": 0.6029232012571503
       }
     },
     "exploration": {

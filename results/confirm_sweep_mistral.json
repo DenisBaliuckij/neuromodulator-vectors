@@ -183,7 +183,7 @@
       "mcnemar_real": {
         "gained": 0,
         "lost": 14,
-        "p": 0.000122
+        "p": 0.0001220703125
       },
       "mcnemar_random": {
         "gained": 0,
@@ -407,7 +407,7 @@
       "mcnemar_real": {
         "gained": 0,
         "lost": 31,
-        "p": 0.0
+        "p": 9.313225746154785e-10
       },
       "mcnemar_random": {
         "gained": 0,

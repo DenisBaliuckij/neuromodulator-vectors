@@ -21,8 +21,11 @@ def two_sided_binom_p(k: int, n: int, p: float = 0.5) -> float:
         return math.comb(n, j) * p ** j * (1 - p) ** (n - j)
 
     obs = pmf(k)
-    # include every outcome at least as extreme (as unlikely) as the observed
-    total = sum(pmf(j) for j in range(n + 1) if pmf(j) <= obs + 1e-12)
+    # Include every outcome at least as extreme (as unlikely) as the observed one.
+    # The tolerance MUST be relative to `obs`: an absolute slack (e.g. `obs + 1e-12`)
+    # is catastrophic when obs is tiny — it then admits the whole sub-1e-12 tail and
+    # floors any genuinely significant result to ~1e-12 regardless of its true value.
+    total = sum(pmf(j) for j in range(n + 1) if pmf(j) <= obs * (1 + 1e-9))
     return min(1.0, total)
 
 

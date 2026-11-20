@@ -54,7 +54,7 @@
     "sign_test_real_gt_random": {
       "wins": 8,
       "trials": 18,
-      "p": 0.814529
+      "p": 0.8145294189453125
     },
     "best_acc_alpha": 0.0,
     "best_acc": 0.7778,

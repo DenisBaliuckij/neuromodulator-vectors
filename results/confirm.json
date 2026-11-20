@@ -142,12 +142,12 @@
       "mcnemar_real": {
         "gained": 0,
         "lost": 20,
-        "p": 0.0
+        "p": 1.9073486328125e-06
       },
       "mcnemar_random": {
         "gained": 8,
         "lost": 3,
-        "p": 0.22656
+        "p": 0.2265625
       },
       "polarity_confirmed": false
     },
@@ -211,7 +211,7 @@
       "mcnemar_real": {
         "gained": 13,
         "lost": 0,
-        "p": 0.00024
+        "p": 0.000244140625
       },
       "mcnemar_random": {
         "gained": 1,
@@ -280,7 +280,7 @@
       "mcnemar_real": {
         "gained": 0,
         "lost": 18,
-        "p": 1e-05
+        "p": 7.62939453125e-06
       },
       "mcnemar_random": {
         "gained": 6,

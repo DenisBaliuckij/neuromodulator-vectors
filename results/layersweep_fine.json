@@ -32,7 +32,7 @@
           "mean_random": -1.986,
           "wins": 48,
           "trials": 48,
-          "p": 0.0,
+          "p": 7.105427357601002e-15,
           "genuine_control": false
         },
         "4": {
@@ -62,7 +62,7 @@
           "mean_random": 0.852,
           "wins": 26,
           "trials": 48,
-          "p": 0.665466,
+          "p": 0.6654658120766186,
           "genuine_control": false
         },
         "10": {
@@ -72,7 +72,7 @@
           "mean_random": 1.305,
           "wins": 45,
           "trials": 48,
-          "p": 0.0,
+          "p": 1.312585595769633e-10,
           "genuine_control": true
         },
         "12": {
@@ -82,7 +82,7 @@
           "mean_random": 1.742,
           "wins": 47,
           "trials": 48,
-          "p": 0.0,
+          "p": 3.481659405224491e-13,
           "genuine_control": false
         },
         "14": {
@@ -92,7 +92,7 @@
           "mean_random": -1.714,
           "wins": 7,
           "trials": 46,
-          "p": 2e-06,
+          "p": 1.831543272601266e-06,
           "genuine_control": false
         },
         "16": {
@@ -132,7 +132,7 @@
           "mean_random": -0.305,
           "wins": 48,
           "trials": 48,
-          "p": 0.0,
+          "p": 7.105427357601002e-15,
           "genuine_control": true
         },
         "24": {
@@ -142,7 +142,7 @@
           "mean_random": -0.203,
           "wins": 45,
           "trials": 46,
-          "p": 0.0,
+          "p": 1.3358203432289883e-12,
           "genuine_control": true
         },
         "26": {
@@ -169,7 +169,7 @@
         "mean_random": -0.305,
         "wins": 48,
         "trials": 48,
-        "p": 0.0,
+        "p": 7.105427357601002e-15,
         "genuine_control": true
       }
     },
@@ -184,7 +184,7 @@
           "mean_random": -2.964,
           "wins": 20,
           "trials": 60,
-          "p": 0.013489,
+          "p": 0.01348929373119186,
           "genuine_control": false
         },
         "4": {
@@ -194,7 +194,7 @@
           "mean_random": 1.439,
           "wins": 38,
           "trials": 59,
-          "p": 0.036343,
+          "p": 0.036343179957053884,
           "genuine_control": true
         },
         "6": {
@@ -214,7 +214,7 @@
           "mean_random": 0.956,
           "wins": 60,
           "trials": 60,
-          "p": 0.0,
+          "p": 1.734723475976807e-18,
           "genuine_control": true
         },
         "10": {
@@ -224,7 +224,7 @@
           "mean_random": 4.396,
           "wins": 60,
           "trials": 60,
-          "p": 0.0,
+          "p": 1.734723475976807e-18,
           "genuine_control": false
         },
         "12": {
@@ -264,7 +264,7 @@
           "mean_random": 3.642,
           "wins": 36,
           "trials": 59,
-          "p": 0.117477,
+          "p": 0.11747735024505848,
           "genuine_control": false
         },
         "20": {
@@ -274,7 +274,7 @@
           "mean_random": -0.484,
           "wins": 38,
           "trials": 60,
-          "p": 0.051894,
+          "p": 0.051893895928921435,
           "genuine_control": false
         },
         "22": {
@@ -284,7 +284,7 @@
           "mean_random": 1.605,
           "wins": 32,
           "trials": 60,
-          "p": 0.698883,
+          "p": 0.6988834276200055,
           "genuine_control": false
         },
         "24": {
@@ -294,7 +294,7 @@
           "mean_random": 1.671,
           "wins": 47,
           "trials": 52,
-          "p": 0.0,
+          "p": 1.2848229147266466e-09,
           "genuine_control": false
         },
         "26": {
@@ -320,7 +320,7 @@
         "mean_random": 0.956,
         "wins": 60,
         "trials": 60,
-        "p": 0.0,
+        "p": 1.734723475976807e-18,
         "genuine_control": true
       }
     },
@@ -335,7 +335,7 @@
           "mean_random": -3.482,
           "wins": 28,
           "trials": 28,
-          "p": 0.0,
+          "p": 7.450580596923828e-09,
           "genuine_control": true
         },
         "4": {
@@ -345,7 +345,7 @@
           "mean_random": -1.007,
           "wins": 22,
           "trials": 28,
-          "p": 0.003719,
+          "p": 0.0037191659212112427,
           "genuine_control": true
         },
         "6": {
@@ -365,7 +365,7 @@
           "mean_random": -3.442,
           "wins": 15,
           "trials": 28,
-          "p": 0.850554,
+          "p": 0.8505540192127228,
           "genuine_control": false
         },
         "10": {
@@ -471,7 +471,7 @@
         "mean_random": -3.482,
         "wins": 28,
         "trials": 28,
-        "p": 0.0,
+        "p": 7.450580596923828e-09,
         "genuine_control": true
       }
     },
@@ -486,7 +486,7 @@
           "mean_random": -1.414,
           "wins": 22,
           "trials": 24,
-          "p": 3.6e-05,
+          "p": 3.5881996154785156e-05,
           "genuine_control": true
         },
         "4": {
@@ -496,7 +496,7 @@
           "mean_random": -8.155,
           "wins": 0,
           "trials": 24,
-          "p": 0.0,
+          "p": 1.1920928955078125e-07,
           "genuine_control": false
         },
         "6": {
@@ -516,7 +516,7 @@
           "mean_random": -2.056,
           "wins": 15,
           "trials": 24,
-          "p": 0.307456,
+          "p": 0.30745625495910645,
           "genuine_control": false
         },
         "10": {
@@ -526,7 +526,7 @@
           "mean_random": -0.621,
           "wins": 24,
           "trials": 24,
-          "p": 0.0,
+          "p": 1.1920928955078125e-07,
           "genuine_control": true
         },
         "12": {
@@ -546,7 +546,7 @@
           "mean_random": -2.431,
           "wins": 24,
           "trials": 24,
-          "p": 0.0,
+          "p": 1.1920928955078125e-07,
           "genuine_control": true
         },
         "16": {
@@ -556,7 +556,7 @@
           "mean_random": -5.314,
           "wins": 0,
           "trials": 24,
-          "p": 0.0,
+          "p": 1.1920928955078125e-07,
           "genuine_control": false
         },
         "18": {
@@ -566,7 +566,7 @@
           "mean_random": -3.046,
           "wins": 13,
           "trials": 24,
-          "p": 0.83882,
+          "p": 0.8388197422027588,
           "genuine_control": false
         },
         "20": {
@@ -576,7 +576,7 @@
           "mean_random": 2.778,
           "wins": 3,
           "trials": 24,
-          "p": 0.000277,
+          "p": 0.0002771615982055664,
           "genuine_control": false
         },
         "22": {
@@ -586,7 +586,7 @@
           "mean_random": -1.955,
           "wins": 18,
           "trials": 24,
-          "p": 0.022656,
+          "p": 0.022655844688415527,
           "genuine_control": true
         },
         "24": {
@@ -596,7 +596,7 @@
           "mean_random": -1.914,
           "wins": 18,
           "trials": 24,
-          "p": 0.022656,
+          "p": 0.022655844688415527,
           "genuine_control": true
         },
         "26": {
@@ -606,7 +606,7 @@
           "mean_random": -2.55,
           "wins": 6,
           "trials": 24,
-          "p": 0.022656,
+          "p": 0.022655844688415527,
           "genuine_control": false
         }
       },
@@ -625,7 +625,7 @@
         "mean_random": -0.621,
         "wins": 24,
         "trials": 24,
-        "p": 0.0,
+        "p": 1.1920928955078125e-07,
         "genuine_control": true
       }
     }
