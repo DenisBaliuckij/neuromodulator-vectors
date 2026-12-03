@@ -25,10 +25,13 @@ from nmvec.layers import num_layers                           # noqa: E402
 from nmvec.prompts import gen_prompt                           # noqa: E402
 from nmvec.score import choice_logits_batch                   # noqa: E402
 from nmvec.stats import mean, sign_test, two_sided_binom_p    # noqa: E402
+from nmvec.peritem import PerItemLog                          # noqa: E402
 
 MODEL = os.environ.get("NMVEC_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 DEV = os.environ.get("NMVEC_DEVICE", "cuda")
 OUT = os.environ.get("NMVEC_OUT", "/app/results/h3.json")
+PERITEM = os.environ.get("NMVEC_PERITEM", OUT[:-5] + "_peritem.csv" if OUT.endswith(".json") else OUT + "_peritem.csv")
+SEED = int(os.environ.get("NMVEC_SEED", "0"))
 DTYPE = torch.bfloat16 if DEV == "cuda" else torch.float32
 ALPHAS = [float(a) for a in os.environ.get("NMVEC_ALPHAS", "-1.5,-1,-0.5,0,0.5,1,1.5,2").split(",")]
 INNER = [a for a in ALPHAS if 0 < abs(a) <= 1.5]
@@ -72,7 +75,7 @@ def main() -> int:
     items = data_h3.trick_items(tok)
     pos, neg = data_h3.careful_pairs(tok)
     vec = unit_inject(model, tok, pos, neg, layer)
-    torch.manual_seed(0); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
+    torch.manual_seed(SEED); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
     res = {"model": MODEL, "layer": layer, "n": len(items), "alphas": ALPHAS, "readout": "logit-margin"}
     print(f"{MODEL} layers={nl} steer_layer={layer} n={len(items)}", flush=True)
 
@@ -102,6 +105,18 @@ def main() -> int:
     astar = max(INNER or ALPHAS, key=lambda a: res["curve_real"][str(a)])  # alpha that most RAISES correct margin
     direction = 1.0
     wins, trials, p = sign_test([direction * (per_real[astar][j] - per_rand[astar][j]) for j in range(len(items))])
+    plog = PerItemLog()
+    for j, it in enumerate(items):
+        tl = it.get("answer", "")
+        for a in ALPHAS:
+            bm, rm, nm = m0[j], m0[j] + per_real[a][j], m0[j] + per_rand[a][j]
+            plog.add(model=MODEL, checkpoint=MODEL, axis="careful_h3", neuromodulator="acetylcholine",
+                     layer=layer, seed=SEED, split="eval", item_id=j, alpha=a, target_letter=tl,
+                     baseline_margin=round(bm, 4), real_margin=round(rm, 4), random_margin=round(nm, 4),
+                     prompt_margin=round(p_m[j], 4), real_shift=round(per_real[a][j], 4),
+                     random_shift=round(per_rand[a][j], 4),
+                     baseline_choice=tl if bm >= 0 else "other", real_choice=tl if rm >= 0 else "other",
+                     random_choice=tl if nm >= 0 else "other", is_alpha_star=int(a == astar))
     best_acc_a = max(res["steer_acc"], key=lambda k: res["steer_acc"][k])
     # McNemar: base wrong -> steered(best acc) right, vs reverse
     _, _ = base_acc, 0
@@ -126,6 +141,8 @@ def main() -> int:
     with open(OUT, "w") as f:
         json.dump(res, f, indent=2, ensure_ascii=False)
     print(f"\nsaved {OUT} ({res['total_seconds']}s)")
+    nrows = plog.write(PERITEM)
+    print(f"saved {PERITEM} ({nrows} per-item rows: incl. per-item prompt-control margin)")
     return 0
 
 

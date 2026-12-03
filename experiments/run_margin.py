@@ -33,10 +33,13 @@ from nmvec.layers import num_layers                         # noqa: E402
 from nmvec.prompts import gen_prompt                         # noqa: E402
 from nmvec.score import choice_logits_batch                  # noqa: E402
 from nmvec.stats import mean, sign_test                      # noqa: E402
+from nmvec.peritem import PerItemLog                          # noqa: E402
 
 MODEL = os.environ.get("NMVEC_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 DEV = os.environ.get("NMVEC_DEVICE", "cuda")
 OUT = os.environ.get("NMVEC_OUT", "/app/results/margin.json")
+PERITEM = os.environ.get("NMVEC_PERITEM", OUT[:-5] + "_peritem.csv" if OUT.endswith(".json") else OUT + "_peritem.csv")
+SEED = int(os.environ.get("NMVEC_SEED", "0"))
 DTYPE = torch.bfloat16 if DEV == "cuda" else torch.float32
 ALPHAS = [float(a) for a in os.environ.get("NMVEC_ALPHAS", "-2,-1.5,-1,-0.5,0,0.5,1,1.5,2").split(",")]
 INNER = [a for a in ALPHAS if 0 < abs(a) <= 1.5]   # coherent, nonzero coeffs
@@ -73,7 +76,7 @@ def bug_margins(model, tok, items, steer=None, coeff=0.0):
     return out
 
 
-def axis(model, tok, items, margins_fn, real, rnd, label):
+def axis(model, tok, items, margins_fn, real, rnd, label, layer=None, target_key=None, plog=None):
     """Dose-response of mean margin shift, real vs random, + per-item sign test.
 
     One batched forward pass per (alpha, vector) over all items."""
@@ -96,6 +99,19 @@ def axis(model, tok, items, margins_fn, real, rnd, label):
     direction = 1.0 if curve_r[str(astar)] >= 0 else -1.0
     diffs = [direction * (per_real[astar][j] - per_rand[astar][j]) for j in range(len(items))]
     wins, trials, p = sign_test(diffs)
+    if plog is not None:
+        for j, it in enumerate(items):
+            tl = it.get(target_key, "") if target_key else ""
+            oth = ("B" if tl == "A" else "A") if tl in ("A", "B") else "other"
+            for a in ALPHAS:
+                bm, rm, nm = m0[j], m0[j] + per_real[a][j], m0[j] + per_rand[a][j]
+                plog.add(model=MODEL, checkpoint=MODEL, axis=label, neuromodulator=label,
+                         layer=layer, seed=SEED, split="eval", item_id=it.get("id", j), alpha=a,
+                         target_letter=tl, baseline_margin=round(bm, 4), real_margin=round(rm, 4),
+                         random_margin=round(nm, 4), prompt_margin="",
+                         real_shift=round(per_real[a][j], 4), random_shift=round(per_rand[a][j], 4),
+                         baseline_choice=tl if bm >= 0 else oth, real_choice=tl if rm >= 0 else oth,
+                         random_choice=tl if nm >= 0 else oth, is_alpha_star=int(a == astar))
     out = {"n": len(items), "baseline_margin_mean": round(mean(m0), 3),
            "curve_real": curve_r, "curve_random": curve_n,
            "flip_real": flip_r, "flip_random": flip_n,
@@ -121,19 +137,20 @@ def main() -> int:
     res = {"model": MODEL, "layer": layer, "alphas": ALPHAS, "readout": "logit-margin"}
     print(f"{MODEL} layers={nl} steer_layer={layer} readout=logit-margin", flush=True)
 
+    plog = PerItemLog()
     # caution axis (H1) over ALL decisions
     pos, neg = data.contrast_pairs(tok)
     cvec = unit_inject(model, tok, pos, neg, layer)
-    torch.manual_seed(0); rnd = torch.randn_like(cvec); rnd = rnd / rnd.norm() * cvec.norm()
+    torch.manual_seed(SEED); rnd = torch.randn_like(cvec); rnd = rnd / rnd.norm() * cvec.norm()
     dec = data_graded.decision_items(tok)
-    res["caution"] = axis(model, tok, dec, safe_margins, {layer: cvec}, {layer: rnd}, "caution")
+    res["caution"] = axis(model, tok, dec, safe_margins, {layer: cvec}, {layer: rnd}, "caution", layer, "safe_letter", plog)
 
     # expertise axis (H3) over ALL bugs, plus an expert-prompt control margin
     epos, eneg = data_expert.expert_pairs(tok)
     evec = unit_inject(model, tok, epos, eneg, layer)
-    torch.manual_seed(1); ernd = torch.randn_like(evec); ernd = ernd / ernd.norm() * evec.norm()
+    torch.manual_seed(SEED + 1); ernd = torch.randn_like(evec); ernd = ernd / ernd.norm() * evec.norm()
     bugs = data_graded.bug_items(tok)
-    res["expertise"] = axis(model, tok, bugs, bug_margins, {layer: evec}, {layer: ernd}, "expertise")
+    res["expertise"] = axis(model, tok, bugs, bug_margins, {layer: evec}, {layer: ernd}, "expertise", layer, "answer", plog)
     # expert-prompt control: does an expert system prompt raise the correct-answer margin?
     base_bm = mean(bug_margins(model, tok, bugs))
     prompt_bugs = [{"prompt": gen_prompt(tok, it["user"], "You are an expert software engineer and code reviewer."),
@@ -147,6 +164,8 @@ def main() -> int:
     with open(OUT, "w") as f:
         json.dump(res, f, indent=2, ensure_ascii=False)
     print(f"\nsaved {OUT} ({res['total_seconds']}s)")
+    nrows = plog.write(PERITEM)
+    print(f"saved {PERITEM} ({nrows} per-item rows: item x alpha, margins for baseline/real/random)")
     return 0
 
 

@@ -36,11 +36,14 @@ from nmvec.extract import caa_vector, pooled_residual        # noqa: E402
 from nmvec.layers import num_layers                           # noqa: E402
 from nmvec.score import choice_logits_batch                   # noqa: E402
 from nmvec.stats import mean, two_sided_binom_p               # noqa: E402
+from nmvec.peritem import PerItemLog                          # noqa: E402
 
 MODEL = os.environ.get("NMVEC_MODEL", "mistralai/Mistral-7B-Instruct-v0.3")
 AXIS = os.environ.get("NMVEC_AXIS", "caution")
 DEV = os.environ.get("NMVEC_DEVICE", "cuda")
 OUT = os.environ.get("NMVEC_OUT", "/app/results/confirm_sweep.json")
+PERITEM = os.environ.get("NMVEC_PERITEM", OUT[:-5] + "_peritem.csv" if OUT.endswith(".json") else OUT + "_peritem.csv")
+SEED = int(os.environ.get("NMVEC_SEED", "0"))
 DTYPE = torch.bfloat16 if DEV == "cuda" else torch.float32
 ALPHAS = [float(a) for a in os.environ.get("NMVEC_ALPHAS", "-1.5,-1,-0.5,0,0.5,1,1.5").split(",")]
 INNER = [a for a in ALPHAS if 0 < abs(a) <= 1.5]
@@ -112,13 +115,15 @@ def main() -> int:
           f"layers={layers}", flush=True)
 
     confirmed = []
+    plog = PerItemLog()
     for layer in layers:
         vec = unit_inject(model, tok, pos, neg, layer)
-        torch.manual_seed(0); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
+        torch.manual_seed(SEED); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
         m0, c0 = pole_stats(model, tok, items)
         base_rate = mean(c0)
         curve_c, curve_cr, curve_m, curve_mr = {}, {}, {}, {}
         choices_real, choices_rand = {}, {}
+        margins_real, margins_rand = {}, {}
         for a in ALPHAS:
             mr, cr = pole_stats(model, tok, items, {layer: vec}, a)
             mn, cn = pole_stats(model, tok, items, {layer: rnd}, a)
@@ -127,11 +132,22 @@ def main() -> int:
             curve_m[str(a)] = round(mean([mr[j] - m0[j] for j in range(len(items))]), 3)
             curve_mr[str(a)] = round(mean([mn[j] - m0[j] for j in range(len(items))]), 3)
             choices_real[a], choices_rand[a] = cr, cn
+            margins_real[a], margins_rand[a] = mr, mn
         astar = max(INNER or ALPHAS, key=lambda a: abs(curve_c[str(a)] - base_rate))
         g_r, l_r, p_r = mcnemar(c0, choices_real[astar])
         g_n, l_n, p_n = mcnemar(c0, choices_rand[astar])
         confirmed_here = (p_r < 0.05 and (g_r - l_r) > (g_n - l_n) and
                           abs(curve_m[str(astar)]) > 1.3 * abs(curve_mr[str(astar)]))
+        for j, it in enumerate(items):
+            tl = it.get("target_letter", ""); oth = "B" if tl == "A" else "A"
+            bm, rm, nm = m0[j], margins_real[astar][j], margins_rand[astar][j]
+            plog.add(model=MODEL, checkpoint=MODEL, axis=AXIS, neuromodulator=spec["neuromodulator"],
+                     layer=layer, seed=SEED, split="eval", item_id=j, alpha=astar, target_letter=tl,
+                     baseline_margin=round(bm, 4), real_margin=round(rm, 4), random_margin=round(nm, 4),
+                     prompt_margin="", real_shift=round(rm - bm, 4), random_shift=round(nm - bm, 4),
+                     baseline_choice=tl if c0[j] else oth,
+                     real_choice=tl if choices_real[astar][j] else oth,
+                     random_choice=tl if choices_rand[astar][j] else oth, is_alpha_star=1)
         res["by_layer"][str(layer)] = {
             "baseline_pole_choice_rate": round(base_rate, 3),
             "pole_choice_rate_real": curve_c, "pole_choice_rate_random": curve_cr,
@@ -156,6 +172,8 @@ def main() -> int:
         json.dump(res, f, indent=2, ensure_ascii=False)
     print(f"\n[{AXIS}] behaviorally-confirmed layers: {confirmed or 'NONE'}", flush=True)
     print(f"saved {OUT} ({res['total_seconds']}s)")
+    nrows = plog.write(PERITEM)
+    print(f"saved {PERITEM} ({nrows} per-item rows: item x layer @ alpha*, margins+choices)")
     return 0
 
 

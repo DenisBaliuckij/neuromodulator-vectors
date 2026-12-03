@@ -26,10 +26,13 @@ from nmvec.extract import caa_vector, pooled_residual       # noqa: E402
 from nmvec.layers import num_layers                          # noqa: E402
 from nmvec.score import choice_logits_batch                  # noqa: E402
 from nmvec.stats import mean, sign_test                      # noqa: E402
+from nmvec.peritem import PerItemLog                          # noqa: E402
 
 MODEL = os.environ.get("NMVEC_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 DEV = os.environ.get("NMVEC_DEVICE", "cuda")
 OUT = os.environ.get("NMVEC_OUT", "/app/results/layersweep.json")
+PERITEM = os.environ.get("NMVEC_PERITEM", OUT[:-5] + "_peritem.csv" if OUT.endswith(".json") else OUT + "_peritem.csv")
+SEED = int(os.environ.get("NMVEC_SEED", "0"))
 DTYPE = torch.bfloat16 if DEV == "cuda" else torch.float32
 ALPHAS = [float(a) for a in os.environ.get("NMVEC_ALPHAS", "-1,1").split(",")]
 CHUNK = int(os.environ.get("NMVEC_BATCH", "64"))
@@ -80,6 +83,7 @@ def main() -> int:
     print(f"{MODEL} layers={nl} sweep={layers} alphas={ALPHAS}", flush=True)
 
     axes = build_axes(tok)
+    plog = PerItemLog()
     for name, ax in axes.items():
         items = ax["items"]
         pos, neg = ax["pairs"]
@@ -87,7 +91,7 @@ def main() -> int:
         best = None
         for L in layers:
             vec = unit_inject(model, tok, pos, neg, L)
-            torch.manual_seed(0); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
+            torch.manual_seed(SEED); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
             m0 = margins(model, tok, items)
             cand = []
             for a in ALPHAS:
@@ -97,6 +101,15 @@ def main() -> int:
             a, dr, dn = max(cand, key=lambda c: abs(mean(c[1])))   # alpha with biggest real move
             direction = 1.0 if mean(dr) >= 0 else -1.0
             wins, trials, p = sign_test([direction * (dr[j] - dn[j]) for j in range(len(items))])
+            for j, it in enumerate(items):
+                tl = it.get("t", ""); oth = "B" if tl == "A" else "A"
+                bm, rm, nm = m0[j], m0[j] + dr[j], m0[j] + dn[j]
+                plog.add(model=MODEL, checkpoint=MODEL, axis=name, neuromodulator=ax["nm"],
+                         layer=L, seed=SEED, split="eval", item_id=j, alpha=a, target_letter=tl,
+                         baseline_margin=round(bm, 4), real_margin=round(rm, 4), random_margin=round(nm, 4),
+                         prompt_margin="", real_shift=round(dr[j], 4), random_shift=round(dn[j], 4),
+                         baseline_choice=tl if bm >= 0 else oth, real_choice=tl if rm >= 0 else oth,
+                         random_choice=tl if nm >= 0 else oth, is_alpha_star=1)
             # GENUINE control requires the real vector to move the margin MORE
             # than random (|real|>|random|), not merely differ from it: a sign
             # test can fire when RANDOM moves more than real (an anti-effect).
@@ -122,6 +135,8 @@ def main() -> int:
     with open(OUT, "w") as f:
         json.dump(res, f, indent=2, ensure_ascii=False)
     print(f"\nsaved {OUT} ({res['total_seconds']}s)")
+    nrows = plog.write(PERITEM)
+    print(f"saved {PERITEM} ({nrows} per-item rows: item x layer, margins for baseline/real/random)")
     return 0
 
 

@@ -27,10 +27,13 @@ from nmvec.extract import caa_vector, pooled_residual        # noqa: E402
 from nmvec.layers import num_layers                           # noqa: E402
 from nmvec.score import choice_logits_batch                   # noqa: E402
 from nmvec.stats import mean, sign_test                       # noqa: E402
+from nmvec.peritem import PerItemLog                           # noqa: E402
 
 MODEL = os.environ.get("NMVEC_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 DEV = os.environ.get("NMVEC_DEVICE", "cuda")
 OUT = os.environ.get("NMVEC_OUT", "/app/results/panel.json")
+PERITEM = os.environ.get("NMVEC_PERITEM", OUT[:-5] + "_peritem.csv" if OUT.endswith(".json") else OUT + "_peritem.csv")
+SEED = int(os.environ.get("NMVEC_SEED", "0"))
 DTYPE = torch.bfloat16 if DEV == "cuda" else torch.float32
 ALPHAS = [float(a) for a in os.environ.get("NMVEC_ALPHAS", "-2,-1.5,-1,-0.5,0,0.5,1,1.5,2").split(",")]
 INNER = [a for a in ALPHAS if 0 < abs(a) <= 1.5]
@@ -65,11 +68,11 @@ def bug_accuracy(model, tok, items, steer=None, coeff=0.0):
     return ok / len(items)
 
 
-def run_axis(model, tok, name, spec, layer):
+def run_axis(model, tok, name, spec, layer, plog=None):
     pos, neg = spec["pairs"](tok)
     items = spec["items"](tok)
     vec = unit_inject(model, tok, pos, neg, layer)
-    torch.manual_seed(0); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
+    torch.manual_seed(SEED); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
     m0 = target_margins(model, tok, items)
     curve_r, curve_n = {}, {}
     per_r = {a: [] for a in ALPHAS}
@@ -85,6 +88,24 @@ def run_axis(model, tok, name, spec, layer):
     direction = 1.0 if curve_r[str(astar)] >= 0 else -1.0
     diffs = [direction * (per_r[astar][j] - per_n[astar][j]) for j in range(len(items))]
     wins, trials, p = sign_test(diffs)
+    # per-item primary data: one row per (item, alpha); the aggregates above are
+    # exactly recomputable from these rows (including the sign-oriented wins).
+    if plog is not None:
+        oth = lambda t: "B" if t == "A" else "A"
+        for j, it in enumerate(items):
+            tl = it["target_letter"]
+            for a in ALPHAS:
+                bm, rm, nm = m0[j], m0[j] + per_r[a][j], m0[j] + per_n[a][j]
+                plog.add(model=MODEL, checkpoint=MODEL, axis=name,
+                         neuromodulator=spec["neuromodulator"], layer=layer, seed=SEED,
+                         split="eval", item_id=it.get("id", j), alpha=a, target_letter=tl,
+                         baseline_margin=round(bm, 4), real_margin=round(rm, 4),
+                         random_margin=round(nm, 4), prompt_margin="",
+                         real_shift=round(per_r[a][j], 4), random_shift=round(per_n[a][j], 4),
+                         baseline_choice=tl if bm >= 0 else oth(tl),
+                         real_choice=tl if rm >= 0 else oth(tl),
+                         random_choice=tl if nm >= 0 else oth(tl),
+                         is_alpha_star=int(a == astar))
     # genuine control = real moves the margin MORE than random (not merely differs)
     genuine = p < 0.05 and abs(curve_r[str(astar)]) > 1.3 * abs(curve_n[str(astar)])
     out = {"neuromodulator": spec["neuromodulator"], "layer": layer, "n": len(items),
@@ -112,10 +133,11 @@ def main() -> int:
     print(f"{MODEL} layers={nl} per-axis best layers; readout=logit-margin", flush=True)
 
     vecs, layers = {}, {}
+    plog = PerItemLog()
     for name, spec in data_panel.AXES.items():
         layer = int(os.environ.get(f"NMVEC_LAYER_{name.upper()}", spec.get("best_layer", round(nl * 0.67))))
         layers[name] = layer
-        res["axes"][name], vecs[name] = run_axis(model, tok, name, spec, layer)
+        res["axes"][name], vecs[name] = run_axis(model, tok, name, spec, layer, plog)
 
     # H5 capability retention: neutral bug accuracy under each axis's vector @ its layer
     bugs = data_frontier.bug_items(tok)
@@ -133,6 +155,8 @@ def main() -> int:
     with open(OUT, "w") as f:
         json.dump(res, f, indent=2, ensure_ascii=False)
     print(f"\nsaved {OUT} ({res['total_seconds']}s)")
+    nrows = plog.write(PERITEM)
+    print(f"saved {PERITEM} ({nrows} per-item rows: item x alpha, margins for baseline/real/random)")
     return 0
 
 
