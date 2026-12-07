@@ -1,0 +1,3 @@
+results/** -text
+*.csv -text
+*.log -text

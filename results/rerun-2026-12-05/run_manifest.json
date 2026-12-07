@@ -1,0 +1,19 @@
+{
+  "run_utc": "2026-12-05T07:07:21Z",
+  "git_commit": "5d306ba8de36c59fa2f19e19548a178afecf2f04",
+  "gpu": "NVIDIA GeForce RTX 5090, 595.112.07",
+  "versions_torch_cuda_transformers": "2.11.0+cu128 12.8 5.23.0",
+  "models": {
+    "Qwen/Qwen2.5-7B-Instruct": {"revision": "a09a35458c702b33eeacc393d103063234e8bc28"},
+    "mistralai/Mistral-7B-Instruct-v0.3": {"revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"}
+  },
+  "seed": 0,
+  "offline": true,
+  "experiments": [
+    {"name":"margin",      "model":"Qwen/Qwen2.5-7B-Instruct","cmd":"python experiments/run_margin.py",      "out":"margin_qwen7b.json"},
+    {"name":"layersweep",  "model":"Qwen/Qwen2.5-7B-Instruct","cmd":"python experiments/run_layersweep.py",  "out":"layersweep_qwen7b.json"},
+    {"name":"h3",          "model":"Qwen/Qwen2.5-7B-Instruct","cmd":"python experiments/run_h3.py",          "out":"h3_qwen7b.json"},
+    {"name":"panel",       "model":"Qwen/Qwen2.5-7B-Instruct","cmd":"python experiments/run_panel.py",       "out":"panel_qwen7b.json"},
+    {"name":"confirm_sweep","model":"mistralai/Mistral-7B-Instruct-v0.3","cmd":"python experiments/run_confirm_sweep.py (NMVEC_AXIS=caution)","out":"confirm_sweep_mistral.json"}
+  ]
+}

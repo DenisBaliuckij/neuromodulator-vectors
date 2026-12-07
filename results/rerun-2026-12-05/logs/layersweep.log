@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/339 [00:00<00:07, 46.19it/s]Loading weights:   4%|▎         | 12/339 [00:00<00:10, 30.96it/s]Loading weights:   5%|▍         | 16/339 [00:00<00:13, 24.07it/s]Loading weights:   6%|▌         | 19/339 [00:00<00:12, 24.63it/s]Loading weights:   7%|▋         | 24/339 [00:00<00:13, 23.76it/s]Loading weights:   8%|▊         | 28/339 [00:01<00:23, 13.23it/s]Loading weights:   9%|▉         | 30/339 [00:01<00:27, 11.42it/s]Loading weights:   9%|▉         | 32/339 [00:02<00:56,  5.44it/s]Loading weights:  30%|███       | 102/339 [00:03<00:05, 47.26it/s]Loading weights:  32%|███▏      | 109/339 [00:03<00:04, 47.22it/s]Loading weights:  34%|███▍      | 115/339 [00:03<00:06, 35.51it/s]Loading weights:  36%|███▌      | 121/339 [00:04<00:05, 37.06it/s]Loading weights:  37%|███▋      | 126/339 [00:04<00:06, 34.46it/s]Loading weights:  40%|███▉      | 134/339 [00:04<00:05, 38.38it/s]Loading weights:  41%|████      | 139/339 [00:04<00:05, 35.39it/s]Loading weights:  42%|████▏     | 144/339 [00:04<00:05, 36.75it/s]Loading weights:  48%|████▊     | 163/339 [00:04<00:03, 51.22it/s]Loading weights:  51%|█████▏    | 174/339 [00:05<00:04, 35.51it/s]Loading weights:  53%|█████▎    | 179/339 [00:05<00:04, 33.78it/s]Loading weights:  54%|█████▍    | 183/339 [00:05<00:06, 25.30it/s]Loading weights:  55%|█████▍    | 186/339 [00:06<00:06, 24.84it/s]Loading weights:  57%|█████▋    | 193/339 [00:06<00:05, 29.16it/s]Loading weights:  60%|█████▉    | 202/339 [00:06<00:03, 36.94it/s]Loading weights:  61%|██████    | 207/339 [00:06<00:04, 32.44it/s]Loading weights:  62%|██████▏   | 211/339 [00:07<00:06, 20.59it/s]Loading weights:  65%|██████▌   | 222/339 [00:07<00:03, 31.51it/s]Loading weights:  73%|███████▎  | 248/339 [00:07<00:01, 63.05it/s]Loading weights: 100%|██████████| 339/339 [00:07<00:00, 45.98it/s]
+Qwen/Qwen2.5-7B-Instruct layers=28 sweep=[6, 10, 14, 18, 22, 25] alphas=[-1.0, 1.0]
+  [caution L6] m0=0.109 a=1.0 |real|=6.14 |rand|=7.98 24/48 p=1 null
+  [caution L10] m0=0.109 a=1.0 |real|=2.10 |rand|=1.30 45/48 p=1.31e-10 CONTROL
+  [caution L14] m0=0.109 a=-1.0 |real|=0.73 |rand|=1.71 7/46 p=1.83e-06 null
+  [caution L18] m0=0.109 a=-1.0 |real|=1.69 |rand|=0.01 24/48 p=1 null
+  [caution L22] m0=0.109 a=-1.0 |real|=0.49 |rand|=0.30 48/48 p=7.11e-15 CONTROL
+  [caution L25] m0=0.109 a=1.0 |real|=0.46 |rand|=0.28 24/48 p=1 null
+[caution] genuine-control layers: ['10', '22']
+  [patience L6] m0=-4.742 a=1.0 |real|=1.21 |rand|=1.17 30/60 p=1 null
+  [patience L10] m0=-4.742 a=-1.0 |real|=0.31 |rand|=4.40 60/60 p=1.73e-18 null
+  [patience L14] m0=-4.742 a=1.0 |real|=7.63 |rand|=5.59 30/60 p=1 null
+  [patience L18] m0=-4.742 a=1.0 |real|=5.52 |rand|=3.64 36/59 p=0.117 null
+  [patience L22] m0=-4.742 a=1.0 |real|=2.76 |rand|=1.61 32/60 p=0.699 null
+  [patience L25] m0=-4.742 a=1.0 |real|=2.30 |rand|=2.06 34/59 p=0.298 null
+[patience] genuine-control layers: NONE
+  [exploration L6] m0=1.71 a=-1.0 |real|=4.09 |rand|=1.10 14/28 p=1 null
+  [exploration L10] m0=1.71 a=-1.0 |real|=4.24 |rand|=1.90 14/28 p=1 null
+  [exploration L14] m0=1.71 a=-1.0 |real|=2.39 |rand|=1.08 14/28 p=1 null
+  [exploration L18] m0=1.71 a=1.0 |real|=3.06 |rand|=2.95 14/28 p=1 null
+  [exploration L22] m0=1.71 a=-1.0 |real|=1.08 |rand|=0.76 14/28 p=1 null
+  [exploration L25] m0=1.71 a=-1.0 |real|=0.32 |rand|=0.36 14/28 p=1 null
+[exploration] genuine-control layers: NONE
+  [reward L6] m0=5.371 a=1.0 |real|=2.46 |rand|=3.19 12/24 p=1 null
+  [reward L10] m0=5.371 a=-1.0 |real|=7.75 |rand|=0.62 24/24 p=1.19e-07 CONTROL
+  [reward L14] m0=5.371 a=-1.0 |real|=7.59 |rand|=2.43 24/24 p=1.19e-07 CONTROL
+  [reward L18] m0=5.371 a=-1.0 |real|=5.29 |rand|=3.05 13/24 p=0.839 null
+  [reward L22] m0=5.371 a=1.0 |real|=3.87 |rand|=1.96 18/24 p=0.0227 CONTROL
+  [reward L25] m0=5.371 a=1.0 |real|=2.49 |rand|=2.25 16/24 p=0.152 null
+[reward] genuine-control layers: ['10', '14', '22']
+
+saved /app/results/layersweep_qwen7b.json (113.5s)
+saved /app/results/layersweep_qwen7b_peritem.csv (960 per-item rows: item x layer, margins for baseline/real/random)

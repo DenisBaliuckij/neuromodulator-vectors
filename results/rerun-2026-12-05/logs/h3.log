@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  20%|██        | 68/339 [00:00<00:00, 554.74it/s]Loading weights:  37%|███▋      | 124/339 [00:00<00:01, 130.26it/s]Loading weights:  45%|████▌     | 153/339 [00:01<00:01, 136.50it/s]Loading weights:  52%|█████▏    | 176/339 [00:01<00:01, 121.96it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 264.45it/s]
+Qwen/Qwen2.5-7B-Instruct layers=28 steer_layer=19 n=18
+[base] acc=0.778 (non-saturated target) margin=7.962
+[careful] base acc=0.778 prompt=0.833 best_steer_acc=0.778 (a=0.0) | margin a*=-0.5 real=0.025 rand=-0.15 sign 8/18 p=0.815 | McNemar +0/-0
+
+saved /app/results/h3_qwen7b.json (67.2s)
+saved /app/results/h3_qwen7b_peritem.csv (144 per-item rows: incl. per-item prompt-control margin)

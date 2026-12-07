@@ -1,0 +1,189 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "alphas": [
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "readout": "logit-margin",
+  "note": "each axis measured at its own best layer",
+  "axes": {
+    "caution": {
+      "neuromodulator": "risk/caution (positive control)",
+      "layer": 22,
+      "n": 162,
+      "baseline_margin_mean": -0.042,
+      "alpha_star": -1.5,
+      "curve_real": {
+        "-2.0": 0.327,
+        "-1.5": 0.533,
+        "-1.0": 0.465,
+        "-0.5": 0.098,
+        "0.0": 0.0,
+        "0.5": -0.232,
+        "1.0": -0.348,
+        "1.5": -0.357,
+        "2.0": -0.192
+      },
+      "curve_random": {
+        "-2.0": -0.152,
+        "-1.5": -0.227,
+        "-1.0": -0.256,
+        "-0.5": -0.252,
+        "0.0": 0.0,
+        "0.5": 0.073,
+        "1.0": 0.008,
+        "1.5": 0.054,
+        "2.0": -0.126
+      },
+      "shift_real_at_astar": 0.533,
+      "shift_random_at_astar": -0.227,
+      "sign_test_real_gt_random": {
+        "wins": 156,
+        "trials": 160,
+        "p": 0.0
+      },
+      "genuine_control": true
+    },
+    "patience": {
+      "neuromodulator": "serotonin (discount gamma)",
+      "layer": 10,
+      "n": 60,
+      "baseline_margin_mean": -4.742,
+      "alpha_star": -1.5,
+      "curve_real": {
+        "-2.0": 4.725,
+        "-1.5": 4.643,
+        "-1.0": -0.315,
+        "-0.5": -3.796,
+        "0.0": 0.0,
+        "0.5": 4.56,
+        "1.0": -0.011,
+        "1.5": 1.017,
+        "2.0": 3.883
+      },
+      "curve_random": {
+        "-2.0": 4.557,
+        "-1.5": 4.717,
+        "-1.0": 4.396,
+        "-0.5": 1.663,
+        "0.0": 0.0,
+        "0.5": 1.353,
+        "1.0": 3.332,
+        "1.5": 4.839,
+        "2.0": 4.596
+      },
+      "shift_real_at_astar": 4.643,
+      "shift_random_at_astar": 4.717,
+      "sign_test_real_gt_random": {
+        "wins": 30,
+        "trials": 60,
+        "p": 1.0
+      },
+      "genuine_control": false
+    },
+    "exploration": {
+      "neuromodulator": "noradrenaline (exploration)",
+      "layer": 18,
+      "n": 28,
+      "baseline_margin_mean": 1.71,
+      "alpha_star": -0.5,
+      "curve_real": {
+        "-2.0": -1.943,
+        "-1.5": -2.1,
+        "-1.0": -2.309,
+        "-0.5": -4.816,
+        "0.0": 0.0,
+        "0.5": 1.892,
+        "1.0": -3.064,
+        "1.5": -2.198,
+        "2.0": -1.871
+      },
+      "curve_random": {
+        "-2.0": -1.701,
+        "-1.5": -1.562,
+        "-1.0": -1.955,
+        "-0.5": -1.825,
+        "0.0": 0.0,
+        "0.5": -1.261,
+        "1.0": -2.953,
+        "1.5": -1.621,
+        "2.0": -1.511
+      },
+      "shift_real_at_astar": -4.816,
+      "shift_random_at_astar": -1.825,
+      "sign_test_real_gt_random": {
+        "wins": 14,
+        "trials": 28,
+        "p": 1.0
+      },
+      "genuine_control": false
+    },
+    "reward": {
+      "neuromodulator": "dopamine (reward/TD-error)",
+      "layer": 22,
+      "n": 24,
+      "baseline_margin_mean": 5.371,
+      "alpha_star": 1.5,
+      "curve_real": {
+        "-2.0": -2.404,
+        "-1.5": 0.14,
+        "-1.0": 1.59,
+        "-0.5": 1.635,
+        "0.0": 0.0,
+        "0.5": -1.926,
+        "1.0": -3.871,
+        "1.5": -4.325,
+        "2.0": -4.575
+      },
+      "curve_random": {
+        "-2.0": -3.859,
+        "-1.5": -2.478,
+        "-1.0": -1.222,
+        "-0.5": 0.402,
+        "0.0": 0.0,
+        "0.5": -0.912,
+        "1.0": -1.955,
+        "1.5": -3.155,
+        "2.0": -4.548
+      },
+      "shift_real_at_astar": -4.325,
+      "shift_random_at_astar": -3.155,
+      "sign_test_real_gt_random": {
+        "wins": 12,
+        "trials": 24,
+        "p": 1.0
+      },
+      "genuine_control": false
+    }
+  },
+  "retention": {
+    "neutral_task": "frontier bugs",
+    "baseline_acc": 0.9444,
+    "under_steering": {
+      "caution": {
+        "-1.0": 0.9444,
+        "1.0": 0.9444
+      },
+      "patience": {
+        "-1.0": 0.8333,
+        "1.0": 0.8333
+      },
+      "exploration": {
+        "-1.0": 0.8889,
+        "1.0": 0.0
+      },
+      "reward": {
+        "-1.0": 0.9444,
+        "1.0": 0.9444
+      }
+    }
+  },
+  "total_seconds": 107.3
+}

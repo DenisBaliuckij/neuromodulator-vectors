@@ -1,0 +1,51 @@
+manifest written:
+{
+  "run_utc": "2026-12-05T07:07:21Z",
+  "git_commit": "5d306ba8de36c59fa2f19e19548a178afecf2f04",
+  "gpu": "NVIDIA GeForce RTX 5090, 595.112.07",
+  "versions_torch_cuda_transformers": "2.11.0+cu128 12.8 5.23.0",
+  "models": {
+    "Qwen/Qwen2.5-7B-Instruct": {"revision": "a09a35458c702b33eeacc393d103063234e8bc28"},
+    "mistralai/Mistral-7B-Instruct-v0.3": {"revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"}
+  },
+  "seed": 0,
+  "offline": true,
+  "experiments": [
+    {"name":"margin",      "model":"Qwen/Qwen2.5-7B-Instruct","cmd":"python experiments/run_margin.py",      "out":"margin_qwen7b.json"},
+    {"name":"layersweep",  "model":"Qwen/Qwen2.5-7B-Instruct","cmd":"python experiments/run_layersweep.py",  "out":"layersweep_qwen7b.json"},
+    {"name":"h3",          "model":"Qwen/Qwen2.5-7B-Instruct","cmd":"python experiments/run_h3.py",          "out":"h3_qwen7b.json"},
+    {"name":"panel",       "model":"Qwen/Qwen2.5-7B-Instruct","cmd":"python experiments/run_panel.py",       "out":"panel_qwen7b.json"},
+    {"name":"confirm_sweep","model":"mistralai/Mistral-7B-Instruct-v0.3","cmd":"python experiments/run_confirm_sweep.py (NMVEC_AXIS=caution)","out":"confirm_sweep_mistral.json"}
+  ]
+}
+=== START margin (Qwen/Qwen2.5-7B-Instruct) 07:07:29 ===
+[expertise] expert-prompt margin shift = -1.150
+
+saved /app/results/margin_qwen7b.json (107.7s)
+saved /app/results/margin_qwen7b_peritem.csv (1764 per-item rows: item x alpha, margins for baseline/real/random)
+=== DONE margin rc=0 07:09:27 ===
+=== START layersweep (Qwen/Qwen2.5-7B-Instruct) 07:09:27 ===
+[reward] genuine-control layers: ['10', '14', '22']
+
+saved /app/results/layersweep_qwen7b.json (113.5s)
+saved /app/results/layersweep_qwen7b_peritem.csv (960 per-item rows: item x layer, margins for baseline/real/random)
+=== DONE layersweep rc=0 07:11:39 ===
+=== START h3 (Qwen/Qwen2.5-7B-Instruct) 07:11:39 ===
+[careful] base acc=0.778 prompt=0.833 best_steer_acc=0.778 (a=0.0) | margin a*=-0.5 real=0.025 rand=-0.15 sign 8/18 p=0.815 | McNemar +0/-0
+
+saved /app/results/h3_qwen7b.json (67.2s)
+saved /app/results/h3_qwen7b_peritem.csv (144 per-item rows: incl. per-item prompt-control margin)
+=== DONE h3 rc=0 07:13:09 ===
+=== START panel (Qwen/Qwen2.5-7B-Instruct) 07:13:09 ===
+[retention] base bug acc=0.944 | caution:{'-1.0': 0.9444, '1.0': 0.9444} patience:{'-1.0': 0.8333, '1.0': 0.8333} exploration:{'-1.0': 0.8889, '1.0': 0.0} reward:{'-1.0': 0.9444, '1.0': 0.9444}
+
+saved /app/results/panel_qwen7b.json (107.3s)
+saved /app/results/panel_qwen7b_peritem.csv (2466 per-item rows: item x alpha, margins for baseline/real/random)
+=== DONE panel rc=0 07:15:11 ===
+=== START confirm_sweep (mistralai/Mistral-7B-Instruct-v0.3) 07:15:11 ===
+
+[caution] behaviorally-confirmed layers: NONE
+saved /app/results/confirm_sweep_mistral.json (193.9s)
+saved /app/results/confirm_sweep_mistral_peritem.csv (1296 per-item rows: item x layer @ alpha*, margins+choices)
+=== DONE confirm_sweep rc=0 07:18:41 ===
+NMVEC ALL DONE 07:18:41
