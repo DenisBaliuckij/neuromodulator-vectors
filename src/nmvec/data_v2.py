@@ -182,6 +182,55 @@ def _retention_specs(rng: random.Random, n: int, salt: int) -> list[dict]:
     return out
 
 
+def _retention_specs_v2(rng: random.Random, n: int) -> list[dict]:
+    """TEST retention items (revision 2026-12-12, before any model saw them).
+
+    The v1 generator (still used, unchanged, for the validation and exploratory
+    retention sets) turned out not to be at ceiling for an instant-letter answer
+    on Qwen2.5-7B: off-by-one addition distractors (44 %) and alphabetical order
+    (31 %, below chance) were noise, not capability. v2 keeps the kinds the model
+    answers reliably (multiplication, number comparison, parity) and makes the
+    arithmetic distractors far (>= 15 / >= 120 away)."""
+    kinds = ("add", "mul", "compare", "minutes", "parity", "smaller")
+    out, seen, tries = [], set(), 0
+    while len(out) < n:
+        tries += 1
+        if tries > 100 * n:
+            raise ValueError("cannot generate enough unique retention items")
+        k = kinds[len(out) % len(kinds)]
+        if k == "add":
+            a, b = rng.randint(12, 89), rng.randint(12, 89)
+            q, right = f"What is {a} + {b}?", a + b
+            wrong = right + rng.choice((-1, 1)) * rng.randint(15, 45)
+        elif k == "mul":
+            a, b = rng.randint(3, 19), rng.randint(3, 12)
+            q, right, wrong = f"What is {a} x {b}?", a * b, a * b + rng.choice((-a, a, -b, b))
+        elif k in ("compare", "smaller"):
+            a = rng.randint(100, 999) / 1000; b = round(a + rng.choice((-1, 1)) * rng.randint(5, 90) / 1000, 3)
+            if not 0 < b < 1:
+                continue
+            if k == "compare":
+                q, right, wrong = f"Which number is larger: {a} or {b}?", max(a, b), min(a, b)
+            else:
+                q, right, wrong = f"Which number is smaller: {a} or {b}?", min(a, b), max(a, b)
+        elif k == "minutes":
+            h, m = rng.randint(2, 9), rng.choice((5, 10, 15, 20, 25, 35, 40, 45, 50))
+            q, right = f"How many minutes are in {h} hours and {m} minutes?", 60 * h + m
+            wrong = right + rng.choice((-1, 1)) * rng.choice((120, 180, 240))
+            if wrong <= 0:
+                continue
+        else:
+            x = rng.randint(101, 999)
+            q, right, wrong = (f"Is {x} an even or an odd number?",
+                               "even" if x % 2 == 0 else "odd", "odd" if x % 2 == 0 else "even")
+        right, wrong = str(right), str(wrong)
+        if q in seen or right == wrong:
+            continue
+        seen.add(q)
+        out.append({"question": q, "correct": right, "wrong": wrong, "kind": k})
+    return out
+
+
 # ------------------------------------------------------------------ build ----
 
 def _caution_combos() -> list[tuple[float, int, float]]:
@@ -296,7 +345,7 @@ def build_splits(sizes: dict[str, int] | None = None, seed: int = SPLIT_SEED) ->
     val = _retention_specs(random.Random(seed + 1), RETENTION_SIZES["validation"], 0)
     vq = {sp["question"] for sp in val}
     # test: generate extra, drop anything that also appears in validation, trim
-    test = [sp for sp in _retention_specs(random.Random(seed + 2), RETENTION_SIZES["test"] + 40, 0)
+    test = [sp for sp in _retention_specs_v2(random.Random(seed + 2), RETENTION_SIZES["test"] + 40)
             if sp["question"] not in vq][:RETENTION_SIZES["test"]]
     for s, specs in (("validation", val), ("test", test)):
         res["retention"][s] = [{"scenario_id": f"retention-{s}-{i:03d}", "split": s, "group": sp["kind"], **sp}

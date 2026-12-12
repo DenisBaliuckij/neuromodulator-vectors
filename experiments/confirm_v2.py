@@ -143,6 +143,8 @@ def validate() -> int:
             done_units += 1
         run.finish(result, config={"stage": "validate", "targets": TARGETS, "splits_sha256": sha256_file(SPLITS),
                                    "layer_grid": grid, "smoke_n": SMOKE_N})
+        run.release()
+        del run, model
     return 0
 
 
@@ -205,6 +207,8 @@ def test() -> int:
                             **h}
             res["axes"][axis] = details[tgt]
         run.finish(res, config={"stage": "test", "targets": TARGETS}, write_sums=False)
+        run.release()
+        del run, model
     decision = C.decide(all_tests, secondaries)
     final = {"family": sorted(all_tests), "tests": all_tests, "secondary": secondaries,
              "decision": decision, "details": details}

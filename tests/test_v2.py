@@ -209,13 +209,25 @@ def test_bootstrap_ci_contains_mean():
 
 def test_selection_rule_excludes_degradation_and_breaks_ties():
     cands = [
-        {"layer": 10, "alpha": 1.5, "delta_vs_random": 0.40, "retention_drop": 0.30, "letter_mass": 0.9},
-        {"layer": 12, "alpha": -1.0, "delta_vs_random": -0.25, "retention_drop": 0.02, "letter_mass": 0.9},
-        {"layer": 8, "alpha": 0.5, "delta_vs_random": 0.25, "retention_drop": 0.0, "letter_mass": 0.9},
-        {"layer": 6, "alpha": 1.0, "delta_vs_random": 0.30, "retention_drop": 0.0, "letter_mass": 0.2},
+        {"layer": 10, "alpha": 1.5, "delta_vs_random": 0.40, "delta_vs_baseline": 0.5, "retention_drop": 0.30, "letter_mass": 0.9},
+        {"layer": 12, "alpha": -1.0, "delta_vs_random": -0.25, "delta_vs_baseline": -0.3, "retention_drop": 0.02, "letter_mass": 0.9},
+        {"layer": 8, "alpha": 0.5, "delta_vs_random": 0.25, "delta_vs_baseline": 0.3, "retention_drop": 0.0, "letter_mass": 0.9},
+        {"layer": 6, "alpha": 1.0, "delta_vs_random": 0.30, "delta_vs_baseline": 0.4, "retention_drop": 0.0, "letter_mass": 0.2},
     ]
     sel = C.select_candidate(cands)["selected"]
-    assert (sel["layer"], sel["alpha"], sel["pole"]) == (8, 0.5, "named")   # tie on |0.25| -> smaller |alpha|
+    assert (sel["layer"], sel["alpha"], sel["pole"]) == (8, 0.5, "named")   # tie on 0.25 -> smaller |alpha|
+
+
+def test_selection_rule_rejects_random_only_movement():
+    # the case that occurred on validation: random moves a lot, real barely moves
+    cands = [
+        {"layer": 14, "alpha": -0.5, "delta_vs_random": -0.47, "delta_vs_baseline": -0.06, "retention_drop": 0.0, "letter_mass": 1.0},
+        {"layer": 18, "alpha": 0.5, "delta_vs_random": 0.45, "delta_vs_baseline": 0.53, "retention_drop": 0.02, "letter_mass": 1.0},
+    ]
+    sel = C.select_candidate(cands)["selected"]
+    assert (sel["layer"], sel["alpha"], sel["pole"]) == (18, 0.5, "named")
+    only_random = [dict(cands[0], delta_vs_baseline=0.05)]       # opposite signs -> score < 0
+    assert C.select_candidate(only_random)["selected"] is None
 
 
 def test_decision_requires_all_three_and_margin():

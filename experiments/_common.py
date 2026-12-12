@@ -36,3 +36,11 @@ class Run:
         if write_sums:
             write_sha256sums(self.out_dir)
         print(f"saved {self.out_dir} ({self.log.n} rows, {result['total_seconds']:.0f}s)", flush=True)
+
+    def release(self) -> None:
+        """Free the model's GPU memory before the next model is loaded in the same process."""
+        import gc
+        self.ev = self.model = None
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()

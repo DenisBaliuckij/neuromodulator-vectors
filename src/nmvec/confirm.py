@@ -43,22 +43,42 @@ def paired(a: dict[str, float], b: dict[str, float]) -> list[float]:
 
 
 def select_candidate(cands: list[dict]) -> dict:
-    """Validation selection rule (frozen in protocol v2 section 4).
+    """Validation selection rule (protocol v2 section 4, revised 2026-12-12).
 
-    Each candidate: {layer, alpha, delta_vs_random, retention_drop, letter_mass}.
-    delta_vs_random is mean over validation scenarios of
-    P_real(named pole) - P_random(named pole). Admissible iff
-    retention_drop <= 0.10 and letter_mass >= 0.50. Pick the admissible
-    candidate with the largest |delta_vs_random|; ties -> smaller |alpha|, then
-    lower layer. The pole is the named pole if delta > 0, else the other pole."""
+    Each candidate: {layer, alpha, delta_vs_baseline, delta_vs_random,
+    retention_drop, letter_mass}; deltas are means over validation scenarios of
+    P_real(named pole) - P_baseline / P_random(named pole).
+
+    The test requires the real vector to beat BOTH the baseline and the random
+    control in the same direction, so the selection score is the oriented
+    minimum of the two: for pole sign s (+1 = named pole, -1 = other pole),
+    score_s = min(s * delta_vs_baseline, s * delta_vs_random); a candidate's
+    score is max over s. (The first version maximised |delta_vs_random| alone,
+    which can pick a candidate where only the RANDOM directions move -- it did
+    so for Qwen exploration on validation: L14 a=-0.5, delta_vs_random -0.47 but
+    delta_vs_baseline -0.06.)
+
+    Admissible iff retention_drop <= 0.10 and letter_mass >= 0.50. Pick the
+    admissible candidate with the largest score; ties -> smaller |alpha|, then
+    lower layer. If no admissible candidate has score > 0, nothing is selected."""
     adm = [c for c in cands if c["retention_drop"] <= RETENTION_SELECT_MAX_DROP
            and c["letter_mass"] >= LETTER_MASS_MIN]
-    if not adm:
-        return {"selected": None, "reason": "no admissible candidate", "n_candidates": len(cands)}
-    best = sorted(adm, key=lambda c: (-abs(c["delta_vs_random"]), abs(c["alpha"]), c["layer"]))[0]
+
+    def score(c):
+        return max((min(sg * c["delta_vs_baseline"], sg * c["delta_vs_random"]), sg) for sg in (1.0, -1.0))
+
+    scored = [(score(c), c) for c in adm]
+    scored = [x for x in scored if x[0][0] > 0]
+    if not scored:
+        return {"selected": None, "reason": "no admissible candidate beats baseline and random in one direction",
+                "n_candidates": len(cands), "n_admissible": len(adm)}
+    (sc, sg), best = sorted(scored, key=lambda x: (-x[0][0], abs(x[1]["alpha"]), x[1]["layer"]))[0]
     return {"selected": {"layer": best["layer"], "alpha": best["alpha"],
-                         "pole": "named" if best["delta_vs_random"] > 0 else "other",
+                         "pole": "named" if sg > 0 else "other",
+                         "validation_score": sc,
+                         "validation_delta_vs_baseline": best["delta_vs_baseline"],
                          "validation_delta_vs_random": best["delta_vs_random"]},
+            "rule": "max over admissible of min(s*dBase, s*dRand)",
             "n_candidates": len(cands), "n_admissible": len(adm)}
 
 

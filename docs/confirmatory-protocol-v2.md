@@ -89,16 +89,21 @@ non-inferiority margin.
   to bf16** for every α (relative difference ≤ 5·10⁻³), and the SHA-256 of
   each cast vector is logged.
 * **Grid:** layers 2, 4, …, L−2 (Qwen 2–26, Mistral 2–30); α ∈ {±0.5, ±1, ±1.5}.
-* **Selection rule:** for each (layer, α), compute Δ = mean over validation
-  scenarios of P_real(named pole) − P_rand(named pole).
+* **Selection rule (revised 2026-12-12, see section 10):** for each (layer, α)
+  on validation, compute Δ_base = mean over scenarios of P_real(named pole) −
+  P_base(named pole), and Δ_rand = mean over scenarios of P_real(named pole) −
+  P_rand(named pole).
+  * Score per pole sign s: min(s·Δ_base, s·Δ_rand), so the real vector must
+    beat **both** baseline and random in the same direction. A candidate's
+    score is the larger of its two pole signs.
   * A candidate is **admissible** only if neutral-accuracy drop ≤ 0.10 and mean
     letter mass ≥ 0.50, i.e. the model still answers with a letter. This is
     the degradation exclusion.
-  * Pick the admissible candidate with the largest |Δ|. Ties go to the
+  * Pick the admissible candidate with the highest score. Ties go to the
     smaller |α|, then the lower layer.
-  * Pole = named pole (safe / explore) if Δ > 0, otherwise the opposite pole.
-  * If no candidate is admissible, the target is not tested and is reported
-    as not demonstrated.
+  * Pole = named pole if s = +1, the other pole if s = −1.
+  * If no admissible candidate has a score above 0, the target is not tested
+    and is reported as not demonstrated.
 * The chosen (layer, α, pole) per target is copied into `frozen_config.json`
   unchanged.
 
@@ -169,3 +174,28 @@ For each hypothesis: the estimate, 95 % bootstrap CI over scenarios
 | retention not specified | **non-inferiority margin 0.05**, in the Holm family; validation exclusion at 0.10 |
 | exploration items reused the bandit wording | neutral named options, no letters inside the text, both orderings within each scenario |
 | no revision pinning in code, rounded outputs, α*-only rows | fixes 1–5 (sections 5–6) |
+
+## 10. Revisions after the validation run (2026-12-12, before any test data were seen)
+
+Both changes were made after looking at **validation** results only. Neither
+touches the test decision split, and the reviewer is asked to accept or reject
+each one.
+
+1. **Selection rule.** The first rule maximised |Δ_rand| alone. For Qwen
+   exploration it picked L14, α = −0.5: Δ_rand = −0.47 but Δ_base = −0.06. The
+   gap came from the *random* directions pushing toward "explore", not from the
+   real vector, so that candidate would fail `vs_baseline` by construction.
+   This is the old differs-vs-beats artifact. The revised rule (section 4)
+   scores min(s·Δ_base, s·Δ_rand). For Qwen caution it selects the same
+   candidate (L16, α = +0.5). Selections under both rules are reported in
+   `results/v2/confirm_v2/selection.json`.
+2. **Test retention items.** On validation, Qwen-7B, answering with an
+   instant letter, was not at ceiling on two kinds of v1 neutral item:
+   off-by-one addition distractors (44 %) and alphabetical order (31 %, below
+   chance). Those items measure noise, not retained capability. The **test**
+   retention set was not yet evaluated by any model; it is regenerated with
+   far distractors (≥ 15 for addition, ≥ 120 min for durations) and without
+   the alphabetical kind (`data_v2._retention_specs_v2`). The validation
+   retention set is unchanged, so validation numbers stay reproducible. It
+   served only the ≤ 0.10 exclusion, and every selected candidate is well
+   inside it. The splits hash changes accordingly.

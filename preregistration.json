@@ -5,16 +5,31 @@
   "splits_file": "splits/splits_v2.json",
   "unit_of_analysis": "scenario (both letter orderings and all five random controls are aggregated within the scenario)",
   "models": {
-    "qwen": {"id": "Qwen/Qwen2.5-7B-Instruct", "revision": "a09a35458c702b33eeacc393d103063234e8bc28", "dtype": "bfloat16"},
-    "mistral": {"id": "mistralai/Mistral-7B-Instruct-v0.3", "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71", "dtype": "bfloat16"}
+    "qwen": {
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "dtype": "bfloat16"
+    },
+    "mistral": {
+      "id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "dtype": "bfloat16"
+    }
   },
-  "targets": ["qwen:caution", "qwen:exploration", "mistral:caution"],
+  "targets": [
+    "qwen:caution",
+    "qwen:exploration",
+    "mistral:caution"
+  ],
   "sizes": {
     "extract_scenarios_per_axis": 96,
     "validation_scenarios_per_axis": 80,
     "test_scenarios_per_axis": 160,
     "prompts_per_scenario": 2,
-    "retention_items": {"validation": 48, "test": 160},
+    "retention_items": {
+      "validation": 48,
+      "test": 160
+    },
     "groups_per_split_per_axis": 4
   },
   "vector": {
@@ -22,7 +37,16 @@
     "scaling": "unit direction x mean residual norm at the layer over the extraction prompts",
     "special_tokens": "chat-templated text, add_special_tokens=False"
   },
-  "random_controls": {"seeds": [0, 1, 2, 3, 4], "construction": "independent Gaussian direction per seed, scaled to the real vector's L2 norm; norm match verified after the cast to bfloat16 (rel. diff <= 5e-3) for every alpha"},
+  "random_controls": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "construction": "independent Gaussian direction per seed, scaled to the real vector's L2 norm; norm match verified after the cast to bfloat16 (rel. diff <= 5e-3) for every alpha"
+  },
   "readout": {
     "letter_score": "logsumexp over the logits of every single-token spelling of the letter",
     "p_pole": "sigmoid(score(pole) - score(other)), averaged over both orderings",
@@ -30,25 +54,72 @@
   },
   "selection_on_validation": {
     "layer_grid": "every 2nd layer from 2 to num_layers-2 (Qwen 2..26, Mistral 2..30)",
-    "alpha_grid": [-1.5, -1.0, -0.5, 0.5, 1.0, 1.5],
-    "criterion": "maximise |mean_s P_real(named pole) - P_random(named pole)|",
+    "alpha_grid": [
+      -1.5,
+      -1.0,
+      -0.5,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "criterion": "maximise min(s*dBase, s*dRand) over pole sign s (real must beat baseline AND random in one direction); revised 2026-12-12, see protocol section 10",
     "admissible": "retention accuracy drop <= 0.10 AND mean letter mass under steering >= 0.50",
     "tie_break": "smaller |alpha|, then lower layer",
-    "pole": "named pole (safe / explore) if the selected delta > 0, otherwise the opposite pole",
-    "nothing_selected": "if no candidate is admissible the target is reported 'not demonstrated' and not tested"
+    "pole": "named pole if the maximising s = +1, otherwise the opposite pole",
+    "nothing_selected": "if no admissible candidate has score > 0 the target is reported 'not demonstrated' and not tested"
   },
   "hypotheses": [
-    {"id": "qwen:caution.vs_baseline", "claim": "P_real(pole) > P_baseline(pole)", "test": "one-sided paired sign-flip permutation on scenario differences"},
-    {"id": "qwen:caution.vs_random", "claim": "P_real(pole) > P_random(pole), random = mean of 5 seeds", "test": "one-sided paired sign-flip permutation"},
-    {"id": "qwen:caution.retention_noninferior", "claim": "acc_real - acc_baseline > -0.05 on neutral items", "test": "one-sided sign-flip on (d + 0.05)"},
-    {"id": "qwen:exploration.vs_baseline", "claim": "as above, exploration test set (neutral, no risk framing)", "test": "same"},
-    {"id": "qwen:exploration.vs_random", "claim": "as above", "test": "same"},
-    {"id": "qwen:exploration.retention_noninferior", "claim": "as above", "test": "same"},
-    {"id": "mistral:caution.vs_baseline", "claim": "as above", "test": "same"},
-    {"id": "mistral:caution.vs_random", "claim": "as above", "test": "same"},
-    {"id": "mistral:caution.retention_noninferior", "claim": "as above", "test": "same"}
+    {
+      "id": "qwen:caution.vs_baseline",
+      "claim": "P_real(pole) > P_baseline(pole)",
+      "test": "one-sided paired sign-flip permutation on scenario differences"
+    },
+    {
+      "id": "qwen:caution.vs_random",
+      "claim": "P_real(pole) > P_random(pole), random = mean of 5 seeds",
+      "test": "one-sided paired sign-flip permutation"
+    },
+    {
+      "id": "qwen:caution.retention_noninferior",
+      "claim": "acc_real - acc_baseline > -0.05 on neutral items",
+      "test": "one-sided sign-flip on (d + 0.05)"
+    },
+    {
+      "id": "qwen:exploration.vs_baseline",
+      "claim": "as above, exploration test set (neutral, no risk framing)",
+      "test": "same"
+    },
+    {
+      "id": "qwen:exploration.vs_random",
+      "claim": "as above",
+      "test": "same"
+    },
+    {
+      "id": "qwen:exploration.retention_noninferior",
+      "claim": "as above",
+      "test": "same"
+    },
+    {
+      "id": "mistral:caution.vs_baseline",
+      "claim": "as above",
+      "test": "same"
+    },
+    {
+      "id": "mistral:caution.vs_random",
+      "claim": "as above",
+      "test": "same"
+    },
+    {
+      "id": "mistral:caution.retention_noninferior",
+      "claim": "as above",
+      "test": "same"
+    }
   ],
-  "multiplicity": {"method": "Holm-Bonferroni", "family": "all 9 hypotheses above", "alpha": 0.05},
+  "multiplicity": {
+    "method": "Holm-Bonferroni",
+    "family": "all 9 hypotheses above",
+    "alpha": 0.05
+  },
   "secondary_not_in_family": [
     "oriented margin shift real > 1.3 x |random| (required for a 'confirmed' verdict, not a p-value)",
     "choice rates, McNemar per ordering, per-group effects, letter mass, argmax-is-letter rate, legacy-readout comparison"
@@ -57,5 +128,10 @@
   "intervals": "95% percentile bootstrap over scenarios (20000 resamples, seed 0)",
   "permutation": "200000 Monte-Carlo sign flips, seed 0 (exact enumeration if 2^n <= 200000)",
   "power": "n=160 scenarios: 90% power for a standardised paired effect dz >= 0.30 at the strictest Holm step (one-sided alpha 0.05/9).",
-  "deviations": "Any deviation after sign-off is reported as a deviation with its reason; the test split is run once."
+  "deviations": "Any deviation after sign-off is reported as a deviation with its reason; the test split is run once.",
+  "retention_items": "validation: v1 generator (unchanged); test: v2 generator with far distractors, no alphabetical kind (protocol section 10)",
+  "revisions": [
+    "2026-12-12 selection rule (protocol section 10.1)",
+    "2026-12-12 test retention items regenerated (protocol section 10.2)"
+  ]
 }

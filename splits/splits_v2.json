@@ -12794,25 +12794,25 @@
     "question": "What is 23 + 51?",
     "scenario_id": "retention-test-000",
     "split": "test",
-    "wrong": "75"
+    "wrong": "91"
    },
    {
-    "correct": "15",
+    "correct": "24",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 5 x 3?",
+    "question": "What is 4 x 6?",
     "scenario_id": "retention-test-001",
     "split": "test",
-    "wrong": "20"
+    "wrong": "28"
    },
    {
-    "correct": "0.268",
+    "correct": "0.801",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.268 or 0.225?",
+    "question": "Which number is larger: 0.801 or 0.758?",
     "scenario_id": "retention-test-002",
     "split": "test",
-    "wrong": "0.225"
+    "wrong": "0.758"
    },
    {
     "correct": "170",
@@ -12821,266 +12821,212 @@
     "question": "How many minutes are in 2 hours and 50 minutes?",
     "scenario_id": "retention-test-003",
     "split": "test",
-    "wrong": "140"
-   },
-   {
-    "correct": "'banana'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'orchid' or 'banana'?",
-    "scenario_id": "retention-test-004",
-    "split": "test",
-    "wrong": "'orchid'"
+    "wrong": "50"
    },
    {
     "correct": "odd",
     "group": "parity",
     "kind": "parity",
     "question": "Is 217 an even or an odd number?",
-    "scenario_id": "retention-test-005",
+    "scenario_id": "retention-test-004",
     "split": "test",
     "wrong": "even"
    },
    {
-    "correct": "101",
+    "correct": "0.657",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.728 or 0.657?",
+    "scenario_id": "retention-test-005",
+    "split": "test",
+    "wrong": "0.728"
+   },
+   {
+    "correct": "99",
     "group": "add",
     "kind": "add",
-    "question": "What is 85 + 16?",
+    "question": "What is 64 + 35?",
     "scenario_id": "retention-test-006",
     "split": "test",
-    "wrong": "111"
+    "wrong": "79"
    },
    {
-    "correct": "32",
+    "correct": "30",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 8 x 4?",
+    "question": "What is 6 x 5?",
     "scenario_id": "retention-test-007",
     "split": "test",
-    "wrong": "40"
+    "wrong": "24"
    },
    {
-    "correct": "0.208",
+    "correct": "0.788",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.208 or 0.2?",
+    "question": "Which number is larger: 0.788 or 0.756?",
     "scenario_id": "retention-test-008",
     "split": "test",
-    "wrong": "0.2"
+    "wrong": "0.756"
    },
    {
-    "correct": "140",
+    "correct": "310",
     "group": "minutes",
     "kind": "minutes",
-    "question": "How many minutes are in 2 hours and 20 minutes?",
+    "question": "How many minutes are in 5 hours and 10 minutes?",
     "scenario_id": "retention-test-009",
     "split": "test",
-    "wrong": "200"
+    "wrong": "490"
    },
    {
-    "correct": "'delta'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'delta' or 'jungle'?",
+    "correct": "odd",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 809 an even or an odd number?",
     "scenario_id": "retention-test-010",
     "split": "test",
-    "wrong": "'jungle'"
+    "wrong": "even"
    },
    {
-    "correct": "even",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 752 an even or an odd number?",
+    "correct": "0.698",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.726 or 0.698?",
     "scenario_id": "retention-test-011",
     "split": "test",
-    "wrong": "odd"
+    "wrong": "0.726"
    },
    {
-    "correct": "78",
+    "correct": "67",
     "group": "add",
     "kind": "add",
-    "question": "What is 26 + 52?",
+    "question": "What is 49 + 18?",
     "scenario_id": "retention-test-012",
     "split": "test",
-    "wrong": "88"
+    "wrong": "112"
    },
    {
-    "correct": "45",
+    "correct": "90",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 9 x 5?",
+    "question": "What is 15 x 6?",
     "scenario_id": "retention-test-013",
     "split": "test",
-    "wrong": "40"
+    "wrong": "84"
    },
    {
-    "correct": "0.208",
+    "correct": "0.735",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.155 or 0.208?",
+    "question": "Which number is larger: 0.735 or 0.708?",
     "scenario_id": "retention-test-014",
     "split": "test",
-    "wrong": "0.155"
-   },
-   {
-    "correct": "335",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 5 hours and 35 minutes?",
-    "scenario_id": "retention-test-015",
-    "split": "test",
-    "wrong": "395"
-   },
-   {
-    "correct": "'cherry'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'cherry' or 'orchid'?",
-    "scenario_id": "retention-test-016",
-    "split": "test",
-    "wrong": "'orchid'"
-   },
-   {
-    "correct": "even",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 306 an even or an odd number?",
-    "scenario_id": "retention-test-017",
-    "split": "test",
-    "wrong": "odd"
-   },
-   {
-    "correct": "140",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 77 + 63?",
-    "scenario_id": "retention-test-018",
-    "split": "test",
-    "wrong": "130"
-   },
-   {
-    "correct": "55",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 11 x 5?",
-    "scenario_id": "retention-test-019",
-    "split": "test",
-    "wrong": "50"
-   },
-   {
-    "correct": "0.458",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.458 or 0.372?",
-    "scenario_id": "retention-test-020",
-    "split": "test",
-    "wrong": "0.372"
+    "wrong": "0.708"
    },
    {
     "correct": "350",
     "group": "minutes",
     "kind": "minutes",
     "question": "How many minutes are in 5 hours and 50 minutes?",
-    "scenario_id": "retention-test-021",
+    "scenario_id": "retention-test-015",
     "split": "test",
-    "wrong": "380"
+    "wrong": "590"
    },
    {
-    "correct": "'cherry'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'cherry' or 'falcon'?",
-    "scenario_id": "retention-test-022",
-    "split": "test",
-    "wrong": "'falcon'"
-   },
-   {
-    "correct": "even",
+    "correct": "odd",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 768 an even or an odd number?",
-    "scenario_id": "retention-test-023",
+    "question": "Is 879 an even or an odd number?",
+    "scenario_id": "retention-test-016",
     "split": "test",
-    "wrong": "odd"
+    "wrong": "even"
    },
    {
-    "correct": "58",
+    "correct": "0.836",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.91 or 0.836?",
+    "scenario_id": "retention-test-017",
+    "split": "test",
+    "wrong": "0.91"
+   },
+   {
+    "correct": "75",
     "group": "add",
     "kind": "add",
-    "question": "What is 23 + 35?",
-    "scenario_id": "retention-test-024",
+    "question": "What is 45 + 30?",
+    "scenario_id": "retention-test-018",
     "split": "test",
-    "wrong": "48"
+    "wrong": "101"
    },
    {
-    "correct": "152",
+    "correct": "64",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 19 x 8?",
-    "scenario_id": "retention-test-025",
+    "question": "What is 8 x 8?",
+    "scenario_id": "retention-test-019",
     "split": "test",
-    "wrong": "144"
+    "wrong": "56"
    },
    {
-    "correct": "0.85",
+    "correct": "0.287",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.77 or 0.85?",
-    "scenario_id": "retention-test-026",
+    "question": "Which number is larger: 0.287 or 0.217?",
+    "scenario_id": "retention-test-020",
     "split": "test",
-    "wrong": "0.77"
+    "wrong": "0.217"
    },
    {
-    "correct": "400",
+    "correct": "455",
     "group": "minutes",
     "kind": "minutes",
-    "question": "How many minutes are in 6 hours and 40 minutes?",
-    "scenario_id": "retention-test-027",
+    "question": "How many minutes are in 7 hours and 35 minutes?",
+    "scenario_id": "retention-test-021",
     "split": "test",
-    "wrong": "370"
-   },
-   {
-    "correct": "'ember'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'ember' or 'lantern'?",
-    "scenario_id": "retention-test-028",
-    "split": "test",
-    "wrong": "'lantern'"
+    "wrong": "695"
    },
    {
     "correct": "even",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 864 an even or an odd number?",
-    "scenario_id": "retention-test-029",
+    "question": "Is 752 an even or an odd number?",
+    "scenario_id": "retention-test-022",
     "split": "test",
     "wrong": "odd"
    },
    {
-    "correct": "129",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 87 + 42?",
-    "scenario_id": "retention-test-030",
+    "correct": "0.368",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.368 or 0.402?",
+    "scenario_id": "retention-test-023",
     "split": "test",
-    "wrong": "119"
+    "wrong": "0.402"
    },
    {
-    "correct": "168",
+    "correct": "137",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 50 + 87?",
+    "scenario_id": "retention-test-024",
+    "split": "test",
+    "wrong": "97"
+   },
+   {
+    "correct": "40",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 14 x 12?",
-    "scenario_id": "retention-test-031",
+    "question": "What is 5 x 8?",
+    "scenario_id": "retention-test-025",
     "split": "test",
-    "wrong": "156"
+    "wrong": "32"
    },
    {
     "correct": "0.416",
     "group": "compare",
     "kind": "compare",
     "question": "Which number is larger: 0.36 or 0.416?",
-    "scenario_id": "retention-test-032",
+    "scenario_id": "retention-test-026",
     "split": "test",
     "wrong": "0.36"
    },
@@ -13089,1143 +13035,1197 @@
     "group": "minutes",
     "kind": "minutes",
     "question": "How many minutes are in 8 hours and 15 minutes?",
-    "scenario_id": "retention-test-033",
+    "scenario_id": "retention-test-027",
     "split": "test",
-    "wrong": "525"
-   },
-   {
-    "correct": "'banana'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'banana' or 'harbor'?",
-    "scenario_id": "retention-test-034",
-    "split": "test",
-    "wrong": "'harbor'"
+    "wrong": "615"
    },
    {
     "correct": "even",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 540 an even or an odd number?",
-    "scenario_id": "retention-test-035",
+    "question": "Is 576 an even or an odd number?",
+    "scenario_id": "retention-test-028",
     "split": "test",
     "wrong": "odd"
    },
    {
-    "correct": "59",
+    "correct": "0.529",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.539 or 0.529?",
+    "scenario_id": "retention-test-029",
+    "split": "test",
+    "wrong": "0.539"
+   },
+   {
+    "correct": "99",
     "group": "add",
     "kind": "add",
-    "question": "What is 42 + 17?",
-    "scenario_id": "retention-test-036",
+    "question": "What is 49 + 50?",
+    "scenario_id": "retention-test-030",
     "split": "test",
-    "wrong": "60"
-   },
-   {
-    "correct": "108",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 12 x 9?",
-    "scenario_id": "retention-test-037",
-    "split": "test",
-    "wrong": "120"
-   },
-   {
-    "correct": "0.328",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.265 or 0.328?",
-    "scenario_id": "retention-test-038",
-    "split": "test",
-    "wrong": "0.265"
-   },
-   {
-    "correct": "525",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 8 hours and 45 minutes?",
-    "scenario_id": "retention-test-039",
-    "split": "test",
-    "wrong": "585"
-   },
-   {
-    "correct": "'jungle'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'jungle' or 'orchid'?",
-    "scenario_id": "retention-test-040",
-    "split": "test",
-    "wrong": "'orchid'"
-   },
-   {
-    "correct": "even",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 380 an even or an odd number?",
-    "scenario_id": "retention-test-041",
-    "split": "test",
-    "wrong": "odd"
-   },
-   {
-    "correct": "94",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 50 + 44?",
-    "scenario_id": "retention-test-042",
-    "split": "test",
-    "wrong": "95"
-   },
-   {
-    "correct": "135",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 15 x 9?",
-    "scenario_id": "retention-test-043",
-    "split": "test",
-    "wrong": "120"
-   },
-   {
-    "correct": "0.487",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.449 or 0.487?",
-    "scenario_id": "retention-test-044",
-    "split": "test",
-    "wrong": "0.449"
-   },
-   {
-    "correct": "'island'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'lantern' or 'island'?",
-    "scenario_id": "retention-test-045",
-    "split": "test",
-    "wrong": "'lantern'"
-   },
-   {
-    "correct": "odd",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 125 an even or an odd number?",
-    "scenario_id": "retention-test-046",
-    "split": "test",
-    "wrong": "even"
-   },
-   {
-    "correct": "78",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 35 + 43?",
-    "scenario_id": "retention-test-047",
-    "split": "test",
-    "wrong": "77"
-   },
-   {
-    "correct": "114",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 19 x 6?",
-    "scenario_id": "retention-test-048",
-    "split": "test",
-    "wrong": "120"
-   },
-   {
-    "correct": "0.335",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.335 or 0.305?",
-    "scenario_id": "retention-test-049",
-    "split": "test",
-    "wrong": "0.305"
-   },
-   {
-    "correct": "280",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 4 hours and 40 minutes?",
-    "scenario_id": "retention-test-050",
-    "split": "test",
-    "wrong": "310"
-   },
-   {
-    "correct": "'ember'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'falcon' or 'ember'?",
-    "scenario_id": "retention-test-051",
-    "split": "test",
-    "wrong": "'falcon'"
-   },
-   {
-    "correct": "even",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 648 an even or an odd number?",
-    "scenario_id": "retention-test-052",
-    "split": "test",
-    "wrong": "odd"
-   },
-   {
-    "correct": "157",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 80 + 77?",
-    "scenario_id": "retention-test-053",
-    "split": "test",
-    "wrong": "158"
-   },
-   {
-    "correct": "90",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 9 x 10?",
-    "scenario_id": "retention-test-054",
-    "split": "test",
-    "wrong": "81"
-   },
-   {
-    "correct": "0.853",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.764 or 0.853?",
-    "scenario_id": "retention-test-055",
-    "split": "test",
-    "wrong": "0.764"
-   },
-   {
-    "correct": "160",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 2 hours and 40 minutes?",
-    "scenario_id": "retention-test-056",
-    "split": "test",
-    "wrong": "130"
-   },
-   {
-    "correct": "'jungle'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'jungle' or 'meadow'?",
-    "scenario_id": "retention-test-057",
-    "split": "test",
-    "wrong": "'meadow'"
-   },
-   {
-    "correct": "87",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 13 + 74?",
-    "scenario_id": "retention-test-058",
-    "split": "test",
-    "wrong": "77"
+    "wrong": "119"
    },
    {
     "correct": "56",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 7 x 8?",
-    "scenario_id": "retention-test-059",
+    "question": "What is 8 x 7?",
+    "scenario_id": "retention-test-031",
     "split": "test",
-    "wrong": "48"
+    "wrong": "63"
    },
    {
-    "correct": "0.665",
+    "correct": "0.595",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.641 or 0.665?",
-    "scenario_id": "retention-test-060",
+    "question": "Which number is larger: 0.514 or 0.595?",
+    "scenario_id": "retention-test-032",
     "split": "test",
-    "wrong": "0.641"
+    "wrong": "0.514"
+   },
+   {
+    "correct": "385",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 6 hours and 25 minutes?",
+    "scenario_id": "retention-test-033",
+    "split": "test",
+    "wrong": "565"
+   },
+   {
+    "correct": "even",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 712 an even or an odd number?",
+    "scenario_id": "retention-test-034",
+    "split": "test",
+    "wrong": "odd"
+   },
+   {
+    "correct": "0.484",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.484 or 0.504?",
+    "scenario_id": "retention-test-035",
+    "split": "test",
+    "wrong": "0.504"
+   },
+   {
+    "correct": "111",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 55 + 56?",
+    "scenario_id": "retention-test-036",
+    "split": "test",
+    "wrong": "139"
+   },
+   {
+    "correct": "88",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 8 x 11?",
+    "scenario_id": "retention-test-037",
+    "split": "test",
+    "wrong": "96"
+   },
+   {
+    "correct": "0.349",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.349 or 0.276?",
+    "scenario_id": "retention-test-038",
+    "split": "test",
+    "wrong": "0.276"
+   },
+   {
+    "correct": "135",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 2 hours and 15 minutes?",
+    "scenario_id": "retention-test-039",
+    "split": "test",
+    "wrong": "15"
+   },
+   {
+    "correct": "odd",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 849 an even or an odd number?",
+    "scenario_id": "retention-test-040",
+    "split": "test",
+    "wrong": "even"
+   },
+   {
+    "correct": "0.605",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.671 or 0.605?",
+    "scenario_id": "retention-test-041",
+    "split": "test",
+    "wrong": "0.671"
+   },
+   {
+    "correct": "77",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 41 + 36?",
+    "scenario_id": "retention-test-042",
+    "split": "test",
+    "wrong": "33"
+   },
+   {
+    "correct": "72",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 8 x 9?",
+    "scenario_id": "retention-test-043",
+    "split": "test",
+    "wrong": "81"
+   },
+   {
+    "correct": "0.512",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.439 or 0.512?",
+    "scenario_id": "retention-test-044",
+    "split": "test",
+    "wrong": "0.439"
+   },
+   {
+    "correct": "380",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 6 hours and 20 minutes?",
+    "scenario_id": "retention-test-045",
+    "split": "test",
+    "wrong": "620"
+   },
+   {
+    "correct": "odd",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 133 an even or an odd number?",
+    "scenario_id": "retention-test-046",
+    "split": "test",
+    "wrong": "even"
+   },
+   {
+    "correct": "0.764",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.764 or 0.853?",
+    "scenario_id": "retention-test-047",
+    "split": "test",
+    "wrong": "0.853"
+   },
+   {
+    "correct": "99",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 85 + 14?",
+    "scenario_id": "retention-test-048",
+    "split": "test",
+    "wrong": "117"
+   },
+   {
+    "correct": "18",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 6 x 3?",
+    "scenario_id": "retention-test-049",
+    "split": "test",
+    "wrong": "21"
+   },
+   {
+    "correct": "0.668",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.668 or 0.646?",
+    "scenario_id": "retention-test-050",
+    "split": "test",
+    "wrong": "0.646"
    },
    {
     "correct": "230",
     "group": "minutes",
     "kind": "minutes",
     "question": "How many minutes are in 3 hours and 50 minutes?",
-    "scenario_id": "retention-test-061",
+    "scenario_id": "retention-test-051",
     "split": "test",
-    "wrong": "260"
-   },
-   {
-    "correct": "'falcon'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'falcon' or 'orchid'?",
-    "scenario_id": "retention-test-062",
-    "split": "test",
-    "wrong": "'orchid'"
+    "wrong": "410"
    },
    {
     "correct": "even",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 784 an even or an odd number?",
-    "scenario_id": "retention-test-063",
+    "question": "Is 422 an even or an odd number?",
+    "scenario_id": "retention-test-052",
     "split": "test",
     "wrong": "odd"
    },
    {
-    "correct": "134",
+    "correct": "0.783",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.783 or 0.836?",
+    "scenario_id": "retention-test-053",
+    "split": "test",
+    "wrong": "0.836"
+   },
+   {
+    "correct": "53",
     "group": "add",
     "kind": "add",
-    "question": "What is 74 + 60?",
-    "scenario_id": "retention-test-064",
+    "question": "What is 18 + 35?",
+    "scenario_id": "retention-test-054",
     "split": "test",
-    "wrong": "124"
+    "wrong": "91"
    },
    {
-    "correct": "96",
+    "correct": "75",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 8 x 12?",
-    "scenario_id": "retention-test-065",
+    "question": "What is 15 x 5?",
+    "scenario_id": "retention-test-055",
     "split": "test",
-    "wrong": "108"
+    "wrong": "90"
    },
    {
-    "correct": "0.87",
+    "correct": "0.663",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.844 or 0.87?",
-    "scenario_id": "retention-test-066",
+    "question": "Which number is larger: 0.663 or 0.628?",
+    "scenario_id": "retention-test-056",
     "split": "test",
-    "wrong": "0.844"
+    "wrong": "0.628"
    },
    {
-    "correct": "315",
+    "correct": "275",
     "group": "minutes",
     "kind": "minutes",
-    "question": "How many minutes are in 5 hours and 15 minutes?",
-    "scenario_id": "retention-test-067",
+    "question": "How many minutes are in 4 hours and 35 minutes?",
+    "scenario_id": "retention-test-057",
     "split": "test",
-    "wrong": "345"
-   },
-   {
-    "correct": "'meadow'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'meadow' or 'nectar'?",
-    "scenario_id": "retention-test-068",
-    "split": "test",
-    "wrong": "'nectar'"
+    "wrong": "395"
    },
    {
     "correct": "odd",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 537 an even or an odd number?",
-    "scenario_id": "retention-test-069",
+    "question": "Is 875 an even or an odd number?",
+    "scenario_id": "retention-test-058",
     "split": "test",
     "wrong": "even"
    },
    {
-    "correct": "78",
+    "correct": "0.362",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.412 or 0.362?",
+    "scenario_id": "retention-test-059",
+    "split": "test",
+    "wrong": "0.412"
+   },
+   {
+    "correct": "44",
     "group": "add",
     "kind": "add",
-    "question": "What is 57 + 21?",
-    "scenario_id": "retention-test-070",
+    "question": "What is 21 + 23?",
+    "scenario_id": "retention-test-060",
     "split": "test",
-    "wrong": "68"
+    "wrong": "27"
    },
    {
-    "correct": "28",
+    "correct": "49",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 7 x 4?",
-    "scenario_id": "retention-test-071",
+    "question": "What is 7 x 7?",
+    "scenario_id": "retention-test-061",
     "split": "test",
-    "wrong": "35"
+    "wrong": "56"
    },
    {
-    "correct": "0.383",
+    "correct": "0.42",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.383 or 0.345?",
-    "scenario_id": "retention-test-072",
+    "question": "Which number is larger: 0.371 or 0.42?",
+    "scenario_id": "retention-test-062",
     "split": "test",
-    "wrong": "0.345"
+    "wrong": "0.371"
    },
    {
     "correct": "515",
     "group": "minutes",
     "kind": "minutes",
     "question": "How many minutes are in 8 hours and 35 minutes?",
-    "scenario_id": "retention-test-073",
+    "scenario_id": "retention-test-063",
     "split": "test",
-    "wrong": "485"
-   },
-   {
-    "correct": "'cherry'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'cherry' or 'kettle'?",
-    "scenario_id": "retention-test-074",
-    "split": "test",
-    "wrong": "'kettle'"
-   },
-   {
-    "correct": "odd",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 561 an even or an odd number?",
-    "scenario_id": "retention-test-075",
-    "split": "test",
-    "wrong": "even"
-   },
-   {
-    "correct": "64",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 44 + 20?",
-    "scenario_id": "retention-test-076",
-    "split": "test",
-    "wrong": "63"
-   },
-   {
-    "correct": "54",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 6 x 9?",
-    "scenario_id": "retention-test-077",
-    "split": "test",
-    "wrong": "45"
-   },
-   {
-    "correct": "0.807",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.759 or 0.807?",
-    "scenario_id": "retention-test-078",
-    "split": "test",
-    "wrong": "0.759"
-   },
-   {
-    "correct": "560",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 9 hours and 20 minutes?",
-    "scenario_id": "retention-test-079",
-    "split": "test",
-    "wrong": "530"
-   },
-   {
-    "correct": "'apple'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'apple' or 'banana'?",
-    "scenario_id": "retention-test-080",
-    "split": "test",
-    "wrong": "'banana'"
+    "wrong": "695"
    },
    {
     "correct": "even",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 420 an even or an odd number?",
-    "scenario_id": "retention-test-081",
+    "question": "Is 594 an even or an odd number?",
+    "scenario_id": "retention-test-064",
     "split": "test",
     "wrong": "odd"
    },
    {
-    "correct": "122",
+    "correct": "0.755",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.761 or 0.755?",
+    "scenario_id": "retention-test-065",
+    "split": "test",
+    "wrong": "0.761"
+   },
+   {
+    "correct": "38",
     "group": "add",
     "kind": "add",
-    "question": "What is 38 + 84?",
-    "scenario_id": "retention-test-082",
+    "question": "What is 18 + 20?",
+    "scenario_id": "retention-test-066",
     "split": "test",
-    "wrong": "123"
-   },
-   {
-    "correct": "60",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 12 x 5?",
-    "scenario_id": "retention-test-083",
-    "split": "test",
-    "wrong": "65"
-   },
-   {
-    "correct": "0.58",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.565 or 0.58?",
-    "scenario_id": "retention-test-084",
-    "split": "test",
-    "wrong": "0.565"
-   },
-   {
-    "correct": "405",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 6 hours and 45 minutes?",
-    "scenario_id": "retention-test-085",
-    "split": "test",
-    "wrong": "465"
-   },
-   {
-    "correct": "'harbor'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'harbor' or 'jungle'?",
-    "scenario_id": "retention-test-086",
-    "split": "test",
-    "wrong": "'jungle'"
-   },
-   {
-    "correct": "odd",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 233 an even or an odd number?",
-    "scenario_id": "retention-test-087",
-    "split": "test",
-    "wrong": "even"
-   },
-   {
-    "correct": "147",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 58 + 89?",
-    "scenario_id": "retention-test-088",
-    "split": "test",
-    "wrong": "146"
-   },
-   {
-    "correct": "48",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 6 x 8?",
-    "scenario_id": "retention-test-089",
-    "split": "test",
-    "wrong": "42"
-   },
-   {
-    "correct": "0.328",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.308 or 0.328?",
-    "scenario_id": "retention-test-090",
-    "split": "test",
-    "wrong": "0.308"
-   },
-   {
-    "correct": "325",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 5 hours and 25 minutes?",
-    "scenario_id": "retention-test-091",
-    "split": "test",
-    "wrong": "295"
-   },
-   {
-    "correct": "'jungle'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'nectar' or 'jungle'?",
-    "scenario_id": "retention-test-092",
-    "split": "test",
-    "wrong": "'nectar'"
-   },
-   {
-    "correct": "even",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 168 an even or an odd number?",
-    "scenario_id": "retention-test-093",
-    "split": "test",
-    "wrong": "odd"
-   },
-   {
-    "correct": "130",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 74 + 56?",
-    "scenario_id": "retention-test-094",
-    "split": "test",
-    "wrong": "131"
+    "wrong": "59"
    },
    {
     "correct": "98",
     "group": "mul",
     "kind": "mul",
     "question": "What is 14 x 7?",
-    "scenario_id": "retention-test-095",
+    "scenario_id": "retention-test-067",
     "split": "test",
-    "wrong": "91"
+    "wrong": "112"
    },
    {
-    "correct": "0.97",
+    "correct": "0.983",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.97 or 0.958?",
-    "scenario_id": "retention-test-096",
+    "question": "Which number is larger: 0.92 or 0.983?",
+    "scenario_id": "retention-test-068",
     "split": "test",
-    "wrong": "0.958"
+    "wrong": "0.92"
    },
    {
-    "correct": "200",
+    "correct": "370",
     "group": "minutes",
     "kind": "minutes",
-    "question": "How many minutes are in 3 hours and 20 minutes?",
-    "scenario_id": "retention-test-097",
+    "question": "How many minutes are in 6 hours and 10 minutes?",
+    "scenario_id": "retention-test-069",
     "split": "test",
-    "wrong": "230"
-   },
-   {
-    "correct": "'falcon'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'kettle' or 'falcon'?",
-    "scenario_id": "retention-test-098",
-    "split": "test",
-    "wrong": "'kettle'"
+    "wrong": "550"
    },
    {
     "correct": "odd",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 167 an even or an odd number?",
-    "scenario_id": "retention-test-099",
+    "question": "Is 673 an even or an odd number?",
+    "scenario_id": "retention-test-070",
     "split": "test",
     "wrong": "even"
    },
    {
-    "correct": "95",
+    "correct": "0.51",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.561 or 0.51?",
+    "scenario_id": "retention-test-071",
+    "split": "test",
+    "wrong": "0.561"
+   },
+   {
+    "correct": "129",
     "group": "add",
     "kind": "add",
-    "question": "What is 82 + 13?",
-    "scenario_id": "retention-test-100",
+    "question": "What is 89 + 40?",
+    "scenario_id": "retention-test-072",
     "split": "test",
-    "wrong": "105"
+    "wrong": "86"
    },
    {
-    "correct": "216",
+    "correct": "52",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 18 x 12?",
-    "scenario_id": "retention-test-101",
+    "question": "What is 13 x 4?",
+    "scenario_id": "retention-test-073",
     "split": "test",
-    "wrong": "204"
+    "wrong": "65"
    },
    {
-    "correct": "0.328",
+    "correct": "0.531",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.328 or 0.264?",
-    "scenario_id": "retention-test-102",
+    "question": "Which number is larger: 0.531 or 0.5?",
+    "scenario_id": "retention-test-074",
     "split": "test",
-    "wrong": "0.264"
+    "wrong": "0.5"
    },
    {
-    "correct": "245",
+    "correct": "225",
     "group": "minutes",
     "kind": "minutes",
-    "question": "How many minutes are in 4 hours and 5 minutes?",
-    "scenario_id": "retention-test-103",
+    "question": "How many minutes are in 3 hours and 45 minutes?",
+    "scenario_id": "retention-test-075",
     "split": "test",
-    "wrong": "215"
-   },
-   {
-    "correct": "'kettle'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'nectar' or 'kettle'?",
-    "scenario_id": "retention-test-104",
-    "split": "test",
-    "wrong": "'nectar'"
-   },
-   {
-    "correct": "even",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 114 an even or an odd number?",
-    "scenario_id": "retention-test-105",
-    "split": "test",
-    "wrong": "odd"
-   },
-   {
-    "correct": "104",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 85 + 19?",
-    "scenario_id": "retention-test-106",
-    "split": "test",
-    "wrong": "105"
-   },
-   {
-    "correct": "27",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 9 x 3?",
-    "scenario_id": "retention-test-107",
-    "split": "test",
-    "wrong": "24"
-   },
-   {
-    "correct": "0.117",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.117 or 0.076?",
-    "scenario_id": "retention-test-108",
-    "split": "test",
-    "wrong": "0.076"
-   },
-   {
-    "correct": "590",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 9 hours and 50 minutes?",
-    "scenario_id": "retention-test-109",
-    "split": "test",
-    "wrong": "620"
-   },
-   {
-    "correct": "'apple'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'apple' or 'meadow'?",
-    "scenario_id": "retention-test-110",
-    "split": "test",
-    "wrong": "'meadow'"
+    "wrong": "405"
    },
    {
     "correct": "odd",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 861 an even or an odd number?",
-    "scenario_id": "retention-test-111",
+    "question": "Is 845 an even or an odd number?",
+    "scenario_id": "retention-test-076",
     "split": "test",
     "wrong": "even"
    },
    {
-    "correct": "54",
+    "correct": "0.94",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.94 or 0.977?",
+    "scenario_id": "retention-test-077",
+    "split": "test",
+    "wrong": "0.977"
+   },
+   {
+    "correct": "88",
     "group": "add",
     "kind": "add",
-    "question": "What is 26 + 28?",
-    "scenario_id": "retention-test-112",
+    "question": "What is 49 + 39?",
+    "scenario_id": "retention-test-078",
     "split": "test",
-    "wrong": "64"
+    "wrong": "51"
    },
    {
-    "correct": "140",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 14 x 10?",
-    "scenario_id": "retention-test-113",
-    "split": "test",
-    "wrong": "126"
-   },
-   {
-    "correct": "0.212",
+    "correct": "0.763",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.212 or 0.135?",
-    "scenario_id": "retention-test-114",
+    "question": "Which number is larger: 0.75 or 0.763?",
+    "scenario_id": "retention-test-079",
     "split": "test",
-    "wrong": "0.135"
+    "wrong": "0.75"
    },
    {
-    "correct": "'delta'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'delta' or 'lantern'?",
-    "scenario_id": "retention-test-115",
-    "split": "test",
-    "wrong": "'lantern'"
-   },
-   {
-    "correct": "odd",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 299 an even or an odd number?",
-    "scenario_id": "retention-test-116",
-    "split": "test",
-    "wrong": "even"
-   },
-   {
-    "correct": "155",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 71 + 84?",
-    "scenario_id": "retention-test-117",
-    "split": "test",
-    "wrong": "145"
-   },
-   {
-    "correct": "150",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 15 x 10?",
-    "scenario_id": "retention-test-118",
-    "split": "test",
-    "wrong": "165"
-   },
-   {
-    "correct": "0.965",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.965 or 0.917?",
-    "scenario_id": "retention-test-119",
-    "split": "test",
-    "wrong": "0.917"
-   },
-   {
-    "correct": "250",
+    "correct": "160",
     "group": "minutes",
     "kind": "minutes",
-    "question": "How many minutes are in 4 hours and 10 minutes?",
-    "scenario_id": "retention-test-120",
+    "question": "How many minutes are in 2 hours and 40 minutes?",
+    "scenario_id": "retention-test-080",
     "split": "test",
-    "wrong": "280"
+    "wrong": "400"
    },
    {
-    "correct": "'meadow'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'meadow' or 'orchid'?",
-    "scenario_id": "retention-test-121",
+    "correct": "0.903",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.903 or 0.936?",
+    "scenario_id": "retention-test-081",
     "split": "test",
-    "wrong": "'orchid'"
-   },
-   {
-    "correct": "odd",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 493 an even or an odd number?",
-    "scenario_id": "retention-test-122",
-    "split": "test",
-    "wrong": "even"
+    "wrong": "0.936"
    },
    {
     "correct": "100",
     "group": "add",
     "kind": "add",
-    "question": "What is 32 + 68?",
-    "scenario_id": "retention-test-123",
+    "question": "What is 29 + 71?",
+    "scenario_id": "retention-test-082",
     "split": "test",
-    "wrong": "110"
-   },
-   {
-    "correct": "24",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 3 x 8?",
-    "scenario_id": "retention-test-124",
-    "split": "test",
-    "wrong": "32"
-   },
-   {
-    "correct": "0.383",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.369 or 0.383?",
-    "scenario_id": "retention-test-125",
-    "split": "test",
-    "wrong": "0.369"
-   },
-   {
-    "correct": "130",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 2 hours and 10 minutes?",
-    "scenario_id": "retention-test-126",
-    "split": "test",
-    "wrong": "100"
-   },
-   {
-    "correct": "'cherry'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'nectar' or 'cherry'?",
-    "scenario_id": "retention-test-127",
-    "split": "test",
-    "wrong": "'nectar'"
-   },
-   {
-    "correct": "odd",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 345 an even or an odd number?",
-    "scenario_id": "retention-test-128",
-    "split": "test",
-    "wrong": "even"
-   },
-   {
-    "correct": "95",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 79 + 16?",
-    "scenario_id": "retention-test-129",
-    "split": "test",
-    "wrong": "94"
+    "wrong": "74"
    },
    {
     "correct": "36",
     "group": "mul",
     "kind": "mul",
     "question": "What is 3 x 12?",
-    "scenario_id": "retention-test-130",
+    "scenario_id": "retention-test-083",
     "split": "test",
-    "wrong": "48"
+    "wrong": "39"
    },
    {
-    "correct": "0.837",
+    "correct": "0.156",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.781 or 0.837?",
-    "scenario_id": "retention-test-131",
+    "question": "Which number is larger: 0.156 or 0.15?",
+    "scenario_id": "retention-test-084",
     "split": "test",
-    "wrong": "0.781"
+    "wrong": "0.15"
+   },
+   {
+    "correct": "145",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 2 hours and 25 minutes?",
+    "scenario_id": "retention-test-085",
+    "split": "test",
+    "wrong": "25"
+   },
+   {
+    "correct": "even",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 394 an even or an odd number?",
+    "scenario_id": "retention-test-086",
+    "split": "test",
+    "wrong": "odd"
+   },
+   {
+    "correct": "0.076",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.117 or 0.076?",
+    "scenario_id": "retention-test-087",
+    "split": "test",
+    "wrong": "0.117"
+   },
+   {
+    "correct": "56",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 14 + 42?",
+    "scenario_id": "retention-test-088",
+    "split": "test",
+    "wrong": "85"
+   },
+   {
+    "correct": "133",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 19 x 7?",
+    "scenario_id": "retention-test-089",
+    "split": "test",
+    "wrong": "114"
+   },
+   {
+    "correct": "0.884",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.884 or 0.863?",
+    "scenario_id": "retention-test-090",
+    "split": "test",
+    "wrong": "0.863"
+   },
+   {
+    "correct": "575",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 9 hours and 35 minutes?",
+    "scenario_id": "retention-test-091",
+    "split": "test",
+    "wrong": "695"
+   },
+   {
+    "correct": "odd",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 213 an even or an odd number?",
+    "scenario_id": "retention-test-092",
+    "split": "test",
+    "wrong": "even"
+   },
+   {
+    "correct": "0.172",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.172 or 0.225?",
+    "scenario_id": "retention-test-093",
+    "split": "test",
+    "wrong": "0.225"
+   },
+   {
+    "correct": "73",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 30 + 43?",
+    "scenario_id": "retention-test-094",
+    "split": "test",
+    "wrong": "44"
+   },
+   {
+    "correct": "36",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 4 x 9?",
+    "scenario_id": "retention-test-095",
+    "split": "test",
+    "wrong": "45"
+   },
+   {
+    "correct": "0.285",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.285 or 0.237?",
+    "scenario_id": "retention-test-096",
+    "split": "test",
+    "wrong": "0.237"
+   },
+   {
+    "correct": "250",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 4 hours and 10 minutes?",
+    "scenario_id": "retention-test-097",
+    "split": "test",
+    "wrong": "430"
+   },
+   {
+    "correct": "even",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 268 an even or an odd number?",
+    "scenario_id": "retention-test-098",
+    "split": "test",
+    "wrong": "odd"
+   },
+   {
+    "correct": "0.554",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.554 or 0.562?",
+    "scenario_id": "retention-test-099",
+    "split": "test",
+    "wrong": "0.562"
+   },
+   {
+    "correct": "128",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 59 + 69?",
+    "scenario_id": "retention-test-100",
+    "split": "test",
+    "wrong": "168"
+   },
+   {
+    "correct": "72",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 18 x 4?",
+    "scenario_id": "retention-test-101",
+    "split": "test",
+    "wrong": "54"
+   },
+   {
+    "correct": "0.211",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.211 or 0.185?",
+    "scenario_id": "retention-test-102",
+    "split": "test",
+    "wrong": "0.185"
    },
    {
     "correct": "185",
     "group": "minutes",
     "kind": "minutes",
     "question": "How many minutes are in 3 hours and 5 minutes?",
-    "scenario_id": "retention-test-132",
+    "scenario_id": "retention-test-103",
     "split": "test",
-    "wrong": "215"
+    "wrong": "425"
    },
    {
-    "correct": "'garnet'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'lantern' or 'garnet'?",
-    "scenario_id": "retention-test-133",
-    "split": "test",
-    "wrong": "'lantern'"
-   },
-   {
-    "correct": "even",
+    "correct": "odd",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 814 an even or an odd number?",
-    "scenario_id": "retention-test-134",
+    "question": "Is 533 an even or an odd number?",
+    "scenario_id": "retention-test-104",
     "split": "test",
-    "wrong": "odd"
+    "wrong": "even"
    },
    {
-    "correct": "89",
+    "correct": "0.768",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.813 or 0.768?",
+    "scenario_id": "retention-test-105",
+    "split": "test",
+    "wrong": "0.813"
+   },
+   {
+    "correct": "70",
     "group": "add",
     "kind": "add",
-    "question": "What is 37 + 52?",
-    "scenario_id": "retention-test-135",
+    "question": "What is 48 + 22?",
+    "scenario_id": "retention-test-106",
     "split": "test",
-    "wrong": "90"
+    "wrong": "29"
    },
    {
-    "correct": "20",
+    "correct": "84",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 5 x 4?",
-    "scenario_id": "retention-test-136",
+    "question": "What is 12 x 7?",
+    "scenario_id": "retention-test-107",
     "split": "test",
-    "wrong": "16"
+    "wrong": "91"
    },
    {
-    "correct": "0.494",
+    "correct": "0.75",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.408 or 0.494?",
-    "scenario_id": "retention-test-137",
+    "question": "Which number is larger: 0.75 or 0.71?",
+    "scenario_id": "retention-test-108",
     "split": "test",
-    "wrong": "0.408"
+    "wrong": "0.71"
    },
    {
-    "correct": "265",
+    "correct": "405",
     "group": "minutes",
     "kind": "minutes",
-    "question": "How many minutes are in 4 hours and 25 minutes?",
-    "scenario_id": "retention-test-138",
+    "question": "How many minutes are in 6 hours and 45 minutes?",
+    "scenario_id": "retention-test-109",
     "split": "test",
-    "wrong": "295"
-   },
-   {
-    "correct": "'delta'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'harbor' or 'delta'?",
-    "scenario_id": "retention-test-139",
-    "split": "test",
-    "wrong": "'harbor'"
+    "wrong": "285"
    },
    {
     "correct": "even",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 108 an even or an odd number?",
-    "scenario_id": "retention-test-140",
+    "question": "Is 838 an even or an odd number?",
+    "scenario_id": "retention-test-110",
     "split": "test",
     "wrong": "odd"
    },
    {
-    "correct": "82",
+    "correct": "0.738",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.827 or 0.738?",
+    "scenario_id": "retention-test-111",
+    "split": "test",
+    "wrong": "0.827"
+   },
+   {
+    "correct": "62",
     "group": "add",
     "kind": "add",
-    "question": "What is 40 + 42?",
-    "scenario_id": "retention-test-141",
+    "question": "What is 42 + 20?",
+    "scenario_id": "retention-test-112",
     "split": "test",
-    "wrong": "72"
+    "wrong": "26"
    },
    {
-    "correct": "24",
+    "correct": "90",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 4 x 6?",
-    "scenario_id": "retention-test-142",
+    "question": "What is 9 x 10?",
+    "scenario_id": "retention-test-113",
     "split": "test",
-    "wrong": "30"
+    "wrong": "81"
    },
    {
-    "correct": "0.233",
+    "correct": "0.832",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.179 or 0.233?",
-    "scenario_id": "retention-test-143",
+    "question": "Which number is larger: 0.778 or 0.832?",
+    "scenario_id": "retention-test-114",
     "split": "test",
-    "wrong": "0.179"
+    "wrong": "0.778"
    },
    {
     "correct": "555",
     "group": "minutes",
     "kind": "minutes",
     "question": "How many minutes are in 9 hours and 15 minutes?",
-    "scenario_id": "retention-test-144",
+    "scenario_id": "retention-test-115",
     "split": "test",
-    "wrong": "615"
-   },
-   {
-    "correct": "'island'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'kettle' or 'island'?",
-    "scenario_id": "retention-test-145",
-    "split": "test",
-    "wrong": "'kettle'"
-   },
-   {
-    "correct": "odd",
-    "group": "parity",
-    "kind": "parity",
-    "question": "Is 475 an even or an odd number?",
-    "scenario_id": "retention-test-146",
-    "split": "test",
-    "wrong": "even"
-   },
-   {
-    "correct": "146",
-    "group": "add",
-    "kind": "add",
-    "question": "What is 69 + 77?",
-    "scenario_id": "retention-test-147",
-    "split": "test",
-    "wrong": "145"
-   },
-   {
-    "correct": "28",
-    "group": "mul",
-    "kind": "mul",
-    "question": "What is 4 x 7?",
-    "scenario_id": "retention-test-148",
-    "split": "test",
-    "wrong": "35"
-   },
-   {
-    "correct": "0.457",
-    "group": "compare",
-    "kind": "compare",
-    "question": "Which number is larger: 0.432 or 0.457?",
-    "scenario_id": "retention-test-149",
-    "split": "test",
-    "wrong": "0.432"
-   },
-   {
-    "correct": "255",
-    "group": "minutes",
-    "kind": "minutes",
-    "question": "How many minutes are in 4 hours and 15 minutes?",
-    "scenario_id": "retention-test-150",
-    "split": "test",
-    "wrong": "285"
-   },
-   {
-    "correct": "'falcon'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'orchid' or 'falcon'?",
-    "scenario_id": "retention-test-151",
-    "split": "test",
-    "wrong": "'orchid'"
+    "wrong": "795"
    },
    {
     "correct": "even",
     "group": "parity",
     "kind": "parity",
-    "question": "Is 112 an even or an odd number?",
-    "scenario_id": "retention-test-152",
+    "question": "Is 564 an even or an odd number?",
+    "scenario_id": "retention-test-116",
     "split": "test",
     "wrong": "odd"
    },
    {
-    "correct": "70",
+    "correct": "0.604",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.623 or 0.604?",
+    "scenario_id": "retention-test-117",
+    "split": "test",
+    "wrong": "0.623"
+   },
+   {
+    "correct": "106",
     "group": "add",
     "kind": "add",
-    "question": "What is 45 + 25?",
-    "scenario_id": "retention-test-153",
+    "question": "What is 58 + 48?",
+    "scenario_id": "retention-test-118",
     "split": "test",
-    "wrong": "71"
+    "wrong": "82"
    },
    {
-    "correct": "84",
+    "correct": "136",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 7 x 12?",
-    "scenario_id": "retention-test-154",
+    "question": "What is 17 x 8?",
+    "scenario_id": "retention-test-119",
     "split": "test",
-    "wrong": "77"
+    "wrong": "128"
    },
    {
-    "correct": "0.232",
+    "correct": "0.26",
     "group": "compare",
     "kind": "compare",
-    "question": "Which number is larger: 0.232 or 0.168?",
-    "scenario_id": "retention-test-155",
+    "question": "Which number is larger: 0.26 or 0.224?",
+    "scenario_id": "retention-test-120",
     "split": "test",
-    "wrong": "0.168"
+    "wrong": "0.224"
+   },
+   {
+    "correct": "435",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 7 hours and 15 minutes?",
+    "scenario_id": "retention-test-121",
+    "split": "test",
+    "wrong": "255"
+   },
+   {
+    "correct": "even",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 484 an even or an odd number?",
+    "scenario_id": "retention-test-122",
+    "split": "test",
+    "wrong": "odd"
+   },
+   {
+    "correct": "0.111",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.111 or 0.129?",
+    "scenario_id": "retention-test-123",
+    "split": "test",
+    "wrong": "0.129"
+   },
+   {
+    "correct": "87",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 57 + 30?",
+    "scenario_id": "retention-test-124",
+    "split": "test",
+    "wrong": "68"
+   },
+   {
+    "correct": "50",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 5 x 10?",
+    "scenario_id": "retention-test-125",
+    "split": "test",
+    "wrong": "45"
+   },
+   {
+    "correct": "0.993",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.948 or 0.993?",
+    "scenario_id": "retention-test-126",
+    "split": "test",
+    "wrong": "0.948"
    },
    {
     "correct": "220",
     "group": "minutes",
     "kind": "minutes",
     "question": "How many minutes are in 3 hours and 40 minutes?",
-    "scenario_id": "retention-test-156",
+    "scenario_id": "retention-test-127",
     "split": "test",
-    "wrong": "250"
+    "wrong": "400"
    },
    {
-    "correct": "'banana'",
-    "group": "alpha",
-    "kind": "alpha",
-    "question": "Which word comes first in alphabetical order: 'banana' or 'garnet'?",
-    "scenario_id": "retention-test-157",
+    "correct": "odd",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 843 an even or an odd number?",
+    "scenario_id": "retention-test-128",
     "split": "test",
-    "wrong": "'garnet'"
+    "wrong": "even"
    },
    {
-    "correct": "101",
+    "correct": "0.228",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.247 or 0.228?",
+    "scenario_id": "retention-test-129",
+    "split": "test",
+    "wrong": "0.247"
+   },
+   {
+    "correct": "127",
     "group": "add",
     "kind": "add",
-    "question": "What is 46 + 55?",
-    "scenario_id": "retention-test-158",
+    "question": "What is 42 + 85?",
+    "scenario_id": "retention-test-130",
+    "split": "test",
+    "wrong": "89"
+   },
+   {
+    "correct": "0.549",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.492 or 0.549?",
+    "scenario_id": "retention-test-131",
+    "split": "test",
+    "wrong": "0.492"
+   },
+   {
+    "correct": "285",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 4 hours and 45 minutes?",
+    "scenario_id": "retention-test-132",
+    "split": "test",
+    "wrong": "45"
+   },
+   {
+    "correct": "odd",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 237 an even or an odd number?",
+    "scenario_id": "retention-test-133",
+    "split": "test",
+    "wrong": "even"
+   },
+   {
+    "correct": "0.592",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.605 or 0.592?",
+    "scenario_id": "retention-test-134",
+    "split": "test",
+    "wrong": "0.605"
+   },
+   {
+    "correct": "100",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 35 + 65?",
+    "scenario_id": "retention-test-135",
+    "split": "test",
+    "wrong": "118"
+   },
+   {
+    "correct": "204",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 17 x 12?",
+    "scenario_id": "retention-test-136",
+    "split": "test",
+    "wrong": "216"
+   },
+   {
+    "correct": "0.86",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.849 or 0.86?",
+    "scenario_id": "retention-test-137",
+    "split": "test",
+    "wrong": "0.849"
+   },
+   {
+    "correct": "odd",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 985 an even or an odd number?",
+    "scenario_id": "retention-test-138",
+    "split": "test",
+    "wrong": "even"
+   },
+   {
+    "correct": "0.6",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.6 or 0.62?",
+    "scenario_id": "retention-test-139",
+    "split": "test",
+    "wrong": "0.62"
+   },
+   {
+    "correct": "84",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 55 + 29?",
+    "scenario_id": "retention-test-140",
+    "split": "test",
+    "wrong": "47"
+   },
+   {
+    "correct": "55",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 11 x 5?",
+    "scenario_id": "retention-test-141",
+    "split": "test",
+    "wrong": "44"
+   },
+   {
+    "correct": "0.965",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.965 or 0.923?",
+    "scenario_id": "retention-test-142",
+    "split": "test",
+    "wrong": "0.923"
+   },
+   {
+    "correct": "335",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 5 hours and 35 minutes?",
+    "scenario_id": "retention-test-143",
+    "split": "test",
+    "wrong": "515"
+   },
+   {
+    "correct": "even",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 444 an even or an odd number?",
+    "scenario_id": "retention-test-144",
+    "split": "test",
+    "wrong": "odd"
+   },
+   {
+    "correct": "0.891",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.899 or 0.891?",
+    "scenario_id": "retention-test-145",
+    "split": "test",
+    "wrong": "0.899"
+   },
+   {
+    "correct": "83",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 66 + 17?",
+    "scenario_id": "retention-test-146",
+    "split": "test",
+    "wrong": "63"
+   },
+   {
+    "correct": "110",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 11 x 10?",
+    "scenario_id": "retention-test-147",
     "split": "test",
     "wrong": "100"
    },
    {
-    "correct": "33",
+    "correct": "0.397",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.352 or 0.397?",
+    "scenario_id": "retention-test-148",
+    "split": "test",
+    "wrong": "0.352"
+   },
+   {
+    "correct": "265",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 4 hours and 25 minutes?",
+    "scenario_id": "retention-test-149",
+    "split": "test",
+    "wrong": "25"
+   },
+   {
+    "correct": "even",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 728 an even or an odd number?",
+    "scenario_id": "retention-test-150",
+    "split": "test",
+    "wrong": "odd"
+   },
+   {
+    "correct": "0.386",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.405 or 0.386?",
+    "scenario_id": "retention-test-151",
+    "split": "test",
+    "wrong": "0.405"
+   },
+   {
+    "correct": "58",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 14 + 44?",
+    "scenario_id": "retention-test-152",
+    "split": "test",
+    "wrong": "87"
+   },
+   {
+    "correct": "39",
     "group": "mul",
     "kind": "mul",
-    "question": "What is 3 x 11?",
+    "question": "What is 13 x 3?",
+    "scenario_id": "retention-test-153",
+    "split": "test",
+    "wrong": "52"
+   },
+   {
+    "correct": "0.929",
+    "group": "compare",
+    "kind": "compare",
+    "question": "Which number is larger: 0.905 or 0.929?",
+    "scenario_id": "retention-test-154",
+    "split": "test",
+    "wrong": "0.905"
+   },
+   {
+    "correct": "445",
+    "group": "minutes",
+    "kind": "minutes",
+    "question": "How many minutes are in 7 hours and 25 minutes?",
+    "scenario_id": "retention-test-155",
+    "split": "test",
+    "wrong": "565"
+   },
+   {
+    "correct": "odd",
+    "group": "parity",
+    "kind": "parity",
+    "question": "Is 953 an even or an odd number?",
+    "scenario_id": "retention-test-156",
+    "split": "test",
+    "wrong": "even"
+   },
+   {
+    "correct": "0.757",
+    "group": "smaller",
+    "kind": "smaller",
+    "question": "Which number is smaller: 0.757 or 0.771?",
+    "scenario_id": "retention-test-157",
+    "split": "test",
+    "wrong": "0.771"
+   },
+   {
+    "correct": "151",
+    "group": "add",
+    "kind": "add",
+    "question": "What is 85 + 66?",
+    "scenario_id": "retention-test-158",
+    "split": "test",
+    "wrong": "129"
+   },
+   {
+    "correct": "170",
+    "group": "mul",
+    "kind": "mul",
+    "question": "What is 17 x 10?",
     "scenario_id": "retention-test-159",
     "split": "test",
-    "wrong": "44"
+    "wrong": "187"
    }
   ],
   "validation": [
