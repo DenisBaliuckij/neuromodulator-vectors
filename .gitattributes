@@ -1,3 +1,4 @@
-results/** -text
-*.csv -text
-*.log -text
+splits/** -text
+preregistration.json -text
+frozen_config*.json -text
+*.sh text eol=lf
