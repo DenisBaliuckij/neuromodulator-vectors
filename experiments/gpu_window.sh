@@ -47,12 +47,13 @@ step() { # name timeout cmd...
 }
 
 # Step 5 (exploratory): exploration axis, A/B-fixed items, the layers claimed before (2, 4) and audited (18)
-step explore_fix_qwen 15m -e NMVEC_MODEL=Qwen/Qwen2.5-7B-Instruct -e NMVEC_AXIS=exploration \
+[ "${SKIP_EXPLORE:-0}" = 1 ] || step explore_fix_qwen 15m -e NMVEC_MODEL=Qwen/Qwen2.5-7B-Instruct -e NMVEC_AXIS=exploration \
   -e NMVEC_LAYERS=2,4,18 -e NMVEC_OUT_DIR=/app/results/v2/explore_fix_qwen \
   nmvec-cuda python experiments/run_confirm_sweep.py
 
 # Step 6: validation (selection of layer / alpha / pole); the test split is not read
-step validate 75m -e NMVEC_OUT_DIR=/app/results/v2/confirm_v2 -e NMVEC_MAX_MINUTES=${MAX_MINUTES:-60} \
+step "validate${TAG:+_$TAG}" 75m -e NMVEC_OUT_DIR=/app/results/v2/confirm_v2 -e NMVEC_MAX_MINUTES=${MAX_MINUTES:-60} \
+  -e NMVEC_TARGETS=${TARGETS:-qwen:caution,qwen:exploration,mistral:caution} \
   nmvec-cuda python experiments/confirm_v2.py validate
 
 log "ALL STEPS DONE"
