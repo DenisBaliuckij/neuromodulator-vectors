@@ -26,7 +26,7 @@ restore() {
 }
 trap restore EXIT
 
-C="--rm --gpus all --user $(id -u):$(id -g) -v $REPO:/app -v $HF:/cache/hf -e HF_HOME=/cache/hf -e HOME=/tmp -e HF_HUB_OFFLINE=1 \
+C="--rm --gpus all --user $(id -u):$(id -g) -v $REPO:/app -v $HF:/cache/hf -e HF_HOME=/cache/hf -e HOME=/tmp -e USER=nmvec -e LOGNAME=nmvec -e HF_HUB_OFFLINE=1 \
    -e HF_HUB_DISABLE_TELEMETRY=1 -e PYTHONPATH=/app/src -e NMVEC_DEVICE=cuda -e NMVEC_HASH_WEIGHTS=0 \
    -e NMVEC_GIT_COMMIT=$GIT_COMMIT -e CUBLAS_WORKSPACE_CONFIG=:4096:8 -w /app"
 
