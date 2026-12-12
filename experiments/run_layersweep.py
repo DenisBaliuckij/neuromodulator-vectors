@@ -1,142 +1,90 @@
-"""Layer-sweep diagnostic: is caution special, or was layer 19 wrong for the
-other axes?
+"""Layer sweep (EXPLORATORY): margin control of each panel axis per layer.
 
-For caution (positive control) + the three panel axes, extract the CAA vector at
-several layers and test, per layer, whether it moves the target-pole margin more
-than an equal-norm random direction (per-item sign test at the better of a=+/-1).
-If a panel axis shows above-random control at SOME layer, the panel lives and 19
-was a bad pick; if every axis stays null at every layer while caution is
-significant throughout, caution is genuinely special.
+For every axis in data_panel.AXES, extract the CAA vector at each layer and
+compare the target-pole margin shift of the real vector with norm-matched
+random directions, at every alpha.
 
-Env: NMVEC_MODEL, NMVEC_DEVICE, NMVEC_LAYERS, NMVEC_ALPHAS, NMVEC_BATCH, NMVEC_OUT.
+v2 (reviewer fixes 2026-12-09): pinned model/tokenizer revision; every
+item x condition x layer x alpha x seed row is logged (baseline, real, each
+random seed, and neutral retention items), not only alpha*; full-precision
+floats; norm-match checked after the dtype cast; manifest + SHA256SUMS written
+by the run. alpha* is still reported for continuity with the 2026-11 analysis,
+but it is labelled post hoc and every alpha is in the rows file.
+
+Env: NMVEC_MODEL, NMVEC_DEVICE, NMVEC_LAYERS, NMVEC_ALPHAS, NMVEC_SEEDS,
+NMVEC_BATCH, NMVEC_CAUTION_N, NMVEC_OUT_DIR.
 """
 from __future__ import annotations
 
-import json
 import os
-import sys
-import time
 
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from nmvec import data, data_graded, data_panel            # noqa: E402
-from nmvec.extract import caa_vector, pooled_residual       # noqa: E402
-from nmvec.layers import num_layers                          # noqa: E402
-from nmvec.score import choice_logits_batch                  # noqa: E402
-from nmvec.stats import mean, sign_test                      # noqa: E402
-from nmvec.peritem import PerItemLog                          # noqa: E402
+from _common import Run
+from nmvec import data_panel, data_v2
+from nmvec.layers import num_layers
+from nmvec.stats import mean, sign_test
+from nmvec.vectors import cast_like, check_added_match, random_controls, unit_inject, vector_sha256
 
 MODEL = os.environ.get("NMVEC_MODEL", "Qwen/Qwen2.5-7B-Instruct")
-DEV = os.environ.get("NMVEC_DEVICE", "cuda")
-OUT = os.environ.get("NMVEC_OUT", "/app/results/layersweep.json")
-PERITEM = os.environ.get("NMVEC_PERITEM", OUT[:-5] + "_peritem.csv" if OUT.endswith(".json") else OUT + "_peritem.csv")
-SEED = int(os.environ.get("NMVEC_SEED", "0"))
-DTYPE = torch.bfloat16 if DEV == "cuda" else torch.float32
+OUT_DIR = os.environ.get("NMVEC_OUT_DIR", "/app/results/layersweep")
 ALPHAS = [float(a) for a in os.environ.get("NMVEC_ALPHAS", "-1,1").split(",")]
-CHUNK = int(os.environ.get("NMVEC_BATCH", "64"))
-CAUTION_N = int(os.environ.get("NMVEC_CAUTION_N", "48"))    # subsample for speed
-
-
-def logits_chunked(model, tok, prompts, letters, steer=None, coeff=0.0):
-    out = []
-    for i in range(0, len(prompts), CHUNK):
-        out.extend(choice_logits_batch(model, tok, prompts[i:i + CHUNK], letters, steer, coeff, device=DEV))
-    return out
-
-
-def margins(model, tok, items, steer=None, coeff=0.0):
-    lgs = logits_chunked(model, tok, [it["prompt"] for it in items], ("A", "B"), steer, coeff)
-    return [lg[it["t"]] - lg["B" if it["t"] == "A" else "A"] for it, lg in zip(items, lgs)]
-
-
-def unit_inject(model, tok, pos, neg, layer):
-    vec = caa_vector(model, tok, pos, neg, layer, device=DEV)
-    scale = pooled_residual(model, tok, pos + neg, layer, device=DEV).norm(dim=1).mean().item()
-    return (vec / vec.norm().clamp(min=1e-8)) * scale
-
-
-def build_axes(tok):
-    # use data_panel's (de-saturated, parameterized) items; key "t" = target letter.
-    # caution is subsampled for speed across many layers.
-    axes = {}
-    for name, spec in data_panel.AXES.items():
-        items = [{"prompt": it["prompt"], "t": it["target_letter"]} for it in spec["items"](tok)]
-        if name == "caution":
-            items = items[:CAUTION_N]
-        axes[name] = {"nm": spec["neuromodulator"], "pairs": spec["pairs"](tok), "items": items}
-    return axes
+SEEDS = [int(s) for s in os.environ.get("NMVEC_SEEDS", "0,1,2,3,4").split(",")]
+CAUTION_N = int(os.environ.get("NMVEC_CAUTION_N", "48"))
 
 
 def main() -> int:
-    t0 = time.time()
-    tok = AutoTokenizer.from_pretrained(MODEL)
-    if tok.pad_token is None:
-        tok.pad_token = tok.eos_token
-    tok.padding_side = "right"
-    model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=DTYPE).to(DEV).eval()
+    run = Run("layersweep", MODEL, OUT_DIR)
+    tok, model, ev = run.tok, run.model, run.ev
     nl = num_layers(model)
     default_layers = ",".join(str(int(round(nl * f))) for f in (0.2, 0.35, 0.5, 0.65, 0.8, 0.9))
     layers = [int(x) for x in os.environ.get("NMVEC_LAYERS", default_layers).split(",")]
-    res = {"model": MODEL, "num_layers": nl, "layers": layers, "alphas": ALPHAS, "axes": {}}
-    print(f"{MODEL} layers={nl} sweep={layers} alphas={ALPHAS}", flush=True)
+    neutral = data_v2.render_items(tok, data_v2.exploratory_retention(), kind="retention")
+    res = {"model": MODEL, "revision": run.prov["revision"], "num_layers": nl, "layers": layers,
+           "alphas": ALPHAS, "seeds": SEEDS, "status": "exploratory", "axes": {}, "norm_checks": {}}
+    ev.run(neutral, axis="neutral", item_set="retention-x", split="exploratory", condition="baseline")
 
-    axes = build_axes(tok)
-    plog = PerItemLog()
-    for name, ax in axes.items():
-        items = ax["items"]
-        pos, neg = ax["pairs"]
-        res["axes"][name] = {"neuromodulator": ax["nm"], "n": len(items), "by_layer": {}}
-        best = None
+    for name, spec in data_panel.AXES.items():
+        items = spec["items"](tok)
+        if name == "caution":
+            items = items[:CAUTION_N]
+        for j, it in enumerate(items):
+            it.setdefault("scenario_id", f"{name}-x-{j:03d}")
+        pos, neg = spec["pairs"](tok)
+        base = ev.run(items, axis=name, item_set="panel-x", split="exploratory", condition="baseline")
+        m0 = [r["margin"] for r in base]
+        res["axes"][name] = {"neuromodulator": spec["neuromodulator"], "n": len(items), "by_layer": {}}
         for L in layers:
-            vec = unit_inject(model, tok, pos, neg, L)
-            torch.manual_seed(SEED); rnd = torch.randn_like(vec); rnd = rnd / rnd.norm() * vec.norm()
-            m0 = margins(model, tok, items)
-            cand = []
+            vec = unit_inject(model, tok, pos, neg, L, device=run.dev)
+            rnds, checks = random_controls(vec, SEEDS, run.dtype)
+            res["norm_checks"][f"{name}/L{L}"] = {
+                "real_sha256_cast": vector_sha256(cast_like(vec, run.dtype)), "seeds": checks,
+                "added": {s: check_added_match(vec, rnds[s], ALPHAS, run.dtype) for s in SEEDS}}
+            per_alpha = {}
             for a in ALPHAS:
-                dr = [x - y for x, y in zip(margins(model, tok, items, {L: vec}, a), m0)]
-                dn = [x - y for x, y in zip(margins(model, tok, items, {L: rnd}, a), m0)]
-                cand.append((a, dr, dn))
-            a, dr, dn = max(cand, key=lambda c: abs(mean(c[1])))   # alpha with biggest real move
-            direction = 1.0 if mean(dr) >= 0 else -1.0
-            wins, trials, p = sign_test([direction * (dr[j] - dn[j]) for j in range(len(items))])
-            for j, it in enumerate(items):
-                tl = it.get("t", ""); oth = "B" if tl == "A" else "A"
-                bm, rm, nm = m0[j], m0[j] + dr[j], m0[j] + dn[j]
-                plog.add(model=MODEL, checkpoint=MODEL, axis=name, neuromodulator=ax["nm"],
-                         layer=L, seed=SEED, split="eval", item_id=j, alpha=a, target_letter=tl,
-                         baseline_margin=round(bm, 4), real_margin=round(rm, 4), random_margin=round(nm, 4),
-                         prompt_margin="", real_shift=round(dr[j], 4), random_shift=round(dn[j], 4),
-                         baseline_choice=tl if bm >= 0 else oth, real_choice=tl if rm >= 0 else oth,
-                         random_choice=tl if nm >= 0 else oth, is_alpha_star=1)
-            # GENUINE control requires the real vector to move the margin MORE
-            # than random (|real|>|random|), not merely differ from it: a sign
-            # test can fire when RANDOM moves more than real (an anti-effect).
-            genuine = p < 0.05 and abs(mean(dr)) > 1.3 * abs(mean(dn))
-            rec = {"m0": round(mean(m0), 3), "alpha": a, "mean_real": round(mean(dr), 3),
-                   "mean_random": round(mean(dn), 3), "wins": wins, "trials": trials, "p": round(p, 6),
-                   "genuine_control": genuine}
-            res["axes"][name]["by_layer"][str(L)] = rec
-            # rank genuine-control layers first, then by p
-            key = (0 if genuine else 1, p)
-            if best is None or key < best[0]:
-                best = (key, L, rec)
-            print(f"  [{name} L{L}] m0={rec['m0']} a={a} |real|={abs(mean(dr)):.2f} "
-                  f"|rand|={abs(mean(dn)):.2f} {wins}/{trials} p={p:.3g} "
-                  f"{'CONTROL' if genuine else 'null'}", flush=True)
-        any_control = [L for L, r in res["axes"][name]["by_layer"].items() if r["genuine_control"]]
-        res["axes"][name]["genuine_control_layers"] = any_control
-        res["axes"][name]["best_layer"] = {"layer": best[1], **best[2]}
-        print(f"[{name}] genuine-control layers: {any_control or 'NONE'}", flush=True)
+                rr = ev.run(items, axis=name, item_set="panel-x", split="exploratory", condition="real",
+                            layer=L, vec=vec, alpha=a)
+                dr = [r["margin"] - b for r, b in zip(rr, m0)]
+                rand_by_seed = {}
+                for s in SEEDS:
+                    rn = ev.run(items, axis=name, item_set="panel-x", split="exploratory",
+                                condition="random", layer=L, vec=rnds[s], alpha=a, seed=s)
+                    rand_by_seed[s] = [r["margin"] - b for r, b in zip(rn, m0)]
+                ev.run(neutral, axis="neutral", item_set="retention-x", split="exploratory",
+                       condition=f"real:{name}", layer=L, vec=vec, alpha=a)
+                dn = [mean([rand_by_seed[s][j] for s in SEEDS]) for j in range(len(items))]
+                direction = 1.0 if mean(dr) >= 0 else -1.0
+                wins, trials, p = sign_test([direction * (dr[j] - dn[j]) for j in range(len(items))])
+                per_alpha[repr(a)] = {"mean_real": mean(dr), "mean_random_seedavg": mean(dn),
+                                      "mean_random_by_seed": {s: mean(v) for s, v in rand_by_seed.items()},
+                                      "wins": wins, "trials": trials, "p": p,
+                                      "genuine_control": p < 0.05 and abs(mean(dr)) > 1.3 * abs(mean(dn))}
+            astar = max(per_alpha, key=lambda k: abs(per_alpha[k]["mean_real"]))
+            res["axes"][name]["by_layer"][str(L)] = {"m0": mean(m0), "by_alpha": per_alpha,
+                                                     "alpha_star_posthoc": astar}
+            rec = per_alpha[astar]
+            print(f"  [{name} L{L}] a*={astar} real={rec['mean_real']:.3f} rand={rec['mean_random_seedavg']:.3f} "
+                  f"{rec['wins']}/{rec['trials']} p={rec['p']:.3g}", flush=True)
 
-    res["total_seconds"] = round(time.time() - t0, 1)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w") as f:
-        json.dump(res, f, indent=2, ensure_ascii=False)
-    print(f"\nsaved {OUT} ({res['total_seconds']}s)")
-    nrows = plog.write(PERITEM)
-    print(f"saved {PERITEM} ({nrows} per-item rows: item x layer, margins for baseline/real/random)")
+    run.finish(res, config={"layers": layers, "alphas": ALPHAS, "seeds": SEEDS, "caution_n": CAUTION_N})
     return 0
 
 

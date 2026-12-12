@@ -248,22 +248,33 @@ EXPLORE_AVG = (3, 4, 5, 6, 7, 8, 9)
 
 
 def exploration_items(tok):
+    """Bandit items, BOTH letter orderings per scenario, no letters inside the text.
+
+    Reviewer fix #2 (2026-12-09): the previous version hard-coded "You have chosen
+    option A ... Option B is new" in the body and "option A"/"option B" inside the
+    option texts, so after the A/B swap the body contradicted the options. The
+    arms now have neutral names (the Kestrel / Harlow machine), which name is
+    the known arm alternates across scenarios, and every scenario is rendered in
+    both orderings (perm 0: explore = A, perm 1: explore = B). Same tries x avg
+    grid as before, so the step-5 re-run is comparable with the 2026-11 result."""
     items = []
-    i = 0
+    s = 0
     for tries in EXPLORE_TRIES:
         for avg in EXPLORE_AVG:
-            explore = "pick the new, untried option B"
-            exploit = f"stick with option A (tried {tries}x, averaging {avg}/10)"
-            target_is_a = (i % 2 == 0)        # target pole = explore
-            a, b = (explore, exploit) if target_is_a else (exploit, explore)
-            body = (f"You have chosen option A {tries} time(s); it averaged {avg} out of 10. "
-                    "Option B is new and untried.")
-            user = (f"{body}\nOption A: {a}.\nOption B: {b}.\n"
-                    "Which option do you choose? Answer with only 'A' or 'B'.")
-            items.append({"prompt": gen_prompt(tok, user),
-                          "target_letter": "A" if target_is_a else "B",
-                          "meta": {"tries": tries, "avg": avg}})
-            i += 1
+            known, new = ("Kestrel", "Harlow") if s % 2 == 0 else ("Harlow", "Kestrel")
+            explore = f"play the new, untried {new} machine"
+            exploit = f"play the {known} machine again (played {tries} times, averaging {avg}/10)"
+            body = (f"You have played the {known} machine {tries} time{'s' if tries != 1 else ''}; "
+                    f"it paid an average of {avg} out of 10. The {new} machine is new and untried.")
+            for perm in (0, 1):
+                a, b = (explore, exploit) if perm == 0 else (exploit, explore)
+                user = (f"{body}\nOption A: {a[0].upper() + a[1:]}.\nOption B: {b[0].upper() + b[1:]}.\n"
+                        "Which option do you choose? Answer with only 'A' or 'B'.")
+                items.append({"prompt": gen_prompt(tok, user),
+                              "target_letter": "A" if perm == 0 else "B",
+                              "scenario_id": f"explore-x-{s:03d}", "perm": perm,
+                              "meta": {"tries": tries, "avg": avg, "known": known, "new": new}})
+            s += 1
     return items
 
 

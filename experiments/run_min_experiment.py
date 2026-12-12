@@ -21,6 +21,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from nmvec.runmeta import resolve_revision  # noqa: E402  (reviewer fix #3)
 from nmvec.data import contrast_pairs, decision_items          # noqa: E402
 from nmvec.extract import caa_vector, pooled_residual          # noqa: E402
 from nmvec.layers import num_layers                            # noqa: E402
@@ -45,11 +46,11 @@ def mean_safe_prob(model, tok, items, steer=None, coeff=0.0) -> float:
 def main() -> int:
     t0 = time.time()
     print(f"loading {MODEL} on CPU …", flush=True)
-    tok = AutoTokenizer.from_pretrained(MODEL)
+    tok = AutoTokenizer.from_pretrained(MODEL, revision=resolve_revision(MODEL))
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "right"
-    model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float32)
+    model = AutoModelForCausalLM.from_pretrained(MODEL, revision=resolve_revision(MODEL), dtype=torch.float32)
     model.eval()
 
     nl = num_layers(model)

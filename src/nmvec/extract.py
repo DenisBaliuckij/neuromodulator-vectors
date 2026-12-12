@@ -14,14 +14,14 @@ from .hooks import Recorder
 
 def pooled_residual(model, tok, prompts: list[str], layer: int,
                     pooling: str = "last", batch_size: int = 8,
-                    device: str = "cpu") -> torch.Tensor:
+                    device: str = "cpu", add_special_tokens: bool = True) -> torch.Tensor:
     """Return an [N, hidden] tensor: one pooled residual per prompt at `layer`."""
     feats: list[torch.Tensor] = []
     model.eval()
     for start in range(0, len(prompts), batch_size):
         chunk = prompts[start:start + batch_size]
         enc = tok(chunk, return_tensors="pt", padding=True, truncation=True,
-                  max_length=512)
+                  max_length=512, add_special_tokens=add_special_tokens)
         enc = {k: v.to(device) for k, v in enc.items()}
         with torch.no_grad(), Recorder(model, [layer]) as rec:
             model(**enc)
@@ -39,10 +39,12 @@ def pooled_residual(model, tok, prompts: list[str], layer: int,
 
 def caa_vector(model, tok, positive: list[str], negative: list[str], layer: int,
                pooling: str = "last", normalize: bool = False,
-               device: str = "cpu") -> torch.Tensor:
+               device: str = "cpu", add_special_tokens: bool = True) -> torch.Tensor:
     """mean(positive activations) - mean(negative activations) at `layer`."""
-    pos = pooled_residual(model, tok, positive, layer, pooling, device=device).mean(0)
-    neg = pooled_residual(model, tok, negative, layer, pooling, device=device).mean(0)
+    pos = pooled_residual(model, tok, positive, layer, pooling, device=device,
+                          add_special_tokens=add_special_tokens).mean(0)
+    neg = pooled_residual(model, tok, negative, layer, pooling, device=device,
+                          add_special_tokens=add_special_tokens).mean(0)
     vec = pos - neg
     if normalize:
         vec = vec / vec.norm().clamp(min=1e-8)

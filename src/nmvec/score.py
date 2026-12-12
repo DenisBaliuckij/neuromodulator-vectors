@@ -81,3 +81,95 @@ def choice_probs(model, tok, prompt: str, letters: tuple[str, ...] = ("A", "B"),
 class _Null:
     def __enter__(self): return self
     def __exit__(self, *a): return False
+
+
+# --- v2 readout (reviewer fix #4, 2026-12-09) ---------------------------------
+# The old `_letter_token_ids` picked ONE spelling per letter, preferring the
+# space-prefixed one (" A"). In a chat template the assistant's first token
+# follows a newline / [/INST], and which spelling the model emits depends on the
+# tokenizer. v2 does not pick: a letter's score is the log-sum-exp of the logits
+# of every single-token spelling of it (bare "A", space-prefixed " A", and the
+# id the tokenizer produces when the letter is appended to the prompt), i.e.
+# log P(letter) up to the shared softmax normaliser. Each spelling's own logit,
+# the legacy (old-code) logit and the full-vocabulary argmax are all logged.
+
+TIE_POLICY = ("letter score = logsumexp of the logits of all single-token spellings of the letter; "
+              "margin = score(target) - score(other); choice = target if margin > 0, other if "
+              "margin < 0, tie if margin == 0 exactly. P(target) = sigmoid(margin) (0.5 on a tie). "
+              "Choice rates count a tie as 0.5; paired sign / McNemar tests drop ties.")
+
+
+def letter_variant_ids(tok, prompt: str | None, letter: str) -> list[int]:
+    """All distinct single-token ids that spell `letter` (bare, ' '-prefixed, in context)."""
+    ids: list[int] = []
+    for cand in (letter, " " + letter):
+        enc = tok.encode(cand, add_special_tokens=False)
+        if len(enc) == 1 and enc[0] not in ids:
+            ids.append(enc[0])
+    if prompt is not None:
+        base = tok(prompt, add_special_tokens=False)["input_ids"]
+        full = tok(prompt + letter, add_special_tokens=False)["input_ids"]
+        if full[:len(base)] == base and len(full) == len(base) + 1 and full[-1] not in ids:
+            ids.append(full[-1])
+    if not ids:
+        raise ValueError(f"no single-token spelling for letter {letter!r}")
+    return ids
+
+
+def legacy_letter_ids(tok, letters: tuple[str, ...] = ("A", "B")) -> dict[str, int]:
+    return _letter_token_ids(tok, letters)
+
+
+def readout_batch(model, tok, prompts: list[str], letters: tuple[str, ...] = ("A", "B"),
+                  steer: dict[int, torch.Tensor] | None = None, coeff: float = 0.0,
+                  device: str = "cpu") -> list[dict]:
+    """Full-precision readout per prompt (one forward for the whole batch).
+
+    Prompts are already chat-templated text, so they are tokenized with
+    add_special_tokens=False (the template carries its own BOS; adding another
+    doubles it on Llama/Mistral tokenizers, which the legacy path did)."""
+    legacy = _letter_token_ids(tok, letters)
+    var = [{l: letter_variant_ids(tok, p, l) for l in letters} for p in prompts]
+    enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(device)
+    ctx = Steerer(model, steer, coeff) if steer else _Null()
+    last = enc["attention_mask"].sum(1) - 1
+    with torch.no_grad(), ctx:
+        # Only the last real position is needed: run the decoder stack, gather
+        # that position's final hidden state, and apply the LM head to it alone
+        # (instead of materialising [B, T, vocab] logits). Steering hooks on the
+        # blocks fire exactly as in a full forward; tested equal to model(...).logits.
+        hidden = model.base_model(**enc).last_hidden_state
+        h_last = hidden[torch.arange(hidden.shape[0], device=hidden.device), last]
+        rows = model.get_output_embeddings()(h_last).double()
+    logp = torch.log_softmax(rows, dim=-1)
+    res = []
+    for b in range(rows.shape[0]):
+        v = var[b]
+        score = {l: float(torch.logsumexp(rows[b, v[l]], dim=0)) for l in letters}
+        am = int(rows[b].argmax())
+        res.append({
+            "score": score,
+            "variant_logits": {l: {str(i): float(rows[b, i]) for i in v[l]} for l in letters},
+            "legacy_logit": {l: float(rows[b, legacy[l]]) for l in letters},
+            "argmax_id": am, "argmax_token": tok.decode([am]), "argmax_logit": float(rows[b, am]),
+            "argmax_is_letter": next((l for l in letters if am in v[l]), ""),
+            "letter_mass": float(sum(logp[b, i].exp() for l in letters for i in v[l])),
+        })
+    return res
+
+
+def pole_readout(r: dict, target: str, letters: tuple[str, str] = ("A", "B")) -> dict:
+    """Margin, P(target) and discrete choice under TIE_POLICY, from a readout row."""
+    other = letters[1] if target == letters[0] else letters[0]
+    m = r["score"][target] - r["score"][other]
+    choice = "target" if m > 0 else ("other" if m < 0 else "tie")
+    return {"margin": m, "p_target": _sigmoid(m), "choice": choice,
+            "choice_ind": 1.0 if m > 0 else (0.0 if m < 0 else 0.5)}
+
+
+def _sigmoid(x: float) -> float:
+    import math
+    if x >= 0:
+        return 1.0 / (1.0 + math.exp(-x))
+    e = math.exp(x)
+    return e / (1.0 + e)

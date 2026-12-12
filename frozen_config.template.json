@@ -1,0 +1,14 @@
+{
+  "_comment": "Copy to frozen_config.json ONLY after the reviewer signs off protocol v2. confirm_v2.py test refuses to run without it.",
+  "signed_off_by": "",
+  "signed_off_on": "",
+  "git_commit": "",
+  "splits_sha256": "",
+  "preregistration_sha256": "",
+  "validation_results": "results/confirm_v2/validate_*/validate_*.json (SHA-256 in that run's SHA256SUMS)",
+  "targets": {
+    "qwen:caution": {"layer": null, "alpha": null, "pole": null},
+    "qwen:exploration": {"layer": null, "alpha": null, "pole": null},
+    "mistral:caution": {"layer": null, "alpha": null, "pole": null}
+  }
+}

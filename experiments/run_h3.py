@@ -19,6 +19,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from nmvec.runmeta import resolve_revision  # noqa: E402  (reviewer fix #3)
 from nmvec import data_h3                                    # noqa: E402
 from nmvec.extract import caa_vector, pooled_residual        # noqa: E402
 from nmvec.layers import num_layers                           # noqa: E402
@@ -65,11 +66,11 @@ def eval_items(model, tok, items, steer=None, coeff=0.0):
 
 def main() -> int:
     t0 = time.time()
-    tok = AutoTokenizer.from_pretrained(MODEL)
+    tok = AutoTokenizer.from_pretrained(MODEL, revision=resolve_revision(MODEL))
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "right"
-    model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=DTYPE).to(DEV).eval()
+    model = AutoModelForCausalLM.from_pretrained(MODEL, revision=resolve_revision(MODEL), dtype=DTYPE).to(DEV).eval()
     nl = num_layers(model)
     layer = int(os.environ.get("NMVEC_LAYER", round(nl * 0.67)))
     items = data_h3.trick_items(tok)
