@@ -1,0 +1,17 @@
+[20:40:37] WINDOW OPEN: stopping llama-inkling
+[20:40:49] free VRAM 24525 MiB
+[20:40:49] START explore_fix_qwen
+[20:43:27] DONE explore_fix_qwen rc=0
+saved /app/results/v2/explore_fix_qwen (7928 rows, 149s)
+[20:43:27] START validate
+[21:14:29] DONE validate rc=1
+[qwen/caution] SELECTED {'layer': 16, 'alpha': 0.5, 'pole': 'named', 'validation_delta_vs_random': 0.528948769634989}
+[qwen/exploration] SELECTED {'layer': 14, 'alpha': -0.5, 'pole': 'other', 'validation_delta_vs_random': -0.47279843383211145}
+saved /app/results/v2/confirm_v2/validate_qwen (165152 rows, 1779s)
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 112.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 50.56 MiB is free. Including non-PyTorch memory, this process has 22.53 GiB memory in use. Of the allocated memory 21.71 GiB is allocated by PyTorch, and 193.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[21:14:29] ALL STEPS DONE
+[21:14:29] restoring llama-inkling
+[21:17:34] llama-inkling healthy
+26566 MiB, 32607 MiB
+[21:17:34] WINDOW CLOSED

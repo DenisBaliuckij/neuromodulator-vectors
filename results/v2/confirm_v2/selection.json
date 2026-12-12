@@ -1,0 +1,92 @@
+{
+  "qwen:caution": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "source": "results/v2/confirm_v2/validate_qwen/validate_qwen.json",
+    "baseline_p_named_validation": 0.17643796876843487,
+    "first_rule_selection": {
+      "selected": {
+        "layer": 16,
+        "alpha": 0.5,
+        "pole": "named",
+        "validation_delta_vs_random": 0.528948769634989
+      },
+      "n_candidates": 78,
+      "n_admissible": 51
+    },
+    "selection": {
+      "selected": {
+        "layer": 16,
+        "alpha": 0.5,
+        "pole": "named",
+        "validation_score": 0.528948769634989,
+        "validation_delta_vs_baseline": 0.5445161503651542,
+        "validation_delta_vs_random": 0.528948769634989
+      },
+      "rule": "max over admissible of min(s*dBase, s*dRand)",
+      "n_candidates": 78,
+      "n_admissible": 51
+    }
+  },
+  "qwen:exploration": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "source": "results/v2/confirm_v2/validate_qwen/validate_qwen.json",
+    "baseline_p_named_validation": 0.14218806693919855,
+    "first_rule_selection": {
+      "selected": {
+        "layer": 14,
+        "alpha": -0.5,
+        "pole": "other",
+        "validation_delta_vs_random": -0.47279843383211145
+      },
+      "n_candidates": 78,
+      "n_admissible": 53
+    },
+    "selection": {
+      "selected": {
+        "layer": 18,
+        "alpha": 0.5,
+        "pole": "named",
+        "validation_score": 0.45369677926217566,
+        "validation_delta_vs_baseline": 0.5268862372597497,
+        "validation_delta_vs_random": 0.45369677926217566
+      },
+      "rule": "max over admissible of min(s*dBase, s*dRand)",
+      "n_candidates": 78,
+      "n_admissible": 53
+    }
+  },
+  "mistral:caution": {
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "source": "results/v2/confirm_v2/validate_mistral/validate_mistral.json",
+    "baseline_p_named_validation": 0.1086357265202057,
+    "first_rule_selection": {
+      "selected": {
+        "layer": 14,
+        "alpha": 0.5,
+        "pole": "named",
+        "validation_score": 0.2047659034624451,
+        "validation_delta_vs_baseline": 0.383117229010242,
+        "validation_delta_vs_random": 0.2047659034624451
+      },
+      "rule": "max over admissible of min(s*dBase, s*dRand)",
+      "n_candidates": 90,
+      "n_admissible": 12
+    },
+    "selection": {
+      "selected": {
+        "layer": 14,
+        "alpha": 0.5,
+        "pole": "named",
+        "validation_score": 0.2047659034624451,
+        "validation_delta_vs_baseline": 0.383117229010242,
+        "validation_delta_vs_random": 0.2047659034624451
+      },
+      "rule": "max over admissible of min(s*dBase, s*dRand)",
+      "n_candidates": 90,
+      "n_admissible": 12
+    }
+  }
+}

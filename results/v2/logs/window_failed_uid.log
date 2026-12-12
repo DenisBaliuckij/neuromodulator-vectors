@@ -1,0 +1,15 @@
+[20:36:51] WINDOW OPEN: stopping llama-inkling
+[20:37:02] free VRAM 24525 MiB
+[20:37:02] START explore_fix_qwen
+[20:37:10] DONE explore_fix_qwen rc=1
+Traceback (most recent call last):
+KeyError: 'getpwuid(): uid not found: 1000'
+[20:37:10] START validate
+[20:37:12] DONE validate rc=1
+Traceback (most recent call last):
+KeyError: 'getpwuid(): uid not found: 1000'
+[20:37:12] ALL STEPS DONE
+[20:37:12] restoring llama-inkling
+[20:39:38] llama-inkling healthy
+26561 MiB, 32607 MiB
+[20:39:39] WINDOW CLOSED

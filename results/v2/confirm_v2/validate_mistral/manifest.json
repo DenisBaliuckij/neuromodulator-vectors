@@ -1,0 +1,74 @@
+{
+  "schema": "nmvec-manifest/2",
+  "started_utc": "2026-12-12T21:18:27Z",
+  "finished_utc": "2026-12-12T21:34:51Z",
+  "git_commit": "37dcd963a256e7b0c8ccf65fe81326e3b016a976",
+  "command": [
+    "experiments/confirm_v2.py",
+    "validate"
+  ],
+  "config": {
+    "stage": "validate",
+    "targets": "mistral:caution",
+    "splits_sha256": "f6b542867a547dcb52682cd936e01c33424188a9c253ee0ce5ad5fdf709158b7",
+    "layer_grid": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "smoke_n": 0
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.41",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "cudnn": 91900,
+    "transformers": "5.23.0",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.4.0",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.5",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "driver": "595.112.07",
+    "deterministic_env": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "HF_HUB_OFFLINE": "1",
+      "NMVEC_GIT_COMMIT": "37dcd963a256e7b0c8ccf65fe81326e3b016a976"
+    }
+  },
+  "models": [
+    {
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "tokenizer_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "snapshot_dir": "/cache/hf/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "file_sha256": {
+        "config.json": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+        "generation_config.json": "b4669f1b8f4185324bd9b12a69e85a1ad2289bc48111ef739cfaaea3bba6b0a9",
+        "model.safetensors.index.json": "e489ba553b87cde188d921b1a8283c2e0b9d33d635b88147d96ff0fcd6250016",
+        "special_tokens_map.json": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+        "tokenizer.json": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49",
+        "tokenizer.model": "37f00374dea48658ee8f5d0f21895b9bc55cb0103939607c8185bfd1c6ca1f89",
+        "tokenizer_config.json": "0533dec9cfe319163801b6618d0f3ec9cfa126b6288e3df5deca6e32acb09cd2"
+      },
+      "weights_hashed": false,
+      "dtype": "torch.bfloat16",
+      "device": "cuda",
+      "tokenizer_class": "TokenizersBackend",
+      "model_class": "MistralForCausalLM"
+    }
+  ]
+}

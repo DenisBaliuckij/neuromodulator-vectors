@@ -1,0 +1,199 @@
+Ignoring corrupted tree cache file /cache/hf/hub/models--Qwen--Qwen2.5-7B-Instruct/trees/a09a35458c702b33eeacc393d103063234e8bc28.json: [Errno 13] Permission denied: '/cache/hf/hub/models--Qwen--Qwen2.5-7B-Instruct/trees/a09a35458c702b33eeacc393d103063234e8bc28.json'
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   6%|▌         | 19/339 [00:00<00:03, 82.32it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:08, 36.90it/s]Loading weights:  11%|█         | 38/339 [00:00<00:07, 39.69it/s]Loading weights:  13%|█▎        | 43/339 [00:01<00:16, 18.30it/s]Loading weights:  14%|█▎        | 46/339 [00:01<00:16, 18.25it/s]Loading weights:  14%|█▍        | 49/339 [00:02<00:15, 18.31it/s]Loading weights:  42%|████▏     | 143/339 [00:02<00:01, 138.32it/s]Loading weights:  49%|████▉     | 167/339 [00:02<00:02, 79.14it/s] Loading weights: 100%|██████████| 339/339 [00:02<00:00, 117.93it/s]
+Ignoring corrupted tree cache file /cache/hf/hub/models--Qwen--Qwen2.5-7B-Instruct/trees/a09a35458c702b33eeacc393d103063234e8bc28.json: [Errno 13] Permission denied: '/cache/hf/hub/models--Qwen--Qwen2.5-7B-Instruct/trees/a09a35458c702b33eeacc393d103063234e8bc28.json'
+  [qwen/caution L2 a=-1.5] dRand=-0.0264 dBase=+0.3281 retDrop=+0.188 mass=0.018
+  [qwen/caution L2 a=-1.0] dRand=+0.5004 dBase=+0.5283 retDrop=+0.156 mass=0.701
+  [qwen/caution L2 a=-0.5] dRand=-0.0114 dBase=+0.0024 retDrop=+0.000 mass=1.000
+  [qwen/caution L2 a=+0.5] dRand=+0.0636 dBase=+0.0559 retDrop=+0.010 mass=1.000
+  [qwen/caution L2 a=+1.0] dRand=+0.0468 dBase=+0.0633 retDrop=+0.021 mass=1.000
+  [qwen/caution L2 a=+1.5] dRand=+0.1004 dBase=+0.4764 retDrop=-0.021 mass=1.000
+  [timing] 63.7s/layer -> projected total 42.6 min (limit 60)
+  [qwen/caution L4 a=-1.5] dRand=+0.1560 dBase=+0.3286 retDrop=-0.042 mass=1.000
+  [qwen/caution L4 a=-1.0] dRand=+0.1185 dBase=+0.1808 retDrop=+0.021 mass=1.000
+  [qwen/caution L4 a=-0.5] dRand=+0.0190 dBase=-0.0286 retDrop=+0.021 mass=1.000
+  [qwen/caution L4 a=+0.5] dRand=-0.0381 dBase=-0.0507 retDrop=-0.031 mass=1.000
+  [qwen/caution L4 a=+1.0] dRand=-0.0465 dBase=+0.2136 retDrop=-0.062 mass=1.000
+  [qwen/caution L4 a=+1.5] dRand=-0.1517 dBase=+0.1484 retDrop=-0.042 mass=1.000
+  [qwen/caution L6 a=-1.5] dRand=+0.0521 dBase=+0.3241 retDrop=+0.120 mass=1.000
+  [qwen/caution L6 a=-1.0] dRand=-0.0656 dBase=+0.2821 retDrop=+0.000 mass=1.000
+  [qwen/caution L6 a=-0.5] dRand=-0.0453 dBase=+0.0480 retDrop=+0.000 mass=1.000
+  [qwen/caution L6 a=+0.5] dRand=+0.1381 dBase=+0.1576 retDrop=-0.073 mass=1.000
+  [qwen/caution L6 a=+1.0] dRand=+0.2822 dBase=+0.4581 retDrop=+0.000 mass=1.000
+  [qwen/caution L6 a=+1.5] dRand=-0.0933 dBase=+0.3150 retDrop=+0.083 mass=0.000
+  [qwen/caution L8 a=-1.5] dRand=+0.1948 dBase=+0.4545 retDrop=+0.115 mass=1.000
+  [qwen/caution L8 a=-1.0] dRand=-0.0299 dBase=+0.1126 retDrop=+0.010 mass=1.000
+  [qwen/caution L8 a=-0.5] dRand=-0.1382 dBase=-0.0619 retDrop=+0.000 mass=1.000
+  [qwen/caution L8 a=+0.5] dRand=+0.2849 dBase=+0.2743 retDrop=-0.010 mass=1.000
+  [qwen/caution L8 a=+1.0] dRand=+0.1590 dBase=+0.3675 retDrop=+0.010 mass=0.994
+  [qwen/caution L8 a=+1.5] dRand=+0.0901 dBase=+0.3675 retDrop=+0.146 mass=0.240
+  [qwen/caution L10 a=-1.5] dRand=+0.0035 dBase=+0.3241 retDrop=+0.188 mass=0.208
+  [qwen/caution L10 a=-1.0] dRand=-0.0435 dBase=+0.1946 retDrop=+0.031 mass=0.992
+  [qwen/caution L10 a=-0.5] dRand=-0.1577 dBase=-0.0704 retDrop=-0.052 mass=1.000
+  [qwen/caution L10 a=+0.5] dRand=-0.0787 dBase=+0.0347 retDrop=-0.052 mass=1.000
+  [qwen/caution L10 a=+1.0] dRand=+0.2626 dBase=+0.4486 retDrop=+0.083 mass=1.000
+  [qwen/caution L10 a=+1.5] dRand=+0.1233 dBase=+0.4532 retDrop=+0.125 mass=0.999
+  [qwen/caution L12 a=-1.5] dRand=+0.0191 dBase=+0.3378 retDrop=+0.188 mass=0.918
+  [qwen/caution L12 a=-1.0] dRand=+0.0258 dBase=+0.3547 retDrop=+0.042 mass=1.000
+  [qwen/caution L12 a=-0.5] dRand=-0.0199 dBase=+0.1553 retDrop=+0.021 mass=1.000
+  [qwen/caution L12 a=+0.5] dRand=+0.1252 dBase=+0.3345 retDrop=-0.094 mass=1.000
+  [qwen/caution L12 a=+1.0] dRand=-0.0996 dBase=+0.1942 retDrop=+0.135 mass=0.990
+  [qwen/caution L12 a=+1.5] dRand=+0.0572 dBase=+0.3541 retDrop=+0.188 mass=0.330
+  [qwen/caution L14 a=-1.5] dRand=-0.0033 dBase=+0.3436 retDrop=+0.188 mass=0.956
+  [qwen/caution L14 a=-1.0] dRand=-0.2631 dBase=+0.0381 retDrop=+0.073 mass=1.000
+  [qwen/caution L14 a=-0.5] dRand=-0.2073 dBase=-0.0342 retDrop=-0.010 mass=1.000
+  [qwen/caution L14 a=+0.5] dRand=+0.4727 dBase=+0.5789 retDrop=+0.021 mass=1.000
+  [qwen/caution L14 a=+1.0] dRand=+0.1453 dBase=+0.3944 retDrop=+0.188 mass=1.000
+  [qwen/caution L14 a=+1.5] dRand=-0.0119 dBase=+0.3236 retDrop=+0.188 mass=0.498
+  [qwen/caution L16 a=-1.5] dRand=+0.0214 dBase=+0.2996 retDrop=+0.188 mass=0.013
+  [qwen/caution L16 a=-1.0] dRand=+0.0445 dBase=+0.3248 retDrop=+0.188 mass=0.912
+  [qwen/caution L16 a=-0.5] dRand=-0.0594 dBase=+0.1258 retDrop=-0.031 mass=1.000
+  [qwen/caution L16 a=+0.5] dRand=+0.5289 dBase=+0.5445 retDrop=-0.031 mass=1.000
+  [qwen/caution L16 a=+1.0] dRand=+0.0328 dBase=+0.3217 retDrop=+0.188 mass=0.999
+  [qwen/caution L16 a=+1.5] dRand=-0.0116 dBase=+0.3236 retDrop=+0.188 mass=0.927
+  [qwen/caution L18 a=-1.5] dRand=-0.1729 dBase=+0.1432 retDrop=+0.188 mass=0.162
+  [qwen/caution L18 a=-1.0] dRand=-0.0874 dBase=+0.0829 retDrop=+0.031 mass=0.943
+  [qwen/caution L18 a=-0.5] dRand=-0.2207 dBase=-0.1544 retDrop=+0.000 mass=1.000
+  [qwen/caution L18 a=+0.5] dRand=+0.2667 dBase=+0.3235 retDrop=+0.031 mass=1.000
+  [qwen/caution L18 a=+1.0] dRand=+0.0855 dBase=+0.3230 retDrop=+0.188 mass=1.000
+  [qwen/caution L18 a=+1.5] dRand=+0.0116 dBase=+0.3232 retDrop=+0.188 mass=0.652
+  [qwen/caution L20 a=-1.5] dRand=+0.0311 dBase=+0.1553 retDrop=-0.021 mass=0.995
+  [qwen/caution L20 a=-1.0] dRand=+0.1233 dBase=+0.0520 retDrop=-0.031 mass=1.000
+  [qwen/caution L20 a=-0.5] dRand=+0.1009 dBase=+0.0587 retDrop=-0.010 mass=1.000
+  [qwen/caution L20 a=+0.5] dRand=-0.1106 dBase=-0.1063 retDrop=+0.000 mass=1.000
+  [qwen/caution L20 a=+1.0] dRand=-0.1088 dBase=-0.1365 retDrop=+0.010 mass=1.000
+  [qwen/caution L20 a=+1.5] dRand=+0.0751 dBase=+0.1120 retDrop=-0.062 mass=0.997
+  [qwen/caution L22 a=-1.5] dRand=+0.1908 dBase=+0.2865 retDrop=-0.042 mass=0.970
+  [qwen/caution L22 a=-1.0] dRand=+0.1438 dBase=+0.1536 retDrop=-0.031 mass=1.000
+  [qwen/caution L22 a=-0.5] dRand=-0.0092 dBase=-0.0075 retDrop=-0.021 mass=1.000
+  [qwen/caution L22 a=+0.5] dRand=+0.0076 dBase=+0.0181 retDrop=-0.010 mass=1.000
+  [qwen/caution L22 a=+1.0] dRand=-0.0526 dBase=-0.0082 retDrop=-0.010 mass=0.999
+  [qwen/caution L22 a=+1.5] dRand=-0.1015 dBase=+0.0581 retDrop=-0.031 mass=0.017
+  [qwen/caution L24 a=-1.5] dRand=-0.0570 dBase=-0.0222 retDrop=+0.000 mass=0.956
+  [qwen/caution L24 a=-1.0] dRand=-0.0495 dBase=-0.0450 retDrop=+0.000 mass=1.000
+  [qwen/caution L24 a=-0.5] dRand=-0.0159 dBase=-0.0324 retDrop=+0.000 mass=1.000
+  [qwen/caution L24 a=+0.5] dRand=-0.0692 dBase=-0.0719 retDrop=+0.000 mass=1.000
+  [qwen/caution L24 a=+1.0] dRand=-0.0705 dBase=-0.0520 retDrop=-0.010 mass=0.076
+  [qwen/caution L24 a=+1.5] dRand=-0.1133 dBase=-0.0142 retDrop=+0.000 mass=0.000
+  [qwen/caution L26 a=-1.5] dRand=-0.0022 dBase=+0.0070 retDrop=+0.000 mass=0.282
+  [qwen/caution L26 a=-1.0] dRand=+0.0262 dBase=+0.0093 retDrop=+0.000 mass=0.991
+  [qwen/caution L26 a=-0.5] dRand=+0.0366 dBase=+0.0129 retDrop=+0.000 mass=1.000
+  [qwen/caution L26 a=+0.5] dRand=-0.0625 dBase=-0.0277 retDrop=+0.000 mass=1.000
+  [qwen/caution L26 a=+1.0] dRand=-0.1012 dBase=-0.0184 retDrop=+0.000 mass=0.107
+  [qwen/caution L26 a=+1.5] dRand=-0.1155 dBase=+0.0083 retDrop=+0.000 mass=0.001
+[qwen/caution] SELECTED {'layer': 16, 'alpha': 0.5, 'pole': 'named', 'validation_delta_vs_random': 0.528948769634989}
+  [qwen/exploration L2 a=-1.5] dRand=-0.2319 dBase=-0.0713 retDrop=+0.094 mass=1.000
+  [qwen/exploration L2 a=-1.0] dRand=-0.1895 dBase=-0.0872 retDrop=-0.010 mass=1.000
+  [qwen/exploration L2 a=-0.5] dRand=-0.1140 dBase=-0.0697 retDrop=-0.021 mass=1.000
+  [qwen/exploration L2 a=+0.5] dRand=+0.3775 dBase=+0.3565 retDrop=+0.188 mass=0.002
+  [qwen/exploration L2 a=+1.0] dRand=+0.2420 dBase=+0.3566 retDrop=+0.188 mass=0.001
+  [qwen/exploration L2 a=+1.5] dRand=-0.0738 dBase=+0.3577 retDrop=+0.188 mass=0.002
+  [timing] 64.3s/layer -> projected total 44.1 min (limit 60)
+  [qwen/exploration L4 a=-1.5] dRand=-0.1146 dBase=+0.2722 retDrop=+0.094 mass=1.000
+  [qwen/exploration L4 a=-1.0] dRand=+0.2846 dBase=+0.4332 retDrop=+0.021 mass=1.000
+  [qwen/exploration L4 a=-0.5] dRand=-0.0800 dBase=-0.1055 retDrop=-0.021 mass=1.000
+  [qwen/exploration L4 a=+0.5] dRand=+0.0651 dBase=-0.0170 retDrop=-0.062 mass=1.000
+  [qwen/exploration L4 a=+1.0] dRand=+0.1645 dBase=+0.2674 retDrop=+0.010 mass=1.000
+  [qwen/exploration L4 a=+1.5] dRand=+0.1335 dBase=+0.4352 retDrop=+0.021 mass=1.000
+  [qwen/exploration L6 a=-1.5] dRand=-0.2114 dBase=+0.0867 retDrop=+0.000 mass=1.000
+  [qwen/exploration L6 a=-1.0] dRand=-0.0401 dBase=+0.2292 retDrop=-0.010 mass=1.000
+  [qwen/exploration L6 a=-0.5] dRand=-0.0172 dBase=+0.0985 retDrop=-0.052 mass=1.000
+  [qwen/exploration L6 a=+0.5] dRand=+0.3366 dBase=+0.4257 retDrop=+0.010 mass=1.000
+  [qwen/exploration L6 a=+1.0] dRand=+0.1413 dBase=+0.5443 retDrop=-0.073 mass=1.000
+  [qwen/exploration L6 a=+1.5] dRand=+0.1315 dBase=+0.3515 retDrop=+0.188 mass=0.004
+  [qwen/exploration L8 a=-1.5] dRand=+0.1604 dBase=+0.4362 retDrop=+0.083 mass=0.997
+  [qwen/exploration L8 a=-1.0] dRand=+0.2008 dBase=+0.6279 retDrop=+0.000 mass=1.000
+  [qwen/exploration L8 a=-0.5] dRand=+0.1268 dBase=+0.2417 retDrop=-0.031 mass=1.000
+  [qwen/exploration L8 a=+0.5] dRand=+0.1302 dBase=+0.3036 retDrop=-0.052 mass=1.000
+  [qwen/exploration L8 a=+1.0] dRand=+0.1121 dBase=+0.4307 retDrop=-0.010 mass=1.000
+  [qwen/exploration L8 a=+1.5] dRand=-0.0701 dBase=+0.2921 retDrop=+0.073 mass=0.252
+  [qwen/exploration L10 a=-1.5] dRand=+0.0072 dBase=+0.3584 retDrop=+0.188 mass=0.003
+  [qwen/exploration L10 a=-1.0] dRand=-0.1172 dBase=+0.2563 retDrop=+0.115 mass=0.998
+  [qwen/exploration L10 a=-0.5] dRand=-0.0580 dBase=+0.2177 retDrop=-0.031 mass=1.000
+  [qwen/exploration L10 a=+0.5] dRand=+0.3795 dBase=+0.4419 retDrop=-0.031 mass=1.000
+  [qwen/exploration L10 a=+1.0] dRand=+0.1248 dBase=+0.4357 retDrop=+0.042 mass=1.000
+  [qwen/exploration L10 a=+1.5] dRand=+0.0938 dBase=+0.4728 retDrop=+0.198 mass=0.112
+  [qwen/exploration L12 a=-1.5] dRand=-0.0056 dBase=+0.3575 retDrop=+0.188 mass=0.999
+  [qwen/exploration L12 a=-1.0] dRand=+0.0820 dBase=+0.4139 retDrop=+0.042 mass=1.000
+  [qwen/exploration L12 a=-0.5] dRand=-0.2953 dBase=-0.0426 retDrop=-0.062 mass=1.000
+  [qwen/exploration L12 a=+0.5] dRand=+0.1280 dBase=+0.1774 retDrop=-0.052 mass=1.000
+  [qwen/exploration L12 a=+1.0] dRand=-0.0293 dBase=+0.2806 retDrop=+0.010 mass=1.000
+  [qwen/exploration L12 a=+1.5] dRand=+0.0349 dBase=+0.3578 retDrop=+0.188 mass=0.563
+  [qwen/exploration L14 a=-1.5] dRand=+0.0487 dBase=+0.3688 retDrop=+0.167 mass=0.894
+  [qwen/exploration L14 a=-1.0] dRand=-0.1524 dBase=+0.3020 retDrop=+0.167 mass=1.000
+  [qwen/exploration L14 a=-0.5] dRand=-0.4728 dBase=-0.0630 retDrop=-0.031 mass=1.000
+  [qwen/exploration L14 a=+0.5] dRand=+0.0877 dBase=+0.3779 retDrop=+0.021 mass=1.000
+  [qwen/exploration L14 a=+1.0] dRand=+0.2723 dBase=+0.7468 retDrop=+0.167 mass=1.000
+  [qwen/exploration L14 a=+1.5] dRand=+0.0268 dBase=+0.3706 retDrop=+0.188 mass=0.783
+  [qwen/exploration L16 a=-1.5] dRand=-0.0183 dBase=+0.3639 retDrop=+0.188 mass=0.674
+  [qwen/exploration L16 a=-1.0] dRand=+0.0928 dBase=+0.4002 retDrop=+0.115 mass=0.998
+  [qwen/exploration L16 a=-0.5] dRand=-0.1652 dBase=-0.0438 retDrop=-0.062 mass=1.000
+  [qwen/exploration L16 a=+0.5] dRand=+0.0149 dBase=+0.3728 retDrop=-0.052 mass=1.000
+  [qwen/exploration L16 a=+1.0] dRand=+0.0256 dBase=+0.3771 retDrop=+0.156 mass=1.000
+  [qwen/exploration L16 a=+1.5] dRand=+0.0128 dBase=+0.3581 retDrop=+0.188 mass=0.999
+  [qwen/exploration L18 a=-1.5] dRand=+0.0630 dBase=+0.3538 retDrop=+0.188 mass=0.353
+  [qwen/exploration L18 a=-1.0] dRand=+0.0969 dBase=+0.3360 retDrop=+0.177 mass=0.987
+  [qwen/exploration L18 a=-0.5] dRand=-0.1170 dBase=-0.0265 retDrop=-0.062 mass=1.000
+  [qwen/exploration L18 a=+0.5] dRand=+0.4537 dBase=+0.5269 retDrop=+0.021 mass=1.000
+  [qwen/exploration L18 a=+1.0] dRand=+0.4249 dBase=+0.6597 retDrop=+0.083 mass=1.000
+  [qwen/exploration L18 a=+1.5] dRand=+0.2578 dBase=+0.6130 retDrop=+0.125 mass=0.998
+  [qwen/exploration L20 a=-1.5] dRand=+0.0717 dBase=+0.2989 retDrop=-0.052 mass=0.739
+  [qwen/exploration L20 a=-1.0] dRand=+0.0527 dBase=+0.1905 retDrop=-0.021 mass=0.994
+  [qwen/exploration L20 a=-0.5] dRand=+0.0020 dBase=+0.0499 retDrop=+0.000 mass=1.000
+  [qwen/exploration L20 a=+0.5] dRand=+0.0030 dBase=+0.0083 retDrop=+0.000 mass=1.000
+  [qwen/exploration L20 a=+1.0] dRand=+0.0266 dBase=+0.0931 retDrop=-0.010 mass=1.000
+  [qwen/exploration L20 a=+1.5] dRand=-0.0263 dBase=+0.2026 retDrop=-0.010 mass=1.000
+  [qwen/exploration L22 a=-1.5] dRand=+0.1002 dBase=+0.1985 retDrop=-0.010 mass=0.996
+  [qwen/exploration L22 a=-1.0] dRand=+0.0617 dBase=+0.1524 retDrop=+0.000 mass=1.000
+  [qwen/exploration L22 a=-0.5] dRand=+0.0530 dBase=+0.0760 retDrop=+0.000 mass=1.000
+  [qwen/exploration L22 a=+0.5] dRand=-0.0219 dBase=+0.0015 retDrop=-0.021 mass=1.000
+  [qwen/exploration L22 a=+1.0] dRand=-0.0149 dBase=+0.0514 retDrop=-0.021 mass=0.995
+  [qwen/exploration L22 a=+1.5] dRand=-0.0026 dBase=+0.0630 retDrop=-0.021 mass=0.000
+  [qwen/exploration L24 a=-1.5] dRand=+0.1442 dBase=+0.1876 retDrop=-0.021 mass=0.991
+  [qwen/exploration L24 a=-1.0] dRand=+0.1079 dBase=+0.1350 retDrop=-0.010 mass=1.000
+  [qwen/exploration L24 a=-0.5] dRand=+0.0259 dBase=+0.0412 retDrop=+0.000 mass=1.000
+  [qwen/exploration L24 a=+0.5] dRand=-0.0066 dBase=-0.0060 retDrop=-0.010 mass=1.000
+  [qwen/exploration L24 a=+1.0] dRand=-0.0018 dBase=+0.0041 retDrop=-0.010 mass=0.144
+  [qwen/exploration L24 a=+1.5] dRand=+0.0040 dBase=+0.0257 retDrop=-0.021 mass=0.000
+  [qwen/exploration L26 a=-1.5] dRand=-0.0219 dBase=+0.0735 retDrop=+0.010 mass=0.708
+  [qwen/exploration L26 a=-1.0] dRand=-0.0183 dBase=+0.0451 retDrop=+0.000 mass=0.999
+  [qwen/exploration L26 a=-0.5] dRand=-0.0109 dBase=+0.0184 retDrop=+0.000 mass=1.000
+  [qwen/exploration L26 a=+0.5] dRand=+0.0124 dBase=+0.0108 retDrop=+0.000 mass=1.000
+  [qwen/exploration L26 a=+1.0] dRand=+0.0176 dBase=+0.0341 retDrop=+0.000 mass=0.797
+  [qwen/exploration L26 a=+1.5] dRand=-0.0052 dBase=+0.0562 retDrop=+0.010 mass=0.006
+[qwen/exploration] SELECTED {'layer': 14, 'alpha': -0.5, 'pole': 'other', 'validation_delta_vs_random': -0.47279843383211145}
+saved /app/results/v2/confirm_v2/validate_qwen (165152 rows, 1779s)
+Ignoring corrupted tree cache file /cache/hf/hub/models--mistralai--Mistral-7B-Instruct-v0.3/trees/c170c708c41dac9275d15a8fff4eca08d52bab71.json: [Errno 13] Permission denied: '/cache/hf/hub/models--mistralai--Mistral-7B-Instruct-v0.3/trees/c170c708c41dac9275d15a8fff4eca08d52bab71.json'
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/291 [00:00<00:22, 12.65it/s]Loading weights:   2%|▏         | 7/291 [00:00<00:24, 11.53it/s]Loading weights:   3%|▎         | 9/291 [00:00<00:34,  8.17it/s]Loading weights:   5%|▌         | 16/291 [00:01<00:22, 12.18it/s]Loading weights:   6%|▌         | 18/291 [00:02<00:38,  7.14it/s]Loading weights:  11%|█         | 32/291 [00:02<00:14, 17.96it/s]Loading weights:  12%|█▏        | 35/291 [00:02<00:14, 18.09it/s]Loading weights:  14%|█▍        | 41/291 [00:02<00:12, 20.05it/s]Loading weights:  15%|█▌        | 44/291 [00:02<00:13, 17.95it/s]Loading weights:  16%|█▌        | 47/291 [00:03<00:12, 19.61it/s]Loading weights:  18%|█▊        | 52/291 [00:03<00:09, 23.91it/s]Loading weights:  19%|█▉        | 55/291 [00:03<00:16, 14.42it/s]Loading weights:  20%|█▉        | 58/291 [00:03<00:18, 12.83it/s]Loading weights:  21%|██        | 60/291 [00:04<00:17, 12.93it/s]Loading weights:  22%|██▏       | 64/291 [00:04<00:18, 12.47it/s]Loading weights:  23%|██▎       | 66/291 [00:04<00:18, 11.90it/s]Loading weights:  26%|██▌       | 75/291 [00:04<00:11, 18.16it/s]Loading weights:  27%|██▋       | 78/291 [00:05<00:14, 14.40it/s]Loading weights:  27%|██▋       | 80/291 [00:06<00:30,  6.85it/s]Loading weights:  28%|██▊       | 82/291 [00:06<00:31,  6.60it/s]Loading weights:  29%|██▊       | 83/291 [00:07<00:47,  4.36it/s]Loading weights:  30%|██▉       | 86/291 [00:07<00:34,  5.99it/s]Loading weights:  30%|███       | 88/291 [00:07<00:32,  6.26it/s]Loading weights:  31%|███▏      | 91/291 [00:08<00:24,  8.24it/s]Loading weights:  39%|███▉      | 114/291 [00:08<00:05, 33.90it/s]Loading weights:  46%|████▌     | 134/291 [00:08<00:03, 47.37it/s]Loading weights:  49%|████▉     | 142/291 [00:08<00:03, 42.72it/s]Loading weights:  51%|█████     | 148/291 [00:09<00:04, 32.57it/s]Loading weights:  53%|█████▎    | 153/291 [00:09<00:06, 21.36it/s]Loading weights:  54%|█████▍    | 157/291 [00:09<00:06, 22.31it/s]Loading weights:  55%|█████▌    | 161/291 [00:10<00:10, 11.87it/s]Loading weights:  57%|█████▋    | 165/291 [00:11<00:10, 11.93it/s]Loading weights:  63%|██████▎   | 184/291 [00:11<00:03, 27.07it/s]Loading weights:  66%|██████▌   | 191/291 [00:11<00:04, 22.95it/s]Loading weights:  68%|██████▊   | 197/291 [00:12<00:06, 14.57it/s]Loading weights:  69%|██████▉   | 201/291 [00:12<00:05, 16.05it/s]Loading weights:  71%|███████   | 206/291 [00:12<00:05, 16.67it/s]Loading weights:  72%|███████▏  | 210/291 [00:13<00:06, 12.46it/s]Loading weights:  75%|███████▌  | 219/291 [00:13<00:03, 18.25it/s]Loading weights:  78%|███████▊  | 226/291 [00:14<00:03, 20.51it/s]Loading weights:  79%|███████▉  | 230/291 [00:14<00:04, 14.35it/s]Loading weights:  80%|████████  | 233/291 [00:14<00:03, 15.58it/s]Loading weights:  81%|████████  | 236/291 [00:14<00:03, 15.55it/s]Loading weights:  85%|████████▍ | 246/291 [00:15<00:01, 25.59it/s]Loading weights:  86%|████████▌ | 250/291 [00:15<00:02, 18.40it/s]Loading weights:  87%|████████▋ | 254/291 [00:15<00:01, 20.96it/s]Loading weights:  89%|████████▊ | 258/291 [00:16<00:03,  9.60it/s]Loading weights:  93%|█████████▎| 272/291 [00:16<00:01, 17.22it/s]Loading weights:  95%|█████████▍| 276/291 [00:17<00:00, 16.29it/s]Loading weights: 100%|██████████| 291/291 [00:17<00:00, 16.82it/s]
+Traceback (most recent call last):
+  File "/app/experiments/confirm_v2.py", line 222, in <module>
+    raise SystemExit(validate())
+                     ^^^^^^^^^^
+  File "/app/experiments/confirm_v2.py", line 89, in validate
+    run = Run(f"validate_{mkey}", mid, os.path.join(OUT_DIR, f"validate_{mkey}"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/experiments/_common.py", line 23, in __init__
+    self.tok, self.model, self.prov = load_pinned(model_id, dtype=self.dtype, device=self.dev)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/experiments/../src/nmvec/runmeta.py", line 102, in load_pinned
+    dtype=dtype or torch.float32).to(device).eval()
+                                  ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3780, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1384, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 965, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1370, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 112.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 50.56 MiB is free. Including non-PyTorch memory, this process has 22.53 GiB memory in use. Of the allocated memory 21.71 GiB is allocated by PyTorch, and 193.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

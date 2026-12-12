@@ -199,3 +199,14 @@ each one.
    retention set is unchanged, so validation numbers stay reproducible. It
    served only the ≤ 0.10 exclusion, and every selected candidate is well
    inside it. The splits hash changes accordingly.
+3. **Open question for the reviewer: Mistral readout validity.** On
+   validation, Mistral-7B-v0.3's baseline next token is often not a letter
+   ("To…", "Given…": 93 of 256 decision prompts). Its mean letter mass is
+   0.56, and it shows a strong A bias on neutral items (A in 83 of 96;
+   accuracy 0.59). Only 12 of 90 candidates were admissible. The selected
+   candidate (L14, α = +0.5) has letter mass 0.73. Options:
+   (a) keep the target and report the caveat;
+   (b) add an answer prefix (assistant turn pre-filled with "Answer:") and
+       re-run Mistral validation;
+   (c) drop `mistral:caution` from the family (family size 9 → 6).
+   No choice has been made; it is part of sign-off.

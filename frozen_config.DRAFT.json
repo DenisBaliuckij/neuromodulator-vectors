@@ -1,0 +1,31 @@
+{
+  "_comment": "DRAFT. Becomes frozen_config.json only after the reviewer fills signed_off_by / signed_off_on and accepts protocol v2 incl. section 10. confirm_v2.py test refuses to run without it.",
+  "signed_off_by": "",
+  "signed_off_on": "",
+  "git_commit": "(the commit that is run; set at sign-off)",
+  "splits_sha256": "f6b542867a547dcb52682cd936e01c33424188a9c253ee0ce5ad5fdf709158b7",
+  "preregistration_sha256": "a48b20276f79dc2cc8aa538ce01c3a45b8f13180254a05abc2ba12795967d6d5",
+  "validation_results": {
+    "qwen": "results/v2/confirm_v2/validate_qwen/ (SHA256SUMS inside)",
+    "mistral": "results/v2/confirm_v2/validate_mistral/ (SHA256SUMS inside)",
+    "selection": "results/v2/confirm_v2/selection.json (revised rule, protocol section 10.1)"
+  },
+  "targets": {
+    "qwen:caution": {
+      "layer": 16,
+      "alpha": 0.5,
+      "pole": "named"
+    },
+    "qwen:exploration": {
+      "layer": 18,
+      "alpha": 0.5,
+      "pole": "named"
+    },
+    "mistral:caution": {
+      "layer": 14,
+      "alpha": 0.5,
+      "pole": "named"
+    }
+  },
+  "open_decision": "mistral:caution readout validity (protocol section 10.3): keep / answer prefix + re-validate / drop"
+}

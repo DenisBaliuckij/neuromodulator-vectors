@@ -1,0 +1,11 @@
+[21:18:12] WINDOW OPEN: stopping llama-inkling
+[21:18:23] free VRAM 23308 MiB
+[21:18:23] START validate_mistral
+[21:34:57] DONE validate_mistral rc=0
+[mistral/caution] SELECTED {'layer': 14, 'alpha': 0.5, 'pole': 'named', 'validation_score': 0.2047659034624451, 'validation_delta_vs_baseline': 0.383117229010242, 'validation_delta_vs_random': 0.2047659034624451}
+saved /app/results/v2/confirm_v2/validate_mistral (95296 rows, 984s)
+[21:34:57] ALL STEPS DONE
+[21:34:57] restoring llama-inkling
+[21:37:25] llama-inkling healthy
+26566 MiB, 32607 MiB
+[21:37:25] WINDOW CLOSED

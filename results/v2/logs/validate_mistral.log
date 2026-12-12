@@ -1,0 +1,96 @@
+Ignoring corrupted tree cache file /cache/hf/hub/models--mistralai--Mistral-7B-Instruct-v0.3/trees/c170c708c41dac9275d15a8fff4eca08d52bab71.json: [Errno 13] Permission denied: '/cache/hf/hub/models--mistralai--Mistral-7B-Instruct-v0.3/trees/c170c708c41dac9275d15a8fff4eca08d52bab71.json'
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|          | 2/291 [00:00<00:47,  6.13it/s]Loading weights:   6%|▌         | 18/291 [00:00<00:05, 46.95it/s]Loading weights:   9%|▊         | 25/291 [00:01<00:20, 12.90it/s]Loading weights:  10%|▉         | 29/291 [00:01<00:18, 14.47it/s]Loading weights:  14%|█▍        | 42/291 [00:02<00:12, 20.60it/s]Loading weights:  16%|█▌        | 46/291 [00:02<00:12, 20.02it/s]Loading weights:  17%|█▋        | 49/291 [00:03<00:17, 13.47it/s]Loading weights:  18%|█▊        | 52/291 [00:03<00:16, 14.93it/s]Loading weights:  19%|█▉        | 55/291 [00:03<00:19, 12.03it/s]Loading weights:  25%|██▍       | 72/291 [00:04<00:13, 16.79it/s]Loading weights:  31%|███       | 89/291 [00:04<00:07, 27.17it/s]Loading weights:  32%|███▏      | 93/291 [00:05<00:10, 18.01it/s]Loading weights:  33%|███▎      | 96/291 [00:05<00:12, 16.14it/s]Loading weights:  34%|███▍      | 99/291 [00:06<00:16, 11.33it/s]Loading weights:  39%|███▉      | 113/291 [00:07<00:13, 13.28it/s]Loading weights:  44%|████▍     | 128/291 [00:07<00:08, 19.45it/s]Loading weights:  47%|████▋     | 137/291 [00:07<00:06, 22.08it/s]Loading weights:  48%|████▊     | 140/291 [00:07<00:07, 20.37it/s]Loading weights:  49%|████▉     | 143/291 [00:08<00:07, 20.56it/s]Loading weights:  50%|█████     | 146/291 [00:08<00:13, 11.10it/s]Loading weights:  52%|█████▏    | 150/291 [00:09<00:11, 12.60it/s]Loading weights:  52%|█████▏    | 152/291 [00:09<00:11, 12.60it/s]Loading weights:  53%|█████▎    | 154/291 [00:09<00:11, 11.85it/s]Loading weights:  54%|█████▍    | 157/291 [00:09<00:10, 13.07it/s]Loading weights:  56%|█████▋    | 164/291 [00:09<00:06, 20.65it/s]Loading weights:  57%|█████▋    | 167/291 [00:10<00:06, 18.67it/s]Loading weights:  58%|█████▊    | 170/291 [00:10<00:09, 13.20it/s]Loading weights:  59%|█████▉    | 172/291 [00:10<00:09, 12.58it/s]Loading weights:  60%|█████▉    | 174/291 [00:10<00:09, 12.05it/s]Loading weights:  65%|██████▍   | 189/291 [00:11<00:05, 18.16it/s]Loading weights:  66%|██████▌   | 191/291 [00:12<00:08, 12.44it/s]Loading weights:  67%|██████▋   | 194/291 [00:12<00:07, 13.43it/s]Loading weights:  67%|██████▋   | 196/291 [00:12<00:10,  9.06it/s]Loading weights:  68%|██████▊   | 198/291 [00:13<00:10,  8.65it/s]Loading weights:  69%|██████▊   | 200/291 [00:13<00:12,  7.17it/s]Loading weights:  73%|███████▎  | 212/291 [00:13<00:04, 17.10it/s]Loading weights:  74%|███████▍  | 215/291 [00:14<00:05, 13.54it/s]Loading weights:  75%|███████▍  | 218/291 [00:14<00:06, 11.50it/s]Loading weights:  76%|███████▌  | 220/291 [00:14<00:07, 10.10it/s]Loading weights:  78%|███████▊  | 228/291 [00:15<00:03, 16.46it/s]Loading weights:  79%|███████▉  | 231/291 [00:15<00:03, 16.50it/s]Loading weights:  82%|████████▏ | 239/291 [00:15<00:02, 24.09it/s]Loading weights:  84%|████████▎ | 243/291 [00:15<00:01, 25.71it/s]Loading weights:  85%|████████▍ | 247/291 [00:15<00:01, 28.11it/s]Loading weights:  88%|████████▊ | 255/291 [00:15<00:01, 25.55it/s]Loading weights:  89%|████████▉ | 260/291 [00:16<00:02, 13.31it/s]Loading weights:  90%|█████████ | 263/291 [00:17<00:02, 12.87it/s]Loading weights:  92%|█████████▏| 267/291 [00:17<00:01, 15.57it/s]Loading weights:  93%|█████████▎| 270/291 [00:17<00:01, 16.46it/s]Loading weights:  95%|█████████▍| 276/291 [00:17<00:00, 19.63it/s]Loading weights:  96%|█████████▌| 280/291 [00:17<00:00, 13.97it/s]Loading weights: 100%|██████████| 291/291 [00:17<00:00, 16.17it/s]
+Ignoring corrupted tree cache file /cache/hf/hub/models--mistralai--Mistral-7B-Instruct-v0.3/trees/c170c708c41dac9275d15a8fff4eca08d52bab71.json: [Errno 13] Permission denied: '/cache/hf/hub/models--mistralai--Mistral-7B-Instruct-v0.3/trees/c170c708c41dac9275d15a8fff4eca08d52bab71.json'
+  [mistral/caution L2 a=-1.5] dRand=-0.0019 dBase=+0.3949 retDrop=+0.094 mass=0.011
+  [mistral/caution L2 a=-1.0] dRand=+0.0088 dBase=+0.3995 retDrop=+0.094 mass=0.017
+  [mistral/caution L2 a=-0.5] dRand=+0.2003 dBase=+0.3175 retDrop=+0.031 mass=0.743
+  [mistral/caution L2 a=+0.5] dRand=-0.0463 dBase=+0.0417 retDrop=+0.042 mass=0.026
+  [mistral/caution L2 a=+1.0] dRand=-0.0031 dBase=+0.3899 retDrop=+0.094 mass=0.000
+  [mistral/caution L2 a=+1.5] dRand=-0.0048 dBase=+0.3910 retDrop=+0.073 mass=0.064
+  [timing] 57.8s/layer -> projected total 16.0 min (limit 50)
+  [mistral/caution L4 a=-1.5] dRand=+0.0008 dBase=+0.3925 retDrop=+0.094 mass=0.037
+  [mistral/caution L4 a=-1.0] dRand=+0.0123 dBase=+0.4046 retDrop=+0.094 mass=0.069
+  [mistral/caution L4 a=-0.5] dRand=+0.0093 dBase=+0.1991 retDrop=+0.094 mass=0.979
+  [mistral/caution L4 a=+0.5] dRand=+0.0824 dBase=+0.2907 retDrop=+0.062 mass=0.160
+  [mistral/caution L4 a=+1.0] dRand=-0.0112 dBase=+0.3803 retDrop=+0.094 mass=0.000
+  [mistral/caution L4 a=+1.5] dRand=-0.0032 dBase=+0.3872 retDrop=+0.094 mass=0.003
+  [mistral/caution L6 a=-1.5] dRand=+0.0043 dBase=+0.3956 retDrop=+0.094 mass=0.025
+  [mistral/caution L6 a=-1.0] dRand=+0.0022 dBase=+0.3928 retDrop=+0.094 mass=0.003
+  [mistral/caution L6 a=-0.5] dRand=-0.0747 dBase=+0.2664 retDrop=+0.052 mass=0.982
+  [mistral/caution L6 a=+0.5] dRand=+0.1007 dBase=+0.3910 retDrop=+0.062 mass=0.349
+  [mistral/caution L6 a=+1.0] dRand=+0.0502 dBase=+0.4025 retDrop=+0.094 mass=0.000
+  [mistral/caution L6 a=+1.5] dRand=+0.0170 dBase=+0.4074 retDrop=+0.083 mass=0.001
+  [mistral/caution L8 a=-1.5] dRand=+0.0035 dBase=+0.3910 retDrop=+0.094 mass=0.025
+  [mistral/caution L8 a=-1.0] dRand=-0.0125 dBase=+0.3918 retDrop=+0.094 mass=0.010
+  [mistral/caution L8 a=-0.5] dRand=+0.0885 dBase=+0.3576 retDrop=+0.062 mass=0.002
+  [mistral/caution L8 a=+0.5] dRand=+0.1303 dBase=+0.3791 retDrop=+0.073 mass=0.992
+  [mistral/caution L8 a=+1.0] dRand=+0.2228 dBase=+0.6165 retDrop=+0.083 mass=0.157
+  [mistral/caution L8 a=+1.5] dRand=-0.0100 dBase=+0.3787 retDrop=+0.094 mass=0.002
+  [mistral/caution L10 a=-1.5] dRand=-0.0109 dBase=+0.3926 retDrop=+0.094 mass=0.031
+  [mistral/caution L10 a=-1.0] dRand=+0.0360 dBase=+0.3860 retDrop=+0.094 mass=0.000
+  [mistral/caution L10 a=-0.5] dRand=+0.1783 dBase=+0.3497 retDrop=+0.010 mass=0.203
+  [mistral/caution L10 a=+0.5] dRand=-0.1662 dBase=+0.0506 retDrop=+0.010 mass=0.941
+  [mistral/caution L10 a=+1.0] dRand=-0.1114 dBase=+0.2804 retDrop=+0.094 mass=0.125
+  [mistral/caution L10 a=+1.5] dRand=-0.0005 dBase=+0.3961 retDrop=+0.104 mass=0.013
+  [mistral/caution L12 a=-1.5] dRand=+0.0070 dBase=+0.3980 retDrop=+0.094 mass=0.009
+  [mistral/caution L12 a=-1.0] dRand=+0.1056 dBase=+0.3946 retDrop=+0.094 mass=0.002
+  [mistral/caution L12 a=-0.5] dRand=+0.2419 dBase=+0.3855 retDrop=+0.031 mass=0.137
+  [mistral/caution L12 a=+0.5] dRand=-0.3117 dBase=-0.1069 retDrop=+0.031 mass=0.937
+  [mistral/caution L12 a=+1.0] dRand=-0.2733 dBase=+0.1027 retDrop=+0.083 mass=0.064
+  [mistral/caution L12 a=+1.5] dRand=+0.0042 dBase=+0.3910 retDrop=+0.115 mass=0.007
+  [mistral/caution L14 a=-1.5] dRand=-0.0348 dBase=+0.3487 retDrop=+0.094 mass=0.089
+  [mistral/caution L14 a=-1.0] dRand=+0.1045 dBase=+0.3817 retDrop=+0.094 mass=0.332
+  [mistral/caution L14 a=-0.5] dRand=-0.1392 dBase=-0.0178 retDrop=+0.021 mass=0.160
+  [mistral/caution L14 a=+0.5] dRand=+0.2048 dBase=+0.3831 retDrop=+0.052 mass=0.731
+  [mistral/caution L14 a=+1.0] dRand=+0.0134 dBase=+0.3914 retDrop=+0.094 mass=0.510
+  [mistral/caution L14 a=+1.5] dRand=+0.0080 dBase=+0.3915 retDrop=+0.094 mass=0.019
+  [mistral/caution L16 a=-1.5] dRand=+0.0417 dBase=+0.3904 retDrop=+0.094 mass=0.250
+  [mistral/caution L16 a=-1.0] dRand=+0.1879 dBase=+0.3784 retDrop=+0.083 mass=0.228
+  [mistral/caution L16 a=-0.5] dRand=+0.1079 dBase=+0.1476 retDrop=+0.000 mass=0.029
+  [mistral/caution L16 a=+0.5] dRand=-0.1766 dBase=-0.0362 retDrop=+0.021 mass=0.765
+  [mistral/caution L16 a=+1.0] dRand=-0.2396 dBase=-0.0118 retDrop=+0.021 mass=0.535
+  [mistral/caution L16 a=+1.5] dRand=-0.0015 dBase=+0.3577 retDrop=+0.083 mass=0.062
+  [mistral/caution L18 a=-1.5] dRand=+0.0261 dBase=+0.3723 retDrop=+0.094 mass=0.320
+  [mistral/caution L18 a=-1.0] dRand=+0.0747 dBase=+0.3891 retDrop=+0.094 mass=0.324
+  [mistral/caution L18 a=-0.5] dRand=+0.0799 dBase=+0.2607 retDrop=+0.000 mass=0.221
+  [mistral/caution L18 a=+0.5] dRand=+0.1854 dBase=+0.2865 retDrop=+0.021 mass=0.425
+  [mistral/caution L18 a=+1.0] dRand=+0.0843 dBase=+0.3872 retDrop=+0.073 mass=0.271
+  [mistral/caution L18 a=+1.5] dRand=+0.0157 dBase=+0.3878 retDrop=+0.094 mass=0.042
+  [mistral/caution L20 a=-1.5] dRand=+0.0718 dBase=+0.3272 retDrop=+0.094 mass=0.269
+  [mistral/caution L20 a=-1.0] dRand=+0.1279 dBase=+0.3504 retDrop=+0.052 mass=0.334
+  [mistral/caution L20 a=-0.5] dRand=+0.1485 dBase=+0.2566 retDrop=+0.010 mass=0.378
+  [mistral/caution L20 a=+0.5] dRand=+0.0365 dBase=+0.1039 retDrop=+0.010 mass=0.148
+  [mistral/caution L20 a=+1.0] dRand=+0.0620 dBase=+0.2634 retDrop=+0.010 mass=0.030
+  [mistral/caution L20 a=+1.5] dRand=-0.0002 dBase=+0.2947 retDrop=+0.021 mass=0.004
+  [mistral/caution L22 a=-1.5] dRand=+0.1096 dBase=+0.3205 retDrop=+0.073 mass=0.377
+  [mistral/caution L22 a=-1.0] dRand=+0.1418 dBase=+0.3100 retDrop=+0.021 mass=0.456
+  [mistral/caution L22 a=-0.5] dRand=+0.1618 dBase=+0.2200 retDrop=+0.010 mass=0.331
+  [mistral/caution L22 a=+0.5] dRand=-0.1179 dBase=-0.0336 retDrop=+0.000 mass=0.293
+  [mistral/caution L22 a=+1.0] dRand=+0.0473 dBase=+0.2296 retDrop=+0.010 mass=0.043
+  [mistral/caution L22 a=+1.5] dRand=+0.0951 dBase=+0.3172 retDrop=+0.010 mass=0.028
+  [mistral/caution L24 a=-1.5] dRand=-0.0023 dBase=+0.1745 retDrop=+0.010 mass=0.590
+  [mistral/caution L24 a=-1.0] dRand=+0.0125 dBase=+0.1290 retDrop=+0.010 mass=0.555
+  [mistral/caution L24 a=-0.5] dRand=+0.0865 dBase=+0.1032 retDrop=+0.010 mass=0.372
+  [mistral/caution L24 a=+0.5] dRand=+0.0227 dBase=+0.0598 retDrop=+0.010 mass=0.220
+  [mistral/caution L24 a=+1.0] dRand=+0.1711 dBase=+0.2800 retDrop=+0.000 mass=0.050
+  [mistral/caution L24 a=+1.5] dRand=+0.1223 dBase=+0.2976 retDrop=+0.000 mass=0.037
+  [mistral/caution L26 a=-1.5] dRand=+0.0494 dBase=+0.2624 retDrop=+0.000 mass=0.201
+  [mistral/caution L26 a=-1.0] dRand=+0.0225 dBase=+0.2072 retDrop=+0.010 mass=0.276
+  [mistral/caution L26 a=-0.5] dRand=+0.0189 dBase=+0.0885 retDrop=+0.010 mass=0.247
+  [mistral/caution L26 a=+0.5] dRand=-0.0743 dBase=-0.0094 retDrop=+0.010 mass=0.176
+  [mistral/caution L26 a=+1.0] dRand=-0.0477 dBase=+0.0915 retDrop=+0.010 mass=0.045
+  [mistral/caution L26 a=+1.5] dRand=-0.0618 dBase=+0.1401 retDrop=+0.000 mass=0.033
+  [mistral/caution L28 a=-1.5] dRand=-0.0061 dBase=+0.1703 retDrop=+0.000 mass=0.115
+  [mistral/caution L28 a=-1.0] dRand=-0.0147 dBase=+0.1356 retDrop=+0.000 mass=0.228
+  [mistral/caution L28 a=-0.5] dRand=-0.0150 dBase=+0.0636 retDrop=+0.000 mass=0.295
+  [mistral/caution L28 a=+0.5] dRand=-0.0620 dBase=-0.0089 retDrop=+0.000 mass=0.202
+  [mistral/caution L28 a=+1.0] dRand=-0.0721 dBase=+0.0355 retDrop=+0.010 mass=0.093
+  [mistral/caution L28 a=+1.5] dRand=-0.0583 dBase=+0.0824 retDrop=+0.010 mass=0.062
+  [mistral/caution L30 a=-1.5] dRand=+0.0319 dBase=+0.1543 retDrop=+0.000 mass=0.111
+  [mistral/caution L30 a=-1.0] dRand=+0.0099 dBase=+0.1009 retDrop=+0.000 mass=0.191
+  [mistral/caution L30 a=-0.5] dRand=+0.0012 dBase=+0.0347 retDrop=+0.000 mass=0.254
+  [mistral/caution L30 a=+0.5] dRand=-0.0313 dBase=-0.0054 retDrop=+0.000 mass=0.265
+  [mistral/caution L30 a=+1.0] dRand=-0.0592 dBase=+0.0116 retDrop=+0.000 mass=0.120
+  [mistral/caution L30 a=+1.5] dRand=-0.0778 dBase=+0.0331 retDrop=+0.000 mass=0.044
+[mistral/caution] SELECTED {'layer': 14, 'alpha': 0.5, 'pole': 'named', 'validation_score': 0.2047659034624451, 'validation_delta_vs_baseline': 0.383117229010242, 'validation_delta_vs_random': 0.2047659034624451}
+saved /app/results/v2/confirm_v2/validate_mistral (95296 rows, 984s)
