@@ -49,3 +49,21 @@ def caa_vector(model, tok, positive: list[str], negative: list[str], layer: int,
     if normalize:
         vec = vec / vec.norm().clamp(min=1e-8)
     return vec
+
+
+def extraction_positions(tok, prompts: list[str], max_length: int = 512,
+                         add_special_tokens: bool = False) -> list[dict]:
+    """v2.1 (audit E16): where `pooled_residual(pooling='last')` actually reads each prompt.
+
+    With chat-templated completions the last real token is the template's turn terminator, not the
+    answer: Qwen2.5 ends with '<|im_end|>' + '\\n' (read at the newline), Mistral v0.3 with '</s>'. The
+    vector is therefore a summary-state direction at the end-of-turn token. Logged per prompt: token
+    position, decoded last token and a short decoded suffix, untruncated and used lengths, truncation."""
+    out = []
+    for p in prompts:
+        full = tok(p, add_special_tokens=add_special_tokens)["input_ids"]
+        used = full[:max_length]
+        out.append({"len_full": len(full), "len_used": len(used), "truncated": len(full) > max_length,
+                    "last_pos": len(used) - 1, "last_token_id": int(used[-1]),
+                    "last_token": tok.decode([used[-1]]), "suffix": tok.decode(used[-4:])})
+    return out

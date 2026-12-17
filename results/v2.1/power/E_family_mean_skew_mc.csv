@@ -1,0 +1,37 @@
+dist,G,dz,family_t_reject
+normal,24,0.0,0.0049
+normal (mirrored),24,0.0,0.0051
+normal,24,0.5,0.3982
+normal,24,0.75,0.8084
+normal,48,0.0,0.0057
+normal (mirrored),48,0.0,0.00595
+normal,48,0.5,0.7866
+normal,48,0.75,0.9939
+normal,64,0.0,0.00545
+normal (mirrored),64,0.0,0.00475
+normal,64,0.5,0.91345
+normal,64,0.75,0.99955
+lognormal(1),24,0.0,0.0
+lognormal(1) (mirrored),24,0.0,0.0721
+lognormal(1),24,0.5,0.6088
+lognormal(1),24,0.75,0.95895
+lognormal(1),48,0.0,5e-05
+lognormal(1) (mirrored),48,0.0,0.0481
+lognormal(1),48,0.5,0.95885
+lognormal(1),48,0.75,0.995
+lognormal(1),64,0.0,5e-05
+lognormal(1) (mirrored),64,0.0,0.0479
+lognormal(1),64,0.5,0.9858
+lognormal(1),64,0.75,0.99865
+mixture 80/20,24,0.0,0.0006
+mixture 80/20 (mirrored),24,0.0,0.0336
+mixture 80/20,24,0.5,0.31645
+mixture 80/20,24,0.75,0.94395
+mixture 80/20,48,0.0,0.00095
+mixture 80/20 (mirrored),48,0.0,0.0196
+mixture 80/20,48,0.5,0.88115
+mixture 80/20,48,0.75,1.0
+mixture 80/20,64,0.0,0.0014
+mixture 80/20 (mirrored),64,0.0,0.01635
+mixture 80/20,64,0.5,0.9736
+mixture 80/20,64,0.75,1.0

@@ -1,0 +1,20 @@
+{
+  "mistral_caution_baseline": {
+    "n": 160,
+    "mass_mean": 0.3144793743258634,
+    "mass_median": 0.22453299022440795,
+    "mass_q05": 0.00309907308394943,
+    "letter_argmax": 67,
+    "letter_argmax_rate": 0.41875,
+    "A_among_letter_argmax": 0.8507462686567164
+  },
+  "mistral_caution_selected_real_restricted_choice_A": 160,
+  "mistral_caution_selected_real_n": 160,
+  "qwen_exploration_baseline_near_ties_abs_margin_lt_0.05": 2,
+  "qwen_exploration_baseline_exact_ties": 0,
+  "versions": {
+    "python": "3.14.4",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3"
+  }
+}

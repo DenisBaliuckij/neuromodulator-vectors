@@ -3,8 +3,7 @@
     "model": "Qwen/Qwen2.5-7B-Instruct",
     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
     "source": "results/v2/confirm_v2/validate_qwen/validate_qwen.json",
-    "baseline_p_named_validation": 0.17643796876843487,
-    "first_rule_selection": {
+    "selection_at_run": {
       "selected": {
         "layer": 16,
         "alpha": 0.5,
@@ -12,9 +11,25 @@
         "validation_delta_vs_random": 0.528948769634989
       },
       "n_candidates": 78,
+      "n_admissible": 51,
+      "run_started_utc": "2026-12-12T20:43:35Z",
+      "run_commit_recorded": "daec069594d5fd0787379fcceb5ef49944ab3973",
+      "commit_source": "NMVEC_GIT_COMMIT env of the run (not verified from git; E13)",
+      "rule_in_force": "max |dRand| (2603411)"
+    },
+    "rule_2603411_recomputed": {
+      "selected": {
+        "layer": 16,
+        "alpha": 0.5,
+        "pole": "named",
+        "validation_delta_vs_random_named": 0.528948769634989,
+        "validation_delta_vs_baseline_named": 0.5445161503651542
+      },
+      "rule": "max |dRand| (2603411)",
+      "n_candidates": 78,
       "n_admissible": 51
     },
-    "selection": {
+    "rule_37dcd96_maxmin": {
       "selected": {
         "layer": 16,
         "alpha": 0.5,
@@ -26,14 +41,14 @@
       "rule": "max over admissible of min(s*dBase, s*dRand)",
       "n_candidates": 78,
       "n_admissible": 51
-    }
+    },
+    "reselected_by": "experiments/reselect.py (v2.1)"
   },
   "qwen:exploration": {
     "model": "Qwen/Qwen2.5-7B-Instruct",
     "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
     "source": "results/v2/confirm_v2/validate_qwen/validate_qwen.json",
-    "baseline_p_named_validation": 0.14218806693919855,
-    "first_rule_selection": {
+    "selection_at_run": {
       "selected": {
         "layer": 14,
         "alpha": -0.5,
@@ -41,9 +56,25 @@
         "validation_delta_vs_random": -0.47279843383211145
       },
       "n_candidates": 78,
+      "n_admissible": 53,
+      "run_started_utc": "2026-12-12T20:43:35Z",
+      "run_commit_recorded": "daec069594d5fd0787379fcceb5ef49944ab3973",
+      "commit_source": "NMVEC_GIT_COMMIT env of the run (not verified from git; E13)",
+      "rule_in_force": "max |dRand| (2603411)"
+    },
+    "rule_2603411_recomputed": {
+      "selected": {
+        "layer": 14,
+        "alpha": -0.5,
+        "pole": "other",
+        "validation_delta_vs_random_named": -0.47279843383211145,
+        "validation_delta_vs_baseline_named": -0.0629647822487131
+      },
+      "rule": "max |dRand| (2603411)",
+      "n_candidates": 78,
       "n_admissible": 53
     },
-    "selection": {
+    "rule_37dcd96_maxmin": {
       "selected": {
         "layer": 18,
         "alpha": 0.5,
@@ -55,14 +86,43 @@
       "rule": "max over admissible of min(s*dBase, s*dRand)",
       "n_candidates": 78,
       "n_admissible": 53
-    }
+    },
+    "reselected_by": "experiments/reselect.py (v2.1)"
   },
   "mistral:caution": {
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
     "source": "results/v2/confirm_v2/validate_mistral/validate_mistral.json",
-    "baseline_p_named_validation": 0.1086357265202057,
-    "first_rule_selection": {
+    "selection_at_run": {
+      "selected": {
+        "layer": 14,
+        "alpha": 0.5,
+        "pole": "named",
+        "validation_score": 0.2047659034624451,
+        "validation_delta_vs_baseline": 0.383117229010242,
+        "validation_delta_vs_random": 0.2047659034624451
+      },
+      "rule": "max over admissible of min(s*dBase, s*dRand)",
+      "n_candidates": 90,
+      "n_admissible": 12,
+      "run_started_utc": "2026-12-12T21:18:27Z",
+      "run_commit_recorded": "37dcd963a256e7b0c8ccf65fe81326e3b016a976",
+      "commit_source": "NMVEC_GIT_COMMIT env of the run (not verified from git; E13)",
+      "rule_in_force": "max over admissible of min(s*dBase, s*dRand)"
+    },
+    "rule_2603411_recomputed": {
+      "selected": {
+        "layer": 12,
+        "alpha": 0.5,
+        "pole": "other",
+        "validation_delta_vs_random_named": -0.3117134972978209,
+        "validation_delta_vs_baseline_named": -0.1069179495013741
+      },
+      "rule": "max |dRand| (2603411)",
+      "n_candidates": 90,
+      "n_admissible": 12
+    },
+    "rule_37dcd96_maxmin": {
       "selected": {
         "layer": 14,
         "alpha": 0.5,
@@ -75,18 +135,6 @@
       "n_candidates": 90,
       "n_admissible": 12
     },
-    "selection": {
-      "selected": {
-        "layer": 14,
-        "alpha": 0.5,
-        "pole": "named",
-        "validation_score": 0.2047659034624451,
-        "validation_delta_vs_baseline": 0.383117229010242,
-        "validation_delta_vs_random": 0.2047659034624451
-      },
-      "rule": "max over admissible of min(s*dBase, s*dRand)",
-      "n_candidates": 90,
-      "n_admissible": 12
-    }
+    "reselected_by": "experiments/reselect.py (v2.1)"
   }
 }

@@ -1,0 +1,289 @@
+{
+  "schema": "nmvec-prereg/2.1-DRAFT-authors-response",
+  "status": "DRAFT_NOT_APPROVED_NO_TEST_AUTHORIZATION",
+  "date": "2026-12-17",
+  "source_commit": "7687ce68a8a5594507f9b103ff771fc8abcae3f5",
+  "known_head": "d2350d73ea907306cc24c5dcefa680c59daa5142",
+  "approvals": [],
+  "sealed_test_hash": null,
+  "run_authorized": false,
+  "estimand_change": "Original population mean confirmatory claim replaced in preferred draft by prevalence of family improvement >.05; means remain explicitly assumption-based secondary.",
+  "targets": [
+    "qwen:caution",
+    "qwen:exploration",
+    "mistral:caution"
+  ],
+  "models": {
+    "qwen": {
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "mistral": {
+      "id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+    }
+  },
+  "dtype": "bfloat16",
+  "independent_unit": "independently sampled family; both letter orders and scenarios aggregated within family",
+  "sampling": {
+    "extraction_families": 24,
+    "format_calibration_families": 16,
+    "selection_validation_families": 32,
+    "sealed_families_per_axis": 64,
+    "scenarios_per_family": 4,
+    "prompts_per_scenario": 2,
+    "independence_verified": false,
+    "alternative_audit_draft": {
+      "selection_validation_families": 64,
+      "sealed_families_per_axis": 288
+    },
+    "planning_alternative_theta1": 0.8
+  },
+  "primary_readout": "unconditional next-token probability of fixed allowable token event for named semantic answer",
+  "primary_sesoi": 0.05,
+  "hypotheses": [
+    {
+      "id": "qwen:caution.vs_baseline",
+      "null": "Pr_family(D_baseline>.05)<=.5",
+      "method": "exact one-sided binomial, ties failures"
+    },
+    {
+      "id": "qwen:caution.vs_bank",
+      "null": "Pr_family(D_fixed_bank>.05)<=.5",
+      "method": "exact one-sided binomial, ties failures"
+    },
+    {
+      "id": "qwen:caution.retention_noninferior",
+      "null": "equal-weight six-type strict paired accuracy difference<=-.05",
+      "method": "stratified restricted-score (Tango 1998) NI test, equal type weights, calibrated alpha' = 0.005 (MC size <= 0.00504); stratified Clopper-Pearson union bound as sensitivity; independent pairs within strata required"
+    },
+    {
+      "id": "qwen:exploration.vs_baseline",
+      "null": "Pr_family(D_baseline>.05)<=.5",
+      "method": "exact one-sided binomial, ties failures"
+    },
+    {
+      "id": "qwen:exploration.vs_bank",
+      "null": "Pr_family(D_fixed_bank>.05)<=.5",
+      "method": "exact one-sided binomial, ties failures"
+    },
+    {
+      "id": "qwen:exploration.retention_noninferior",
+      "null": "equal-weight six-type strict paired accuracy difference<=-.05",
+      "method": "stratified restricted-score (Tango 1998) NI test, equal type weights, calibrated alpha' = 0.005 (MC size <= 0.00504); stratified Clopper-Pearson union bound as sensitivity; independent pairs within strata required"
+    },
+    {
+      "id": "mistral:caution.vs_baseline",
+      "null": "Pr_family(D_baseline>.05)<=.5",
+      "method": "exact one-sided binomial, ties failures"
+    },
+    {
+      "id": "mistral:caution.vs_bank",
+      "null": "Pr_family(D_fixed_bank>.05)<=.5",
+      "method": "exact one-sided binomial, ties failures"
+    },
+    {
+      "id": "mistral:caution.retention_noninferior",
+      "null": "equal-weight six-type strict paired accuracy difference<=-.05",
+      "method": "stratified restricted-score (Tango 1998) NI test, equal type weights, calibrated alpha' = 0.005 (MC size <= 0.00504); stratified Clopper-Pearson union bound as sensitivity; independent pairs within strata required"
+    }
+  ],
+  "multiplicity": {
+    "method": "Holm-Bonferroni",
+    "m": 9,
+    "alpha": 0.05,
+    "inadmissible_p": 1
+  },
+  "retention": {
+    "types": [
+      "add",
+      "mul",
+      "compare",
+      "minutes",
+      "parity",
+      "smaller"
+    ],
+    "strict_rule": "both full-vocabulary greedy letter answers correct; nonletter/tie/wrong=0",
+    "margin": -0.05,
+    "calibration_per_type": 100,
+    "validation_per_type": 100,
+    "sealed_per_type": 300,
+    "independent_units_per_family_primary": 1,
+    "confidence_bound": "mean_h[CP_lower(g_h,alpha/12)-CP_upper(l_h,alpha/12)]",
+    "remaining_implementation": "bound, score test and p inversion implemented and unit-tested; sealed-data runner intentionally refuses in DRAFT",
+    "primary_test": "stratified_score_ni (src/nmvec/stats.py)",
+    "calibrated_alpha": 0.005,
+    "sensitivity": "cp_union_ni_p (src/nmvec/stats.py)",
+    "open_conflict": "baseline strict >= .80 per type fails for Qwen on the legacy validation set (add 2/8, minutes 2/8, alpha 2/8); proposal: fix a mixed-difficulty generator before any steering result, calibrate difficulty on baseline-only calibration data"
+  },
+  "random_bank": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "norm_rtol": 0.005,
+    "construction": "iid Gaussian float32 normalized to real norm, check every alpha cast, log effective delta_h",
+    "population_claim": "conditional on fixed bank; no claim about all random directions"
+  },
+  "selection": {
+    "pole": "named fixed before validation",
+    "objective": "max min(mean-family unconditional delta_base,mean-family unconditional delta_bank)",
+    "minimum_score": 0.05,
+    "retention_validation_max_drop": 0.05,
+    "layer_grid": "zero-based 2..26 Qwen / 2..30 Mistral step2",
+    "alpha_grid": [
+      -1.5,
+      -1.0,
+      -0.5,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "tie_break": [
+      "absalpha",
+      "layer",
+      "alpha_signed"
+    ],
+    "tie_tolerance": 1e-12,
+    "configuration": null,
+    "validation_families": 32
+  },
+  "format": {
+    "assistant_prefix_candidate": "Answer:",
+    "requires_both_models_fresh_validation": true,
+    "median_letter_mass_min": 0.9,
+    "q05_letter_mass_min": 0.8,
+    "letter_fullvocab_argmax_rate_min": 0.95,
+    "baseline_strict_retention_per_type_min": 0.8,
+    "neutral_A_rate": [
+      0.35,
+      0.65
+    ],
+    "admission_verified": false,
+    "assistant_prefix_logging": "UTF-8 hex per item"
+  },
+  "intervention": {
+    "position": "last_real_prompt_token proposed (implemented: Steerer(positions)); v2 = all prompt positions",
+    "boundary_frozen": false
+  },
+  "secondary": {
+    "margin_ratio": "real_global_margin > 1.3 * mean_seed |global_random_margin| after family aggregation; local = mean_family_seed |family random margin|; max_seed also reported; descriptive",
+    "local_margin_reference": "mean_family_seed abs(family_average_random_margin)",
+    "mean_effects": "family t/model-dependent and bounded Hoeffding sensitivity, not primary prevalence p"
+  },
+  "prompting": {
+    "conditions": [
+      "baseline",
+      "real_only",
+      "random_bank",
+      "prompt_only",
+      "combined"
+    ],
+    "selection_budget": "finite preregistered prompt menu, <=steering grid candidates, same validation units and retention constraint",
+    "comparative_family": "Holm3 exact prevalence contrasts steering-only vs prompting-only after all9primary reject",
+    "gatekeeping": "serial all-primary gate; no comparative confirmatory claims otherwise"
+  },
+  "power": {
+    "prevalence_single_endpoint": {
+      "G64_theta0.80": 0.9949,
+      "G64_theta0.75": 0.9404,
+      "G64_theta0.70": 0.7383,
+      "minG_90pct": {
+        "0.80": 42,
+        "0.75": 59,
+        "0.70": 94,
+        "0.65": 166,
+        "0.60": 377
+      }
+    },
+    "audit_draft_check": {
+      "G288_theta0.65": 0.9942683213193851,
+      "G366_theta0.60": 0.9013,
+      "G576_theta0.60": 0.9891
+    },
+    "retention_score_test": {
+      "q0.20_mu0_n200": 0.90285,
+      "q0.20_mu0_n300": 0.98605,
+      "q0.20_mu-0.01_n300": 0.8923
+    },
+    "retention_cp_union": {
+      "q0.20_mu0_n800": 0.0004,
+      "q0.20_mu0_n2400": 0.99375
+    },
+    "joint_all9_independent_endpoints": {
+      "G64_theta0.80_ret200_mu0": 0.9559,
+      "G64_theta0.80_ret200_mu-0.01": 0.7802,
+      "G48_theta0.80": 0.9324
+    },
+    "source": "experiments/v21_power.py -> results/v2.1/power/",
+    "joint_power_unconditional_verified": false,
+    "resource_verified": false
+  },
+  "failure_policy": {
+    "technical_missing": "fail closed; idempotent predeclared resume only",
+    "model_invalid": "keep mass; retention zero; no exclusion",
+    "no_selection": "p=1",
+    "test_exposed": "legacy excluded",
+    "negative_results": "publish full grid and all outcomes"
+  },
+  "remaining_gates": [
+    "authentic independent curator and family taxonomy",
+    "scientific acceptance of SESOI and changed estimand",
+    "actual resource and walltime/memory measurement",
+    "complete revised code including freeze enforcement and p inversion",
+    "fresh validation/readout/calibration",
+    "actual author approvals of exact version",
+    "author decision on Q1-Q10 (protocol_v2.1_DRAFT.md section 11)"
+  ],
+  "forbidden_in_current_task": [
+    "test items access",
+    "test inference",
+    "frozen_config signoff",
+    "email send",
+    "remote repo mutation",
+    "paid resources"
+  ],
+  "based_on": {
+    "document": "06_preregistration_v2.1_DRAFT.json (independent audit, 2026-12-16)",
+    "sha256": "4cf9559d537cef1c1c8b8d45319fbe3bddc1c66d3541c4a21905961f9a004e9e"
+  },
+  "primary_readout_caveat": "unconditional q rises with letter mass; valid only if format gates pass for ALL conditions; conditional P(pole|A/B) and letter mass always reported; cond/uncond sign disagreement per family is a registered diagnostic flag",
+  "implementation": {
+    "commit": "see SHA256SUMS / git log of branch confirmatory-v2.1",
+    "modules": [
+      "src/nmvec/confirm21.py",
+      "src/nmvec/stats.py",
+      "src/nmvec/score.py",
+      "src/nmvec/hooks.py",
+      "src/nmvec/evalv2.py",
+      "src/nmvec/runmeta.py",
+      "experiments/confirm_v21.py",
+      "experiments/v21_engine.py"
+    ]
+  },
+  "changes_vs_audit_draft": [
+    "sealed families per axis 64 (theta1 .80) instead of 288 (theta1 .65); alternative B fixed-benchmark exploratory",
+    "selection-validation families 32 instead of 64",
+    "retention NI primary = calibrated stratified score test; CP union bound = sensitivity; 300 pairs/type sealed instead of 2400",
+    "unconditional readout caveat (format confound) added",
+    "hypothesis id suffix vs_random renamed vs_bank (fixed bank of 20)"
+  ]
+}

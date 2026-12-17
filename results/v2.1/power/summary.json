@@ -1,0 +1,25 @@
+{
+  "versions": {
+    "python": "3.14.4",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "alpha_per_hypothesis": 0.005555555555555556,
+  "A": {
+    "n_for_90pct_dz0.30": 166
+  },
+  "G_measured_throughput_2026-12-12": {
+    "qwen": {
+      "rows": 165152,
+      "seconds": 1779.458239555359,
+      "s_per_row": 0.010774669634974804,
+      "note": "MEASURED on corpus-host RTX 5090, 2026-12-12, batch 64, bf16, v2 prompts (includes extraction and model load). Not a measurement of any v2.1 design."
+    },
+    "mistral": {
+      "rows": 95296,
+      "seconds": 983.6706280708313,
+      "s_per_row": 0.010322265657224137,
+      "note": "MEASURED on corpus-host RTX 5090, 2026-12-12, batch 64, bf16, v2 prompts (includes extraction and model load). Not a measurement of any v2.1 design."
+    }
+  }
+}

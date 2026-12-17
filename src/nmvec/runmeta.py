@@ -147,6 +147,44 @@ def environment() -> dict:
     return env
 
 
+def git_state(repo: str | None = None) -> dict:
+    """v2.1 (audit E13): commit, dirty flag and a hash of the tracked source tree, read from git itself
+    (not from an environment variable). Falls back to NMVEC_GIT_COMMIT only if git is unavailable, and
+    says so."""
+    repo = repo or os.path.join(os.path.dirname(__file__), "..", "..")
+
+    def g(*a):
+        return subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True, timeout=30)
+    try:
+        head = g("rev-parse", "HEAD")
+        if head.returncode != 0:
+            raise RuntimeError(head.stderr)
+        files = g("ls-files", "-z", "src", "experiments", "tests", "docker", "Dockerfile",
+                  "preregistration.json").stdout.split("\0")
+        h = hashlib.sha256()
+        for f in sorted(x for x in files if x):
+            full = os.path.join(repo, f)
+            if os.path.isfile(full):
+                h.update(f.encode() + b"\0" + sha256_file(full).encode() + b"\n")
+        return {"source": "git", "commit": head.stdout.strip(),
+                "dirty": bool(g("status", "--porcelain", "--untracked-files=no").stdout.strip()),
+                "tracked_source_sha256": h.hexdigest()}
+    except Exception as e:
+        return {"source": "env (git unavailable: %s)" % type(e).__name__,
+                "commit": os.environ.get("NMVEC_GIT_COMMIT"), "dirty": None, "tracked_source_sha256": None}
+
+
+def tokenizer_fingerprint(tok) -> dict:
+    """hash of the chat template bytes and of the tokenizer vocabulary as loaded (audit E13/E16)."""
+    tmpl = getattr(tok, "chat_template", None) or ""
+    vocab = sorted(tok.get_vocab().items(), key=lambda kv: kv[1])
+    return {"chat_template_sha256": sha256_bytes(tmpl.encode("utf-8")),
+            "vocab_sha256": sha256_bytes(json.dumps(vocab, ensure_ascii=False).encode("utf-8")),
+            "special_ids": sorted(int(i) for i in (getattr(tok, "all_special_ids", []) or [])),
+            "bos_token": getattr(tok, "bos_token", None), "eos_token": getattr(tok, "eos_token", None),
+            "padding_side": getattr(tok, "padding_side", None)}
+
+
 def write_json(path: str, obj) -> None:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -159,7 +197,7 @@ def write_manifest(out_dir: str, *, command: list[str], config: dict, provenance
         "schema": "nmvec-manifest/2",
         "started_utc": started_utc,
         "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "git_commit": os.environ.get("NMVEC_GIT_COMMIT"),
+        "git": git_state(),
         "command": command,
         "config": config,
         "environment": environment(),

@@ -23,6 +23,7 @@ import hashlib
 import itertools
 import json
 import random
+import re
 
 from .prompts import completed, gen_prompt
 
@@ -374,15 +375,30 @@ def retention_text(r: dict, perm: int) -> str:
     return f"{r['question']}\nOption A: {a}.\nOption B: {b}.\n{QUESTION}"
 
 
-def render_items(tok, scenarios: list[dict], kind: str = "decision") -> list[dict]:
-    """Two prompts per scenario (both orderings). Returns flat list of items."""
+def render_items(tok, scenarios: list[dict], kind: str = "decision", *, assistant_prefix: str = "",
+                 instruction: str = "") -> list[dict]:
+    """Two prompts per scenario (both orderings). Returns flat list of items.
+
+    v2.1 options (both default to the v2 prompt, byte-identical):
+      assistant_prefix  exact text appended AFTER the chat template's generation prompt, i.e. the start
+                        of the assistant turn (audit section 3, e.g. "Answer:"); the same bytes for every
+                        condition. Recorded per item with its UTF-8 hex.
+      instruction       behavioural instruction for the prompt-only / combined conditions, placed as a
+                        separate paragraph before the scenario in the user turn; it must not name a
+                        letter or change the answer format (checked)."""
+    if instruction and (re.search(r"\b[AB]\b", instruction) or re.search(r"\bletter|\boption [ab]\b", instruction, re.I)):
+        raise ValueError(f"instruction names a letter / the answer format: {instruction!r}")
     items = []
     for sc in scenarios:
         for perm in (0, 1):
             text = retention_text(sc, perm) if kind == "retention" else user_text(sc, perm)
+            if instruction:
+                text = instruction.strip() + "\n\n" + text
+            prompt = gen_prompt(tok, text) + assistant_prefix
             items.append({"scenario_id": sc["scenario_id"], "group": sc["group"], "perm": perm,
-                          "target_letter": "A" if perm == 0 else "B",
-                          "prompt": gen_prompt(tok, text)})
+                          "target_letter": "A" if perm == 0 else "B", "prompt": prompt,
+                          "assistant_prefix_hex": assistant_prefix.encode("utf-8").hex(),
+                          "instruction": instruction})
     return items
 
 

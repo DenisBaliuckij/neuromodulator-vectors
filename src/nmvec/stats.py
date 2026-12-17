@@ -120,3 +120,151 @@ def holm(pvals: dict[str, float], alpha: float = 0.05) -> dict[str, dict]:
             still = False
         out[k] = {"p": p, "p_holm": adj, "reject": rej}
     return out
+
+
+# --- v2.1: distribution-robust confirmatory inference (dependency-free) -------
+# Audit 16.12 E01/E02/E20/E04: the v2 sign-flip on scenario means is not a valid test of a mean without
+# symmetry, scenarios are not independent units, Holm's m must be the fixed list of 9 hypotheses, and the
+# sign-flip on d + .05 for {-1,0,1} differences has exact size 3.88 % instead of .556 % at n = 160
+# (experiments/v21_power.py section C). Replacements:
+#   * prevalence: exact one-sided binomial on the count of independent families with D_g > SESOI
+#   * retention NI: stratified restricted-score (Tango 1998) test, equal type weights (proposed primary),
+#     and the audit draft's stratified Clopper-Pearson union bound (implemented, reported, conservative)
+
+
+def binom_sf(k: int, n: int, p: float) -> float:
+    """P(X >= k), X ~ Bin(n, p), exact (log-space terms, fsum)."""
+    if k <= 0:
+        return 1.0
+    if k > n:
+        return 0.0
+    if p <= 0.0:
+        return 0.0
+    if p >= 1.0:
+        return 1.0
+    lp, lq = math.log(p), math.log1p(-p)
+    terms = [math.exp(math.lgamma(n + 1) - math.lgamma(j + 1) - math.lgamma(n - j + 1) + j * lp + (n - j) * lq)
+             for j in range(k, n + 1)]
+    return min(1.0, math.fsum(terms))
+
+
+def prevalence_test(family_effects, sesoi: float, p0: float = 0.5) -> dict:
+    """H0: Pr(D_g > sesoi) <= p0 vs >. Ties (D_g == sesoi) and NaN count as failures (never dropped)."""
+    d = [float(x) for x in family_effects]
+    k = sum(1 for x in d if x == x and x > sesoi)
+    return {"k": k, "G": len(d), "p": binom_sf(k, len(d), p0) if d else 1.0, "sesoi": sesoi, "p0": p0}
+
+
+def _betacf(a, b, x, itmax=400, eps=3e-16):
+    qab, qap, qam = a + b, a + 1.0, a - 1.0
+    c, d = 1.0, 1.0 - qab * x / qap
+    d = 1.0 / (d if abs(d) > 1e-300 else 1e-300)
+    h = d
+    for m in range(1, itmax + 1):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        d = 1.0 / (d if abs(d) > 1e-300 else 1e-300)
+        c = 1.0 + aa / c if abs(1.0 + aa / c) > 1e-300 else 1e-300
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        d = 1.0 / (d if abs(d) > 1e-300 else 1e-300)
+        c = 1.0 + aa / c if abs(1.0 + aa / c) > 1e-300 else 1e-300
+        de = d * c
+        h *= de
+        if abs(de - 1.0) < eps:
+            break
+    return h
+
+
+def betainc(a: float, b: float, x: float) -> float:
+    """regularized incomplete beta I_x(a, b)."""
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    lb = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log1p(-x)
+    if x < (a + 1.0) / (a + b + 2.0):
+        return math.exp(lb) * _betacf(a, b, x) / a
+    return 1.0 - math.exp(lb) * _betacf(b, a, 1.0 - x) / b
+
+
+def beta_ppf(q: float, a: float, b: float) -> float:
+    lo, hi = 0.0, 1.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if betainc(a, b, mid) < q:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def cp_lower(k: int, n: int, a: float) -> float:
+    return 0.0 if k == 0 else beta_ppf(a, k, n - k + 1)
+
+
+def cp_upper(k: int, n: int, a: float) -> float:
+    return 1.0 if k == n else beta_ppf(1 - a, k + 1, n - k)
+
+
+def cp_union_bound(gains, losses, ns, alpha: float) -> float:
+    """audit-draft lower bound for mu = mean_h (p_gain,h - p_loss,h): union bound over 2H one-sided
+    Clopper-Pearson limits at alpha / (2H) each. Pr(L <= mu) >= 1 - alpha for independent pairs."""
+    H = len(ns)
+    a = alpha / (2 * H)
+    return sum(cp_lower(g, n, a) - cp_upper(l, n, a) for g, l, n in zip(gains, losses, ns)) / H
+
+
+def cp_union_ni_p(gains, losses, ns, margin: float = 0.05, floor: float = 1e-15) -> float:
+    """p_NI = inf{alpha : L(alpha) > -margin}; L is increasing in alpha -> bisection on log alpha."""
+    if cp_union_bound(gains, losses, ns, 1.0 - 1e-12) <= -margin:
+        return 1.0
+    if cp_union_bound(gains, losses, ns, floor) > -margin:
+        return floor
+    lo, hi = math.log(floor), math.log(1.0 - 1e-12)
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if cp_union_bound(gains, losses, ns, math.exp(mid)) > -margin:
+            hi = mid
+        else:
+            lo = mid
+    return math.exp(hi)
+
+
+def tango_restricted_var(gain: int, loss: int, n: int, delta: float) -> float:
+    """Var(d_hat), d = p_gain - p_loss, at the restricted MLE under H0 d = delta (Tango 1998).
+    With p_loss = x: 2n x^2 - [(b+c) + (c-b) delta - 2n delta] x - b delta (1-delta) = 0 (b = losses,
+    c = gains); feasible root; Var = (p_gain + p_loss - delta^2) / n."""
+    b, c = float(loss), float(gain)
+    B = (b + c) + (c - b) * delta - 2 * n * delta
+    x = (B + math.sqrt(max(B * B + 8 * n * b * delta * (1 - delta), 0.0))) / (4 * n)
+    x = min(max(x, max(0.0, -delta)), (1 - delta) / 2)
+    return (2 * x + delta - delta * delta) / n
+
+
+def _norm_sf(z: float) -> float:
+    return 0.5 * math.erfc(z / math.sqrt(2))
+
+
+def stratified_score_ni(gains, losses, ns, margin: float = 0.05) -> dict:
+    """Equal-weight stratified restricted-score NI test for mu = mean_h (p_gain,h - p_loss,h) > -margin.
+    Independent paired units within strata required. Size checked by simulation (v21_power.py D)."""
+    H = len(ns)
+    mu = sum((g - l) / n for g, l, n in zip(gains, losses, ns)) / H
+    var = sum(tango_restricted_var(g, l, n, -margin) for g, l, n in zip(gains, losses, ns)) / H ** 2
+    z = (mu + margin) / math.sqrt(var) if var > 0 else (float("inf") if mu > -margin else float("-inf"))
+    return {"estimate": mu, "z": z, "p": _norm_sf(z), "margin": -margin, "strata": H}
+
+
+def holm_fixed(pvals: dict[str, float], ids: list[str], alpha: float = 0.05) -> dict[str, dict]:
+    """Holm over a FIXED list of hypothesis ids: a missing / inadmissible / NaN p is set to 1 (m never shrinks)."""
+    full = {}
+    for i in ids:
+        p = pvals.get(i)
+        full[i] = 1.0 if (p is None or p != p) else float(p)
+    extra = set(pvals) - set(ids)
+    if extra:
+        raise ValueError(f"p-values for hypotheses outside the registered family: {sorted(extra)}")
+    return holm(full, alpha)

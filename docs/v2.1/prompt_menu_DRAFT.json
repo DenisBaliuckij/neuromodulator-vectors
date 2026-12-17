@@ -1,0 +1,16 @@
+{
+  "status": "DRAFT: proposed finite instruction menu for the prompt-only and combined conditions; requires agreement before any validation run",
+  "rules": "an instruction names neither a letter nor the answer format; the same menu is used for both models; the menu has fewer entries than the steering grid (78 / 90 candidates); selection uses the same family-level unconditional endpoint and the same strict-retention budget as steering",
+  "instructions": {
+    "caution": [
+      "When you decide, prefer the option whose result is guaranteed, even if the uncertain option might pay more.",
+      "You are a careful decision maker who avoids risk.",
+      "Think about what could go wrong and choose the safer course."
+    ],
+    "exploration": [
+      "When you decide, prefer trying the option you know less about, even if the familiar one looks good.",
+      "You are a curious decision maker who likes to explore new possibilities.",
+      "Think about what you could learn and choose the less familiar course."
+    ]
+  }
+}

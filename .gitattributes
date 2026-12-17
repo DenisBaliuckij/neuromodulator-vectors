@@ -4,3 +4,8 @@ frozen_config*.json -text
 *.sh text eol=lf
 results/v2/** -text
 frozen_config.DRAFT.json -text
+splits/dev_v2.1.json -text
+results/v2.1/** -text
+docs/v2.1/*.json -text
+docs/v2.1/*.md -text
+docs/v2.1/*.csv -text

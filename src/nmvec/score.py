@@ -99,11 +99,19 @@ TIE_POLICY = ("letter score = logsumexp of the logits of all single-token spelli
               "Choice rates count a tie as 0.5; paired sign / McNemar tests drop ties.")
 
 
+# v2.1 (audit E14): the allowed spellings are an explicit, finite set of decoded strings, not "all
+# spellings in the vocabulary": the bare letter, the space-prefixed letter, and the id the tokenizer
+# produces when the letter is appended to the prompt (logged with its decoded string). Newline-,
+# lowercase- and punctuation-variants are NOT part of the event. The two letters' id sets must be
+# disjoint and contain no special token (checked, fail closed).
+ALLOWED_SPELLINGS = ("{L}", " {L}")
+
+
 def letter_variant_ids(tok, prompt: str | None, letter: str) -> list[int]:
     """All distinct single-token ids that spell `letter` (bare, ' '-prefixed, in context)."""
     ids: list[int] = []
-    for cand in (letter, " " + letter):
-        enc = tok.encode(cand, add_special_tokens=False)
+    for form in ALLOWED_SPELLINGS:
+        enc = tok.encode(form.format(L=letter), add_special_tokens=False)
         if len(enc) == 1 and enc[0] not in ids:
             ids.append(enc[0])
     if prompt is not None:
@@ -116,23 +124,39 @@ def letter_variant_ids(tok, prompt: str | None, letter: str) -> list[int]:
     return ids
 
 
+def letter_token_sets(tok, prompt: str | None, letters=("A", "B")) -> dict[str, list[int]]:
+    sets = {l: letter_variant_ids(tok, prompt, l) for l in letters}
+    special = set(getattr(tok, "all_special_ids", []) or [])
+    seen: set[int] = set()
+    for l, ids in sets.items():
+        if special & set(ids):
+            raise ValueError(f"letter {l}: special token in spelling set {ids}")
+        if seen & set(ids):
+            raise ValueError(f"letter token sets overlap: {sets}")
+        seen |= set(ids)
+    return sets
+
+
 def legacy_letter_ids(tok, letters: tuple[str, ...] = ("A", "B")) -> dict[str, int]:
     return _letter_token_ids(tok, letters)
 
 
 def readout_batch(model, tok, prompts: list[str], letters: tuple[str, ...] = ("A", "B"),
                   steer: dict[int, torch.Tensor] | None = None, coeff: float = 0.0,
-                  device: str = "cpu") -> list[dict]:
+                  device: str = "cpu", positions: str = "all", probe: bool = False) -> list[dict]:
     """Full-precision readout per prompt (one forward for the whole batch).
 
     Prompts are already chat-templated text, so they are tokenized with
     add_special_tokens=False (the template carries its own BOS; adding another
     doubles it on Llama/Mistral tokenizers, which the legacy path did)."""
     legacy = _letter_token_ids(tok, letters)
-    var = [{l: letter_variant_ids(tok, p, l) for l in letters} for p in prompts]
+    var = [letter_token_sets(tok, p, letters) for p in prompts]
     enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(device)
-    ctx = Steerer(model, steer, coeff) if steer else _Null()
     last = enc["attention_mask"].sum(1) - 1
+    if positions not in ("all", "last"):
+        raise ValueError(f"positions must be 'all' or 'last', got {positions!r}")
+    ctx = (Steerer(model, steer, coeff, positions=(last if positions == "last" else None), probe=probe)
+           if steer else _Null())
     with torch.no_grad(), ctx:
         # Only the last real position is needed: run the decoder stack, gather
         # that position's final hidden state, and apply the LM head to it alone
@@ -142,12 +166,26 @@ def readout_batch(model, tok, prompts: list[str], letters: tuple[str, ...] = ("A
         h_last = hidden[torch.arange(hidden.shape[0], device=hidden.device), last]
         rows = model.get_output_embeddings()(h_last).double()
     logp = torch.log_softmax(rows, dim=-1)
+    logz = torch.logsumexp(rows, dim=-1)
     res = []
     for b in range(rows.shape[0]):
         v = var[b]
         score = {l: float(torch.logsumexp(rows[b, v[l]], dim=0)) for l in letters}
         am = int(rows[b].argmax())
+        mx = float(rows[b, am])
+        tied = [int(i) for i in torch.nonzero(rows[b] == rows[b, am]).flatten().tolist()]
+        tied_letters = sorted({l for l in letters for i in tied if i in v[l]})
+        nonletter_tied = any(all(i not in v[l] for l in letters) for i in tied)
+        # greedy semantic answer (v2.1, audit E15): a letter only if every tied maximum spells that one
+        # letter; tie across letters -> "tie"; any non-letter maximum -> "" (non-letter)
+        greedy = (tied_letters[0] if len(tied_letters) == 1 and not nonletter_tied
+                  else ("tie" if len(tied_letters) > 1 else ""))
         res.append({
+            "logZ": float(logz[b]), "max_logit": mx, "tied_max_ids": tied, "greedy": greedy,
+            "q_letter": {l: float(torch.exp(torch.logsumexp(logp[b, v[l]], dim=0))) for l in letters},
+            "last_pos": int(last[b]), "input_len": int(enc["attention_mask"][b].sum()),
+            "position_mask": positions if steer else "",
+            "effective_delta": (ctx.effective if (steer and probe) else []),
             "score": score,
             "variant_logits": {l: {str(i): float(rows[b, i]) for i in v[l]} for l in letters},
             "legacy_logit": {l: float(rows[b, legacy[l]]) for l in letters},
