@@ -217,7 +217,7 @@ def test_freeze_gate_refusals(monkeypatch, tmp_path):
         R.check_schema({"schema": "x"})
     fz = {"schema": "nmvec-frozen/2.1", "execution_id": "0" * 32, "hypothesis_ids": C21.HYPOTHESIS_IDS,
           "targets": {}, "authors": ["A", "B"], "approvals": [{"name": "A", "role": "r", "date": "d",
-                                                               "receipt_sha256": "1" * 64}],
+                                                               "receipt_sha256": "3f9a17c2" * 8}],
           "hashes": {k: "2" * 64 for k in R.HASH_KEYS}, "models": {}, "intervention": {}, "format": {},
           "bank_seeds": list(C21.BANK_SEEDS), "sesoi": 0.05, "ni_margin": 0.05}
     with pytest.raises(SystemExit, match="no approval from"):
@@ -238,3 +238,44 @@ def test_test_stage_engine_refuses_in_draft():
     import v21_engine as E
     with pytest.raises(SystemExit):
         E.run_test({}, "", set(), lambda c: None)
+
+
+def test_target_admission_catches_letter_position_bias():
+    def r(s, o, greedy, t):
+        return {"scenario_id": s, "perm": o, "group": t, "target_letter": "AB"[o], "greedy": greedy}
+    good = [r(f"{t}{i}", o, "AB"[o], t) for t in ("add", "mul") for i in range(5) for o in (0, 1)]
+    assert C21.target_admission(good)["pass"]
+    always_a = [r(f"{t}{i}", o, "A", t) for t in ("add", "mul") for i in range(5) for o in (0, 1)]
+    a = C21.target_admission(always_a)
+    assert not a["pass"] and not a["checks"]["neutral_A_rate"] and not a["checks"]["order_gap"]
+
+
+def test_dev_loader_refuses_hidden_test_data(tmp_path):
+    import confirm_v21 as R
+    base = json.load(open(os.path.join(ROOT, "splits", "dev_v2.1.json"), encoding="utf-8"))
+    cases = []
+    c = json.loads(json.dumps(base)); c["legacy_test_fingerprint"]["caution"]["items"] = [{"x": 1}]; cases.append(c)
+    c = json.loads(json.dumps(base)); c["axes"]["caution"]["Test"] = []; cases.append(c)
+    c = json.loads(json.dumps(base)); c["axes"]["caution"]["validation"][0]["split"] = "test"; cases.append(c)
+    c = json.loads(json.dumps(base)); c["sealed"] = []; cases.append(c)
+    for i, c in enumerate(cases):
+        p = tmp_path / f"c{i}.json"
+        p.write_text(json.dumps(c))
+        with pytest.raises(SystemExit):
+            R.load_dev(str(p))
+    R.load_dev(os.path.join(ROOT, "splits", "dev_v2.1.json"))      # the real dev file still loads
+
+
+def test_freeze_gate_env_and_receipts(monkeypatch):
+    import confirm_v21 as R
+    monkeypatch.setenv("PYTHONPATH", "x")
+    with pytest.raises(SystemExit, match="overrides"):
+        R.check_env()
+    monkeypatch.delenv("PYTHONPATH")
+    fz = {"schema": "nmvec-frozen/2.1", "execution_id": "0" * 32, "hypothesis_ids": C21.HYPOTHESIS_IDS,
+          "targets": {}, "authors": ["A"], "approvals": [{"name": "A", "role": "r", "date": "d",
+                                                         "receipt_sha256": "0" * 64}],
+          "hashes": {k: "2" * 64 for k in R.HASH_KEYS}, "models": {}, "intervention": {}, "format": {},
+          "bank_seeds": list(C21.BANK_SEEDS), "sesoi": 0.05, "ni_margin": 0.05}
+    with pytest.raises(SystemExit, match="receipt"):
+        R.check_schema(fz)

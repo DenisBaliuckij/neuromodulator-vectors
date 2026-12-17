@@ -147,7 +147,7 @@ def environment() -> dict:
     return env
 
 
-def git_state(repo: str | None = None) -> dict:
+def git_state(repo: str | None = None, include_untracked: bool = False) -> dict:
     """v2.1 (audit E13): commit, dirty flag and a hash of the tracked source tree, read from git itself
     (not from an environment variable). Falls back to NMVEC_GIT_COMMIT only if git is unavailable, and
     says so."""
@@ -167,7 +167,11 @@ def git_state(repo: str | None = None) -> dict:
             if os.path.isfile(full):
                 h.update(f.encode() + b"\0" + sha256_file(full).encode() + b"\n")
         return {"source": "git", "commit": head.stdout.strip(),
-                "dirty": bool(g("status", "--porcelain", "--untracked-files=no").stdout.strip()),
+                # include_untracked: an untracked file under src/ experiments/ tests/ (e.g. a module shadowing
+                # the standard library) also makes the tree dirty
+                "dirty": bool(g("status", "--porcelain", "--untracked-files=" + ("all" if include_untracked else "no"),
+                                "--", *(("src", "experiments", "tests", "docker", "Dockerfile") if include_untracked
+                                        else ())).stdout.strip()),
                 "tracked_source_sha256": h.hexdigest()}
     except Exception as e:
         return {"source": "env (git unavailable: %s)" % type(e).__name__,

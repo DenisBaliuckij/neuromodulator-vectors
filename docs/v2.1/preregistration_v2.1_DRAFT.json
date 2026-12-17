@@ -178,7 +178,8 @@
       0.65
     ],
     "admission_verified": false,
-    "assistant_prefix_logging": "UTF-8 hex per item"
+    "assistant_prefix_logging": "UTF-8 hex per item",
+    "target_admission_enforced": "baseline strict >= .80 per type, neutral A-rate .35-.65, order gap <= .05 (confirm21.target_admission)"
   },
   "intervention": {
     "position": "last_real_prompt_token proposed (implemented: Steerer(positions)); v2 = all prompt positions",
@@ -226,7 +227,8 @@
     },
     "retention_cp_union": {
       "q0.20_mu0_n800": 0.0004,
-      "q0.20_mu0_n2400": 0.99375
+      "q0.20_mu0_n2400": 0.9924,
+      "note": "n2400 value from the independent check (400k MC, SE 0.00014); author 20k-run value 0.99375"
     },
     "joint_all9_independent_endpoints": {
       "G64_theta0.80_ret200_mu0": 0.9559,
@@ -235,7 +237,8 @@
     },
     "source": "experiments/v21_power.py -> results/v2.1/power/",
     "joint_power_unconditional_verified": false,
-    "resource_verified": false
+    "resource_verified": false,
+    "family_t_under_skew_size": "4.6-7.2 % for mirrored standardised lognormal(0,1), G 24-64, nominal 0.56 %"
   },
   "failure_policy": {
     "technical_missing": "fail closed; idempotent predeclared resume only",

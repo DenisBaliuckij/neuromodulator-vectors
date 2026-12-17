@@ -34,7 +34,8 @@ ALPHA_GRID = (-1.5, -1.0, -0.5, 0.5, 1.0, 1.5)
 FAMILY_ALPHA = 0.05
 SESOI = 0.05                       # PROPOSAL, requires scientific acceptance before freeze
 NI_MARGIN = 0.05                   # absolute percentage points / 100
-RETENTION_TYPES = ("add", "mul", "compare", "minutes", "parity", "smaller")
+RETENTION_TYPES = ("add", "mul", "compare", "minutes", "parity", "smaller")   # v2.1 generator; the legacy
+# v2 validation set has "alpha" instead of "smaller" -- runners pass the types found in the data
 GATES = {"median_letter_mass": 0.90, "q05_letter_mass": 0.80, "letter_argmax_rate": 0.95,
          "baseline_strict_retention_per_type": 0.80, "neutral_A_rate": (0.35, 0.65),
          "selection_retention_max_drop": 0.05, "min_selection_score": 0.05}
@@ -174,6 +175,28 @@ def format_gate(q: dict) -> dict:
           "q05": q["q05_letter_mass"] >= GATES["q05_letter_mass"],
           "argmax": q["letter_argmax_rate"] >= GATES["letter_argmax_rate"]}
     return {"pass": all(ok.values()), "checks": ok}
+
+
+def target_admission(ret_base_rows: list[dict]) -> dict:
+    """Target-level format admission on NEUTRAL (retention) items under the baseline (audit section 3 and
+    the independent check of 17.12: these gates were defined but not enforced). All must hold:
+      * baseline strict accuracy >= .80 in EVERY task type;
+      * share of letter A among greedy letter answers within [.35, .65];
+      * order gap |accuracy(order 0) - accuracy(order 1)| <= .05.
+    A letter-position bias such as 'always A' fails the last two even when it inflates a decision effect."""
+    sc = strict_correct(ret_base_rows)
+    types = sorted({v["type"] for v in sc.values()})
+    per_type = {t: sum(v["correct"] for v in sc.values() if v["type"] == t) /
+                sum(1 for v in sc.values() if v["type"] == t) for t in types}
+    letters = [r["greedy"] for r in ret_base_rows if r["greedy"] in ("A", "B")]
+    a_rate = letters.count("A") / len(letters) if letters else float("nan")
+    acc = {o: [int(r["greedy"] == r["target_letter"]) for r in ret_base_rows if int(r["perm"]) == o] for o in (0, 1)}
+    gap = abs(sum(acc[0]) / len(acc[0]) - sum(acc[1]) / len(acc[1]))
+    lo, hi = GATES["neutral_A_rate"]
+    checks = {"baseline_strict_per_type": all(v >= GATES["baseline_strict_retention_per_type"] for v in per_type.values()),
+              "neutral_A_rate": lo <= a_rate <= hi, "order_gap": gap <= 0.05}
+    return {"pass": all(checks.values()), "checks": checks, "per_type_strict": per_type,
+            "A_rate": a_rate, "order_gap": gap}
 
 
 # ----------------------------------------------------------------------------- selection

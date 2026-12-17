@@ -160,7 +160,11 @@ def run_validation(dev: dict, cfg: dict, out: str) -> int:
                     m = _metrics(base, real, bank, ret_base, rr)
                     cands.append({"layer": L, "alpha": a, **{k: v for k, v in m.items() if k != "families"},
                                   "family_effects": m["families"]})
-            sel = C21.select_v21(cands)
+            adm = C21.target_admission(ret_base)
+            sel = C21.select_v21(cands) if adm["pass"] else {
+                "selected": None, "status": "target inadmissible: neutral-format admission failed (p = 1)",
+                "n_candidates": len(cands)}
+            sel["target_admission"] = adm
             # prompt-only selection with the same endpoint and capability budget (menu <= grid size)
             padm = {k: v for k, v in prompts.items() if v["gate_pass"]
                     and v["retention_strict_drop"] <= C21.GATES["selection_retention_max_drop"]}

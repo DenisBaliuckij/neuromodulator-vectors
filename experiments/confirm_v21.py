@@ -45,6 +45,9 @@ MODELS = {"qwen": "Qwen/Qwen2.5-7B-Instruct", "mistral": "mistralai/Mistral-7B-I
 # NMVEC_HASH_WEIGHTS is deliberately NOT allowed: the test stage always hashes the loaded weights
 # (the v2 validation manifests have weights_hashed=false because it was switched off; audit E13)
 TEST_ENV_ALLOWED = {"NMVEC_FROZEN", "NMVEC_SEALED", "NMVEC_RESUME", "NMVEC_BATCH", "NMVEC_DEVICE"}
+# variables that can change which code or which model files are loaded (independent check, 17.12)
+TEST_ENV_DENIED = {"PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE", "HF_ENDPOINT",
+                   "HF_HUB_DISABLE_TELEMETRY_OVERRIDE", "TRANSFORMERS_CACHE", "TRANSFORMERS_OFFLINE_OVERRIDE"}
 FROZEN_REQUIRED = {
     "schema": str, "execution_id": str, "hypothesis_ids": list, "targets": dict, "authors": list,
     "approvals": list, "hashes": dict, "models": dict, "intervention": dict, "format": dict,
@@ -62,21 +65,47 @@ def refuse(msg: str):
 
 
 # ----------------------------------------------------------------------------- isolation
-def _has_test_key(obj) -> bool:
+def _has_test_marker(obj) -> bool:
+    """any key containing 'test' (any case) or any 'split' value containing 'test', at any depth."""
     if isinstance(obj, dict):
-        return any(k == "test" or _has_test_key(v) for k, v in obj.items())
+        for k, v in obj.items():
+            if "test" in str(k).lower():
+                return True
+            if k == "split" and "test" in str(v).lower():
+                return True
+            if _has_test_marker(v):
+                return True
+        return False
     if isinstance(obj, list):
-        return any(_has_test_key(v) for v in obj)
+        return any(_has_test_marker(v) for v in obj)
     return False
 
 
 def load_dev(path: str) -> dict:
+    """Development split only (audit E09). Refuses: wrong schema; any key containing 'test' or any
+    split == '*test*' at any depth; any top-level key outside the dev schema; a legacy fingerprint that is
+    more than counts and hashes; axes with sub-keys other than extract / validation."""
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
     if d.get("schema") != "nmvec-dev-split/2.1":
         refuse(f"{path} is not a v2.1 development split")
-    if _has_test_key({k: v for k, v in d.items() if k != "legacy_test_fingerprint"}):
-        refuse(f"{path} contains a 'test' list: the development runner never loads test items")
+    allowed_top = {"schema", "derived_from", "seed", "legacy_test_status", "axes", "retention",
+                   "legacy_test_fingerprint"}
+    if set(d) - allowed_top:
+        refuse(f"{path}: unexpected top-level keys {sorted(set(d) - allowed_top)}")
+    fp = d.get("legacy_test_fingerprint", {})
+    for k, v in fp.items():
+        if not (isinstance(v, dict) and set(v) == {"n", "sha256"} and isinstance(v["n"], int)
+                and re.fullmatch(r"[0-9a-f]{64}", str(v["sha256"]))):
+            refuse(f"{path}: legacy_test_fingerprint[{k}] must hold only a count and a SHA-256")
+    for ax, v in d.get("axes", {}).items():
+        if set(v) != {"extract", "validation"}:
+            refuse(f"{path}: axis {ax} must hold exactly extract and validation")
+    if set(d.get("retention", {})) != {"validation"}:
+        refuse(f"{path}: retention must hold only validation")
+    body = {k: v for k, v in d.items() if k not in ("legacy_test_fingerprint", "legacy_test_status")}
+    if _has_test_marker(body):
+        refuse(f"{path} contains test-marked data: the development runner never loads test items")
     return d
 
 
@@ -96,9 +125,12 @@ def check_schema(fz: dict) -> None:
             refuse(f"hash '{k}' missing or not SHA-256")
     names = {a["name"] for a in fz["approvals"] if isinstance(a, dict)}
     for a in fz["approvals"]:
+        rh = str(a.get("receipt_sha256", "")) if isinstance(a, dict) else ""
         if not (isinstance(a, dict) and a.get("name") and a.get("role") and a.get("date")
-                and re.fullmatch(r"[0-9a-f]{64}", str(a.get("receipt_sha256", "")))):
+                and re.fullmatch(r"[0-9a-f]{64}", rh) and len(set(rh)) > 4):
             refuse("each approval needs name, role, date and receipt_sha256 of an external signed receipt")
+    # NOTE: authenticity of approvals cannot be established by this code (form only); it is established
+    # outside the repository (signed receipts kept by every author).
     missing = [x for x in fz["authors"] if x not in names]
     if not fz["authors"] or missing:
         refuse(f"no approval from: {missing or 'any author'}")
@@ -107,7 +139,8 @@ def check_schema(fz: dict) -> None:
 
 
 def check_env() -> None:
-    bad = sorted(k for k in os.environ if k.startswith("NMVEC_") and k not in TEST_ENV_ALLOWED)
+    bad = sorted(k for k in os.environ if (k.startswith("NMVEC_") and k not in TEST_ENV_ALLOWED)
+                 or k in TEST_ENV_DENIED or k.startswith("TRANSFORMERS_"))
     if bad:
         refuse(f"environment overrides are not allowed in the test stage: {bad}")
     if os.environ.get("NMVEC_DEVICE", "cuda") != "cuda":
@@ -119,7 +152,7 @@ def check_hashes(fz: dict, sealed: str) -> None:
     got = {"preregistration": sha256_file(PREREG), "protocol": sha256_file(PROTOCOL),
            "dev_split": sha256_file(os.path.join(ROOT, fz["dev_split_path"])) if fz.get("dev_split_path") else "",
            "sealed_test": sha256_file(sealed)}
-    gs = git_state(ROOT)
+    gs = git_state(ROOT, include_untracked=True)
     if gs["source"] != "git" or gs["dirty"]:
         refuse(f"source tree must be a clean git checkout (got {gs})")
     got["tracked_source"] = gs["tracked_source_sha256"]
@@ -154,6 +187,13 @@ def journal_state(execution_id: str) -> dict:
     return st
 
 
+def completed_ids() -> set:
+    if not os.path.exists(JOURNAL):
+        return set()
+    return {json.loads(l).get("execution_id") for l in open(JOURNAL, encoding="utf-8")
+            if json.loads(l).get("event") == "test_completed"}
+
+
 def gate_test() -> tuple[dict, str, dict]:
     check_env()
     if not os.path.exists(FROZEN):
@@ -167,6 +207,12 @@ def gate_test() -> tuple[dict, str, dict]:
     st = journal_state(fz["execution_id"])
     if st["completed"]:
         refuse("this execution id has already completed; a test is run once")
+    others = completed_ids() - {fz["execution_id"]}
+    if others:
+        refuse(f"a confirmatory test has already completed under another execution id {sorted(others)}; "
+               "a new execution needs a new approved protocol version")
+    # NOTE: the journal is a local file; one-use is ultimately enforced by the externally registered
+    # execution id (commitment in the approved preregistration), not by this file alone.
     if st["started"] and os.environ.get("NMVEC_RESUME") != fz["execution_id"]:
         refuse("this execution id was started; resume only with NMVEC_RESUME=<execution id>")
     return fz, sealed, st

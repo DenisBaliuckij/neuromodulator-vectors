@@ -26,7 +26,7 @@ letter mass и их изменения, (в) расхождение знаков
 
 Primary estimands θ_B = Pr_family(D_Bg > δ), θ_R = Pr_family(D_Rg > δ), δ = 0,05 (SESOI — **предложение**, §11).
 Средние D с семейными интервалами — вторичные. Мотивация (наше дополнение к E01): при асимметричных семейных
-эффектах семейный t-тест неустойчив — при зеркальном lognormal размер 5–8 % вместо номинальных 0,56 % (G=24–64;
+эффектах семейный t-тест неустойчив — при зеркальном lognormal размер 4,6–7,2 % вместо номинальных 0,56 % (G=24–64;
 `results/v2.1/power/E_family_mean_skew_mc.csv`), exact binomial prevalence от формы распределения не зависит.
 
 Retention: strict correctness (верно в обоих порядках, полный словарь; non-letter, неверный ответ и tie = 0).
@@ -40,7 +40,7 @@ Retention: strict correctness (верно в обоих порядках, пол
   q ∈ {0,1; 0,2; 0,4}, n ∈ {100; 200; 300} на тип, однородные и гетерогенные страты, 200 000 повторов;
   при номинальном α максимум 0,00562 ≈ номинал). Аудиторская стратифицированная CP union-bound граница
   реализована (`stats.cp_union_ni_p`) и публикуется как консервативная sensitivity.
-  Почему не CP как primary: при q = 0,2, μ = 0 её мощность ≈ 0 до 800 пар на тип и 0,994 лишь при 2400
+  Почему не CP как primary: при q = 0,2, μ = 0 её мощность ≈ 0 до 800 пар на тип и ≈0,992 лишь при 2400
   (14 400 пар); score-тест даёт 0,90 при 200 и 0,986 при 300 на тип (`D_retention_ni_mc.csv`). Предпосылка
   обоих — независимость пар внутри страты (§11, вопрос Q5).
 - Все 9 ID существуют всегда; inadmissible / не выбран → p = 1 (реализовано, `stats.holm_fixed`).
@@ -94,6 +94,12 @@ Mistral — 0 из 90 кандидатов проходят format gates во в
 (gate — свойство популяции задач); (ii) снять gate для retention и сузить claim («не хуже baseline на задачах,
 где baseline сам по себе неточен»). Мы предлагаем (i).
 
+Target-level admission на нейтральных (retention) задачах под baseline теперь **применяется** кодом
+(`confirm21.target_admission`): strict ≥ 0,80 в каждом типе, доля A среди буквенных ответов 35–65 %, order gap
+≤ 5 п.п.; при провале цель inadmissible (p = 1). Зачем: у Mistral при L14, α = +0,5 «эффект caution» — это ответ A
+во всех 160 промптах: P(named) 0,217 → 0,983 в одном порядке букв и 0,000 → 0,000 в другом. Позиционный перекос
+такого рода выглядит как поведенческий эффект при усреднении по порядкам; neutral A-rate и order gap его ловят.
+
 Intervention boundary: предлагаем last real prompt token (`positions="last"`); v2 — all-prompt. Смена boundary
 означает новый extraction, selection и validation.
 
@@ -113,7 +119,11 @@ NMVEC_SEALED в test stage с проверкой хеша. Legacy public test �
 ## 10. Freeze, воспроизводимость, бюджет
 Freeze gate реализован (`confirm_v21.py`): schema, 9 ID, approvals всех авторов с хешем внешней подписанной
 квитанции (код проверяет только форму, не подлинность), хеши prereg/protocol/dev/sealed/tracked source (dirty
-tree — отказ), запрет env overrides, one-use execution id, append-only журнал.
+tree, включая неотслеживаемые файлы в src/experiments/tests — отказ), запрет env overrides (NMVEC_*, PYTHONPATH,
+PYTHONHOME, TRANSFORMERS_* и др.), one-use execution id, append-only журнал (повторный test под новым id тоже
+отказывается). Ограничения, которые код снять не может: подлинность approvals и «одноразовость» в конечном счёте
+обеспечиваются вне репозитория — подписанными квитанциями авторов и внешней регистрацией execution id в утверждённой
+preregistration; локальный журнал можно удалить.
 Бюджет в последовательностях (forward passes; не время): аудиторский DRAFT — validation 3,10 млн, test 0,48 млн;
 предложение A — 1,55 млн и 0,06 млн (`G_sequence_budget.csv`). Отдельно, как **измерение прошлого прогона, а не
 v2.1**: прогон 12.12 на RTX 5090 (bf16, batch 64) — 0,0108 с на строку для Qwen, 0,0103 для Mistral. GPU делится
