@@ -142,3 +142,9 @@ v2.1**: прогон 12.12 на RTX 5090 (bf16, batch 64) — 0,0108 с на с�
 | Q8 | Intervention boundary | last real prompt token | на согласование |
 | Q9 | Mistral: формат `Answer:` | calibration; при провале — target inadmissible (p = 1, m = 9) | на согласование |
 | Q10 | Prompt menu и gatekeeping | 3 инструкции на ось; serial gatekeeping | на согласование |
+
+**18.12.2026.** Предлагаемые ответы на Q1–Q10 с обоснованием — `docs/v2.1/open_questions_answers_DRAFT.md`
+(статус: на согласование; ничего из этого не реализовано до согласия авторов). Новое наблюдение там же: на сетке v2
+случайные направления той же нормы сдвигают выбор к named pole почти так же часто, как настоящий вектор
+(`results/v2.1/questions/`), поэтому решающая гипотеза — против банка, и предлагаются specificity gate и
+futility gate.

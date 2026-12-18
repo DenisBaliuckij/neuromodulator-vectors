@@ -14,3 +14,7 @@ cluster note), `readout_quality.csv`, `seed_quality_*.csv`, `family_effects.csv`
 
 Environment of this computation: Python 3.14.4, numpy 2.4.6, pandas 2.3.3, scipy 1.17.1 (see `power/summary.json`).
 Monte Carlo parts use fixed seeds.
+
+`questions/` (18.12.2026) — numbers behind `docs/v2.1/open_questions_answers_DRAFT.md`, from
+`python experiments/v21_questions.py`: random-direction effects over the v2 validation grid
+(`q2_random_direction_effects*.csv`) and the futility-gate stopping probabilities (`q3_futility_gate.csv`).
