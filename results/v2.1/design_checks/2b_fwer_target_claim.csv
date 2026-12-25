@@ -1,0 +1,5 @@
+case,FWER_iut3,FWER_holm9
+"all 3 targets false (vs_bank null), G=64",0.0480725,0.0480725
+"1 target false, 2 true, G=64",0.0298825,0.0298825
+"all 3 targets false (retention at boundary, q=.2, n=300)",0.042965,0.042965
+"1 target false, 2 true (retention)",0.0446925,0.0446925

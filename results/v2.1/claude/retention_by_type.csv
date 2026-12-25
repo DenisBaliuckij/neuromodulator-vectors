@@ -1,0 +1,15 @@
+model,add,alpha,compare,minutes,mul,parity
+Mistral-7B (v2),0,0,8,0,1,2
+Qwen2.5-7B (v2),2,2,8,2,8,7
+claude-haiku-4-5,8,8,8,8,8,8
+claude-haiku-5-5,0,6,8,4,4,5
+claude-opus-4-6,7,8,8,8,8,8
+claude-opus-4-7,8,8,8,8,8,8
+claude-opus-4-8,8,8,8,8,8,8
+claude-opus-5,8,8,8,8,8,8
+claude-opus-5-5,8,8,8,8,8,8
+claude-opus-5-6,8,8,8,8,8,8
+claude-sonnet-4-6,8,8,8,6,8,8
+claude-sonnet-5,8,8,8,6,8,8
+claude-sonnet-5-5,8,8,8,8,8,8
+claude-sonnet-5-6,8,8,8,8,8,8
