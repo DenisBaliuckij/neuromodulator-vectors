@@ -277,8 +277,13 @@ def cluster_betting_ni(clusters_by_type: dict[str, list[float]], margin: float =
       E = prod_hj (1 + bet * (X_hj + margin)),  0 < bet < 1 / (1 - margin) fixed in advance,  p = min(1, 1 / E).
     Under H0, with J independent clusters in each of H types, E[E] = prod_h (1 + bet (mu_h + margin))^J
     <= (1 + bet * (mean_h mu_h + margin))^(HJ) <= 1 (AM-GM), so P(p <= a) <= a for every a (Markov). Rare, skewed
-    and type-specific losses are covered; dependence of items inside a cluster is arbitrary. NOT covered:
-    dependence BETWEEN clusters. Equal cluster numbers per type are required by the proof -> fail closed."""
+    and type-specific losses are covered; dependence of items inside a cluster is arbitrary.
+    The guarantee is CONDITIONAL on: (1) independent clusters, i.e. one independent source per cluster -- with templates
+    sharing a source the size does not shrink as templates are added (experiments/v21_dependence_checks.py dep_ni);
+    (2) bet, type weights, sample and handling of missing answers fixed before the data; (3) one analysis of the full
+    sample: with unequal type means the running product is not a supermartingale, so no stopping between types.
+    Equal cluster numbers per type are required by the proof -> fail closed. The product is computed as a sum of logs
+    (fsum: order-independent); p is capped before exponentiation, so it cannot overflow."""
     if not 0.0 < bet < 1.0 / (1.0 - margin):
         raise ValueError(f"bet must lie in (0, {1.0 / (1.0 - margin):.4f})")
     sizes = {len(v) for v in clusters_by_type.values()}
@@ -288,7 +293,7 @@ def cluster_betting_ni(clusters_by_type: dict[str, list[float]], margin: float =
     if any(not (-1.0 - 1e-12 <= v <= 1.0 + 1e-12) for v in x):          # NaN fails too
         raise ValueError("cluster means must be finite and lie in [-1, 1]")
     log_e = math.fsum(math.log1p(bet * (v + margin)) for v in x)
-    return {"estimate": sum(x) / len(x), "log_e": log_e, "p": min(1.0, math.exp(-log_e)), "margin": -margin,
+    return {"estimate": sum(x) / len(x), "log_e": log_e, "p": math.exp(min(0.0, -log_e)), "margin": -margin,
             "bet": bet, "types": len(clusters_by_type), "clusters_per_type": sizes.pop()}
 
 

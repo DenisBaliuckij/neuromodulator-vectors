@@ -19,6 +19,9 @@ sys.path.insert(0, os.path.join(ROOT, "experiments"))
 MODEL = "sshleifer/tiny-gpt2"
 
 
+PLAN = {"sealed_families_per_axis": 96, "retention_clusters": 150, "type_weights": "equal", "analyses": 1}
+
+
 def _load():
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(MODEL)
@@ -221,7 +224,7 @@ def test_freeze_gate_refusals(monkeypatch, tmp_path):
                                                                "receipt_sha256": "3f9a17c2" * 8}],
           "hashes": {k: "2" * 64 for k in R.HASH_KEYS}, "models": {}, "intervention": {}, "format": {},
           "bank_seeds": list(C21.BANK_SEEDS), "sesoi": 0.05, "ni_margin": 0.05,
-          "multiplicity_scheme": "iut_holm3", "ni_method": "cluster_betting", "ni_bet": 0.9}
+          "multiplicity_scheme": "iut_holm3", "ni_method": "cluster_betting", "ni_bet": 0.9, "ni_unit": "source_block", "sample_plan": PLAN}
     with pytest.raises(SystemExit, match="no approval from"):
         R.check_schema(fz)                                      # author B has not approved
     monkeypatch.setenv("NMVEC_TARGETS", "qwen:caution")
@@ -279,6 +282,6 @@ def test_freeze_gate_env_and_receipts(monkeypatch):
                                                          "receipt_sha256": "0" * 64}],
           "hashes": {k: "2" * 64 for k in R.HASH_KEYS}, "models": {}, "intervention": {}, "format": {},
           "bank_seeds": list(C21.BANK_SEEDS), "sesoi": 0.05, "ni_margin": 0.05,
-          "multiplicity_scheme": "iut_holm3", "ni_method": "cluster_betting", "ni_bet": 0.9}
+          "multiplicity_scheme": "iut_holm3", "ni_method": "cluster_betting", "ni_bet": 0.9, "ni_unit": "source_block", "sample_plan": PLAN}
     with pytest.raises(SystemExit, match="receipt"):
         R.check_schema(fz)

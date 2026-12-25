@@ -1,0 +1,7 @@
+case,log_e_exact,log_e_code,abs_error,p_code,order_changes_p,naive_product
+"360 clusters, mixed",-56.3702,-56.3702,3.55271e-14,1,False,3.30167e-25
+"360 clusters, near the null",11.6324,11.6324,1.06581e-14,8.87359e-06,False,112694
+"360 clusters, no change",15.8461,15.8461,4.61853e-14,1.31261e-07,False,7.61841e+06
+"360 clusters, all -1",-695.168,-695.168,1.13687e-13,1,False,1.23732e-302
+"600 clusters, all -1",-1158.61,-1158.61,2.27374e-13,1,False,0
+"20000 clusters, all +1",13305.2,13305.2,5.45697e-12,0,False,inf

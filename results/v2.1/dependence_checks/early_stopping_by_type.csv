@@ -1,0 +1,5 @@
+templates_per_type,true_mean_change,analysis,P_false_claim
+30,-0.05,"once, all six types",0.000312331
+30,-0.05,"after each type, stop at success",1
+60,-0.05,"once, all six types",5.002e-05
+60,-0.05,"after each type, stop at success",1

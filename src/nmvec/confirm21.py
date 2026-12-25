@@ -49,6 +49,9 @@ MULTIPLICITY_SCHEMES = ("holm9_all_three", "iut_holm3")
 NI_METHODS = ("cluster_betting",            # claim about new templates; unit = independent template / source
               "fixed_benchmark_score")      # claim limited to the fixed templates; calibrated item-level score
 NI_BET = 0.9                                # PROPOSAL; must be fixed before any v2.1 data
+NI_UNITS = ("template_per_source",          # every template has its own source; clusters = templates, equal number per type
+            "source_block")                 # every source writes for all six types; cluster = source
+PLAN_KEYS = ("sealed_families_per_axis", "retention_clusters", "type_weights", "analyses")
 
 
 class IncompleteData(AssertionError):
@@ -64,6 +67,56 @@ def _finite(x: float, what: str) -> float:
     x = float(x)
     _need(math.isfinite(x), f"non-finite {what}: {x!r}")
     return x
+
+
+# ----------------------------------------------------------------------------- independence, sample plan, missing data
+def one_source_each(units, source_of: dict[str, str], what: str) -> None:
+    """Every unit has a named source and no two units share one. The code checks the REGISTER only; that two
+    differently named sources are really independent is attested by the curator."""
+    units = list(units)
+    _need(set(units) == set(source_of), f"{what}: units and source register differ")
+    s = [str(source_of[u] or "").strip().casefold() for u in units]
+    _need(all(s), f"{what}: a unit without a source")
+    dup = sorted({x for x in s if s.count(x) > 1})
+    _need(not dup, f"{what}: several units share a source {dup[:5]}; they are not independent")
+
+
+def disjoint_sources(sources_by_split: dict[str, set[str]]) -> None:
+    """extraction / calibration / validation / sealed may not share a source."""
+    seen: dict[str, str] = {}
+    for split, src in sources_by_split.items():
+        for x in {str(v).strip().casefold() for v in src}:
+            _need(seen.setdefault(x, split) == split, f"source {x} is used in both {seen[x]} and {split}")
+
+
+def check_plan(plan: dict, n_families: int | None = None, n_clusters: int | None = None) -> None:
+    """The registered sample is analysed once and in full: neither smaller nor larger."""
+    _need(isinstance(plan, dict) and set(plan) == set(PLAN_KEYS), f"sample plan needs exactly {PLAN_KEYS}")
+    _need(plan["type_weights"] == "equal" and plan["analyses"] == 1, "only equal type weights and one analysis are valid")
+    for k, n in (("sealed_families_per_axis", n_families), ("retention_clusters", n_clusters)):
+        _need(isinstance(plan[k], int) and plan[k] > 0, f"sample plan: {k} must be a positive integer")
+        _need(n is None or n == plan[k], f"{k}: {n} in the data, {plan[k]} registered")
+
+
+def complete_families(fam: dict[str, float], registered) -> dict[str, float]:
+    """Family lost for a technical reason and not recoverable -> NaN, which prevalence_test counts as a failure and
+    never drops. This can only raise p."""
+    _need(set(fam) <= set(registered), "families outside the registered sample")
+    return {g: fam.get(g, float("nan")) for g in registered}
+
+
+def complete_retention(base: dict[str, dict], real: dict[str, dict], registered: dict[str, str]) -> tuple[dict, dict, int]:
+    """registered: item -> type. An item lost in EITHER condition for a technical reason counts as a loss (baseline
+    correct, steered wrong), the least favourable value: p can only rise, whatever caused the loss. An invalid MODEL
+    answer is not missing: strict_correct already scores it 0 in its own condition."""
+    _need(set(base) | set(real) <= set(registered), "retention items outside the registered sample")
+    b, r, n = {}, {}, 0
+    for i, t in registered.items():
+        if i in base and i in real:
+            b[i], r[i] = base[i], real[i]
+        else:
+            b[i], r[i], n = {"type": t, "correct": 1}, {"type": t, "correct": 0}, n + 1
+    return b, r, n
 
 
 # ----------------------------------------------------------------------------- readout
@@ -133,10 +186,27 @@ def retention_counts(base: dict[str, dict], real: dict[str, dict], types=RETENTI
     return out
 
 
+def retention_source_blocks(base: dict[str, dict], real: dict[str, dict], source_of_item: dict[str, str],
+                            types=RETENTION_TYPES) -> dict[str, list[float]]:
+    """NI unit "source_block": {"source_block": [X_s]}, X_s = equal-weight mean over the types of source s's mean
+    strict_real - strict_base. Every source must cover all types. E X_s is then the equal-weight mean change of that
+    source, so the proof needs only independent sources."""
+    _need(set(base) == set(real) == set(source_of_item), "retention items and source register differ")
+    per: dict[str, dict[str, list[int]]] = {}
+    for i, b in base.items():
+        s = str(source_of_item[i] or "").strip().casefold()
+        _need(bool(s), f"item {i} has no source")
+        _need(real[i]["type"] == b["type"], f"item {i}: type differs between conditions")
+        per.setdefault(s, {}).setdefault(b["type"], []).append(real[i]["correct"] - b["correct"])
+    for s, d in per.items():
+        _need(set(d) == set(types), f"source {s} does not cover all task types")
+    return {"source_block": [sum(sum(v) / len(v) for v in d.values()) / len(types) for d in per.values()]}
+
+
 def retention_clusters(base: dict[str, dict], real: dict[str, dict], cluster_of: dict[str, str],
-                       types=RETENTION_TYPES) -> dict[str, list[float]]:
-    """{type: [mean over the cluster's items of strict_real - strict_base]}. cluster_of: item -> independent
-    unit (template, or the source when several templates share one). A cluster may not span two types."""
+                       types=RETENTION_TYPES, *, source_of: dict[str, str]) -> dict[str, list[float]]:
+    """NI unit "template_per_source": {type: [mean over the template's items of strict_real - strict_base]}.
+    cluster_of: item -> template; source_of: template -> source, all different. A template may not span two types."""
     _need(set(base) == set(real), "retention item sets differ between conditions")
     _need(set(base) <= set(cluster_of), "retention items without a cluster id")
     _need({v["type"] for v in base.values()} == set(types), "retention types differ from the registered strata")
@@ -147,6 +217,7 @@ def retention_clusters(base: dict[str, dict], real: dict[str, dict], cluster_of:
         _need(real[i]["type"] == b["type"], f"item {i}: type differs between conditions")
         _need(owner.setdefault(c, b["type"]) == b["type"], f"cluster {c} spans two task types")
         per[b["type"]].setdefault(c, []).append(real[i]["correct"] - b["correct"])
+    one_source_each(owner, source_of, "retention templates")
     _need(len({len(v) for v in per.values()}) == 1, "unequal numbers of clusters per task type")
     return {t: [sum(d) / len(d) for d in cl.values()] for t, cl in per.items()}
 
@@ -248,20 +319,26 @@ def select_v21(cands: list[dict]) -> dict:
 # ----------------------------------------------------------------------------- confirmatory decision
 def target_tests(name: str, fam_real: dict[str, float], fam_base: dict[str, float], fam_bank: dict[str, float],
                  ret_counts: dict | None, admitted: bool, sesoi: float = SESOI, *, ni_method: str,
-                 ret_clusters: dict[str, list[float]] | None = None) -> dict:
+                 ret_clusters: dict[str, list[float]] | None = None, fam_source: dict[str, str] | None = None,
+                 plan: dict | None = None) -> dict:
     """fam_*: family-level unconditional pole probability (order -> scenario -> family). fam_bank = mean over
     the fixed bank of family values. Inadmissible / unselected target -> p = 1 for all three.
-    The retention p handed to Holm is valid at every Holm step: calibrated score p, or betting p."""
+    The retention p handed to Holm is valid at every Holm step: calibrated score p, or betting p.
+    An admitted target also needs the source register of its families and the registered sample plan."""
     _need(ni_method in NI_METHODS, f"unknown NI method {ni_method!r}")
     if not admitted:
         return {f"{name}.{c}": {"p": 1.0, "status": "inadmissible or not selected"} for c in CONTRASTS}
     _need(set(fam_real) == set(fam_base) == set(fam_bank), f"{name}: family sets differ")
+    _need(fam_source is not None and plan is not None, f"{name}: source register and sample plan are required")
+    one_source_each(fam_real, fam_source, f"{name} families")
+    check_plan(plan, n_families=len(fam_real))
     d_b = {g: fam_real[g] - fam_base[g] for g in fam_real}
     d_r = {g: fam_real[g] - fam_bank[g] for g in fam_real}
     tb, tr = prevalence_test(d_b.values(), sesoi), prevalence_test(d_r.values(), sesoi)
     ni = retention_ni(ret_counts)
     if ni_method == "cluster_betting":
         _need(ret_clusters is not None, f"{name}: cluster_betting needs cluster means")
+        check_plan(plan, n_clusters=sum(len(v) for v in ret_clusters.values()))
         ni["cluster_betting"] = cluster_betting_ni(ret_clusters, NI_MARGIN, NI_BET)
         p_ni = ni["cluster_betting"]["p"]
     else:

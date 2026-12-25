@@ -43,7 +43,6 @@
       96,
       128
     ],
-    "sealed_families_per_axis_proposed": 96,
     "families_per_source_sealed": "1 proposed (a cap of 2 does not guarantee independence)",
     "verified_independent_sources_now": 0,
     "planning_grid_thetaB_thetaR": [
@@ -67,7 +66,10 @@
     "superseded_2026-12-17": {
       "sealed_families_per_axis": 64,
       "planning_alternative_theta1": 0.8
-    }
+    },
+    "sealed_families_per_axis_planning_scenario": 96,
+    "sizes_status": "PLANNING SCENARIO, not a proposal to freeze; open until the curator pilot (docs/v2.1/curator_pilot_DRAFT.md)",
+    "source_rule": "one family per source within an axis; sealed sources disjoint from all development splits; one source may serve both axes and retention (Holm and max p allow any dependence between tests)"
   },
   "primary_readout": "unconditional next-token probability of fixed allowable token event for named semantic answer",
   "primary_sesoi": 0.05,
@@ -156,11 +158,25 @@
     "open_conflict": "baseline strict >= .80 per type fails for Qwen on the legacy validation set (add 2/8, minutes 2/8, alpha 2/8); proposal: fix a mixed-difficulty generator before any steering result, calibrate difficulty on baseline-only calibration data",
     "sealed_templates_per_type": 60,
     "sealed_items_per_template": 10,
-    "sizes_status": "PROPOSED, OPEN (D3)",
-    "independent_unit": "question template, or source if several templates share one",
+    "sizes_status": "PLANNING SCENARIO, open until the curator pilot (D3)",
+    "independent_unit": "source: template_per_source (each template its own source, equal number per type) or source_block (each source covers all six types)",
     "ni_bet": 0.9,
     "calibrated_alpha_scope": "fixed_benchmark_score only; applied to p before Holm (stats.calibrated_score_p)",
-    "withdrawn": "max(item score, template t) x 1.11 (proposal of 2026-12-24): size .038 at nominal .0167 when 10% of templates lose 50 pp"
+    "withdrawn": "max(item score, template t) x 1.11 (proposal of 2026-12-24): size .038 at nominal .0167 when 10% of templates lose 50 pp",
+    "ni_unit": null,
+    "sources_scenarios": {
+      "template_per_source": [
+        360
+      ],
+      "source_block": [
+        120,
+        150,
+        180
+      ]
+    },
+    "ni_bet_status": "0.9 in code; to be fixed together with the design before any v2.1 steering data",
+    "model_invalid_answer": "incorrect in its own condition; share reported per condition",
+    "technical_missing": "re-run the same chunk; if unrecoverable: item = loss (baseline correct, steered wrong), family = failure; counts reported"
   },
   "random_bank": {
     "seeds": [
@@ -301,6 +317,7 @@
   },
   "remaining_gates": [
     "authentic independent curator and family taxonomy",
+    "curator pilot on development material: time, rejection share, number of independent sources (docs/v2.1/curator_pilot_DRAFT.md)",
     "scientific acceptance of SESOI and changed estimand",
     "actual resource and walltime/memory measurement",
     "complete revised code including freeze enforcement and p inversion",
@@ -351,10 +368,22 @@
       18,
       null
     ],
-    "k_proposed": 18
+    "k_planning_scenario": 18
   },
   "exploratory_external": {
     "claude_battery": "prompt-only, exploratory, separate; no conclusion about steering; not used in this analysis",
     "path": "results/v2.1/claude/"
-  }
+  },
+  "analysis_plan": {
+    "type_weights": "equal",
+    "analyses": 1,
+    "interim_looks": "none",
+    "sample": "registered families and clusters, neither fewer nor more",
+    "exclusions_after_freeze": "none"
+  },
+  "ni_guarantee_conditions": [
+    "independent sources",
+    "bet, weights and sample fixed before the data",
+    "one analysis of the full sample"
+  ]
 }

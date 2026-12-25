@@ -52,7 +52,7 @@ FROZEN_REQUIRED = {
     "schema": str, "execution_id": str, "hypothesis_ids": list, "targets": dict, "authors": list,
     "approvals": list, "hashes": dict, "models": dict, "intervention": dict, "format": dict,
     "bank_seeds": list, "sesoi": float, "ni_margin": float, "multiplicity_scheme": str, "ni_method": str,
-    "ni_bet": float,
+    "ni_bet": float, "ni_unit": str, "sample_plan": dict,
 }
 HASH_KEYS = ("preregistration", "protocol", "dev_split", "sealed_test", "tracked_source")
 
@@ -123,6 +123,12 @@ def check_schema(fz: dict) -> None:
         refuse("multiplicity_scheme / ni_method must name one registered option (open decision, no default)")
     if (fz["sesoi"], fz["ni_margin"], fz["ni_bet"]) != (C21.SESOI, C21.NI_MARGIN, C21.NI_BET):
         refuse("sesoi / ni_margin / ni_bet differ from the values in the code")
+    if fz["ni_unit"] not in C21.NI_UNITS:
+        refuse("ni_unit must name one registered option (open decision, no default)")
+    try:
+        C21.check_plan(fz["sample_plan"])
+    except C21.IncompleteData as e:
+        refuse(str(e))
     if not re.fullmatch(r"[0-9a-f]{32}", fz["execution_id"]):
         refuse("execution_id must be a 32-hex one-use id")
     for k in HASH_KEYS:
