@@ -1,0 +1,5 @@
+quantity,value
+"P(no bad template), one type, 30 templates",0.0423912
+"P(no bad template), 6 types x 30 = 180 templates",5.80299e-09
+"min templates per type for any valid test, flawless data, a/3",14
+"min templates per type for any valid test, flawless data, a/9",17

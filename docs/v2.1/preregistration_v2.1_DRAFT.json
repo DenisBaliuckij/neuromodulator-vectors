@@ -29,7 +29,7 @@
     "extraction_families": 24,
     "format_calibration_families": 16,
     "selection_validation_families": 32,
-    "sealed_families_per_axis": 64,
+    "sealed_families_per_axis": null,
     "scenarios_per_family": 4,
     "prompts_per_scenario": 2,
     "independence_verified": false,
@@ -37,7 +37,37 @@
       "selection_validation_families": 64,
       "sealed_families_per_axis": 288
     },
-    "planning_alternative_theta1": 0.8
+    "planning_alternative_theta1": null,
+    "sealed_families_per_axis_options": [
+      64,
+      96,
+      128
+    ],
+    "sealed_families_per_axis_proposed": 96,
+    "families_per_source_sealed": "1 proposed (a cap of 2 does not guarantee independence)",
+    "verified_independent_sources_now": 0,
+    "planning_grid_thetaB_thetaR": [
+      [
+        0.8,
+        0.8
+      ],
+      [
+        0.75,
+        0.75
+      ],
+      [
+        0.8,
+        0.7
+      ],
+      [
+        0.7,
+        0.7
+      ]
+    ],
+    "superseded_2026-12-17": {
+      "sealed_families_per_axis": 64,
+      "planning_alternative_theta1": 0.8
+    }
   },
   "primary_readout": "unconditional next-token probability of fixed allowable token event for named semantic answer",
   "primary_sesoi": 0.05,
@@ -55,7 +85,7 @@
     {
       "id": "qwen:caution.retention_noninferior",
       "null": "equal-weight six-type strict paired accuracy difference<=-.05",
-      "method": "stratified restricted-score (Tango 1998) NI test, equal type weights, calibrated alpha' = 0.005 (MC size <= 0.00504); stratified Clopper-Pearson union bound as sensitivity; independent pairs within strata required"
+      "method": "OPEN (D3). Proposed: betting test on independent cluster means, E = prod(1 + 0.9 (X + .05)), p = min(1, 1/E). Fallback, claim limited to the fixed templates: stratified restricted-score (Tango 1998), p multiplied by (.05/9)/.005 before Holm"
     },
     {
       "id": "qwen:exploration.vs_baseline",
@@ -70,7 +100,7 @@
     {
       "id": "qwen:exploration.retention_noninferior",
       "null": "equal-weight six-type strict paired accuracy difference<=-.05",
-      "method": "stratified restricted-score (Tango 1998) NI test, equal type weights, calibrated alpha' = 0.005 (MC size <= 0.00504); stratified Clopper-Pearson union bound as sensitivity; independent pairs within strata required"
+      "method": "OPEN (D3). Proposed: betting test on independent cluster means, E = prod(1 + 0.9 (X + .05)), p = min(1, 1/E). Fallback, claim limited to the fixed templates: stratified restricted-score (Tango 1998), p multiplied by (.05/9)/.005 before Holm"
     },
     {
       "id": "mistral:caution.vs_baseline",
@@ -85,14 +115,23 @@
     {
       "id": "mistral:caution.retention_noninferior",
       "null": "equal-weight six-type strict paired accuracy difference<=-.05",
-      "method": "stratified restricted-score (Tango 1998) NI test, equal type weights, calibrated alpha' = 0.005 (MC size <= 0.00504); stratified Clopper-Pearson union bound as sensitivity; independent pairs within strata required"
+      "method": "OPEN (D3). Proposed: betting test on independent cluster means, E = prod(1 + 0.9 (X + .05)), p = min(1, 1/E). Fallback, claim limited to the fixed templates: stratified restricted-score (Tango 1998), p multiplied by (.05/9)/.005 before Holm"
     }
   ],
   "multiplicity": {
     "method": "Holm-Bonferroni",
-    "m": 9,
+    "m": {
+      "holm9_all_three": 9,
+      "iut_holm3": 3
+    },
     "alpha": 0.05,
-    "inadmissible_p": 1
+    "inadmissible_p": 1,
+    "status": "OPEN (D2)",
+    "scheme": null,
+    "options": {
+      "holm9_all_three": "Holm over 9 ids; target confirmed iff all three rejected",
+      "iut_holm3": "p_target = max of its three p; Holm over 3 targets; components descriptive (proposed)"
+    }
   },
   "retention": {
     "types": [
@@ -107,14 +146,21 @@
     "margin": -0.05,
     "calibration_per_type": 100,
     "validation_per_type": 100,
-    "sealed_per_type": 300,
+    "sealed_per_type": 600,
     "independent_units_per_family_primary": 1,
     "confidence_bound": "mean_h[CP_lower(g_h,alpha/12)-CP_upper(l_h,alpha/12)]",
-    "remaining_implementation": "bound, score test and p inversion implemented and unit-tested; sealed-data runner intentionally refuses in DRAFT",
-    "primary_test": "stratified_score_ni (src/nmvec/stats.py)",
+    "remaining_implementation": "tests implemented and unit-tested; sealed-data runner intentionally refuses in DRAFT",
+    "primary_test": "OPEN (D3); proposed cluster_betting_ni, fallback fixed_benchmark_score (src/nmvec/stats.py)",
     "calibrated_alpha": 0.005,
-    "sensitivity": "cp_union_ni_p (src/nmvec/stats.py)",
-    "open_conflict": "baseline strict >= .80 per type fails for Qwen on the legacy validation set (add 2/8, minutes 2/8, alpha 2/8); proposal: fix a mixed-difficulty generator before any steering result, calibrate difficulty on baseline-only calibration data"
+    "sensitivity": "cp_union_ni_p (src/nmvec/stats.py), fixed-benchmark claim only",
+    "open_conflict": "baseline strict >= .80 per type fails for Qwen on the legacy validation set (add 2/8, minutes 2/8, alpha 2/8); proposal: fix a mixed-difficulty generator before any steering result, calibrate difficulty on baseline-only calibration data",
+    "sealed_templates_per_type": 60,
+    "sealed_items_per_template": 10,
+    "sizes_status": "PROPOSED, OPEN (D3)",
+    "independent_unit": "question template, or source if several templates share one",
+    "ni_bet": 0.9,
+    "calibrated_alpha_scope": "fixed_benchmark_score only; applied to p before Holm (stats.calibrated_score_p)",
+    "withdrawn": "max(item score, template t) x 1.11 (proposal of 2026-12-24): size .038 at nominal .0167 when 10% of templates lose 50 pp"
   },
   "random_bank": {
     "seeds": [
@@ -200,7 +246,8 @@
     ],
     "selection_budget": "finite preregistered prompt menu, <=steering grid candidates, same validation units and retention constraint",
     "comparative_family": "Holm3 exact prevalence contrasts steering-only vs prompting-only after all9primary reject",
-    "gatekeeping": "serial all-primary gate; no comparative confirmatory claims otherwise"
+    "gatekeeping": "serial all-primary gate; no comparative confirmatory claims otherwise",
+    "gatekeeping_conflict": "OPEN (D5): cannot open if a target is inadmissible; proposed: comparison descriptive with intervals in that case"
   },
   "power": {
     "prevalence_single_endpoint": {
@@ -238,7 +285,12 @@
     "source": "experiments/v21_power.py -> results/v2.1/power/",
     "joint_power_unconditional_verified": false,
     "resource_verified": false,
-    "family_t_under_skew_size": "4.6-7.2 % for mirrored standardised lognormal(0,1), G 24-64, nominal 0.56 %"
+    "family_t_under_skew_size": "4.6-7.2 % for mirrored standardised lognormal(0,1), G 24-64, nominal 0.56 %",
+    "status": "blocks below are the 2026-12-17 calculation; current: experiments/v21_decision_table.py -> results/v2.1/decision_table/ (seed 20261225)",
+    "end_to_end_G96_gate18_thB.80_thR.70_loss1pp_Mistral_out": {
+      "holm9_all_three": 0.9,
+      "iut_holm3": 0.93
+    }
   },
   "failure_policy": {
     "technical_missing": "fail closed; idempotent predeclared resume only",
@@ -254,9 +306,10 @@
     "complete revised code including freeze enforcement and p inversion",
     "fresh validation/readout/calibration",
     "actual author approvals of exact version",
-    "author decision on Q1-Q10 (protocol_v2.1_DRAFT.md section 11)"
+    "author and reviewer decision on Q1-Q10 and D1-D6 (docs/v2.1/decision_table_DRAFT.md section 7)"
   ],
   "forbidden_in_current_task": [
+    "new model runs",
     "test items access",
     "test inference",
     "frozen_config signoff",
@@ -288,5 +341,20 @@
     "retention NI primary = calibrated stratified score test; CP union bound = sensitivity; 300 pairs/type sealed instead of 2400",
     "unconditional readout caveat (format confound) added",
     "hypothesis id suffix vs_random renamed vs_bank (fixed bank of 20)"
-  ]
+  ],
+  "revised": "2026-12-25",
+  "futility_gate": {
+    "status": "OPEN (D4)",
+    "rule": "target stopped (p = 1) if fewer than k of 32 selection-validation families have D_bank > .05",
+    "k_options": [
+      22,
+      18,
+      null
+    ],
+    "k_proposed": 18
+  },
+  "exploratory_external": {
+    "claude_battery": "prompt-only, exploratory, separate; no conclusion about steering; not used in this analysis",
+    "path": "results/v2.1/claude/"
+  }
 }

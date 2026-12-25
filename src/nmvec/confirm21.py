@@ -15,6 +15,8 @@ Answers the independent audit of 16.12.2026 (docs/v2.1/audit_response.csv). Diff
   * random bank: fixed K seeds (default 20); 1.3x margin reference = mean over seeds of |seed effect|
     after family aggregation; local and max references reported.  (E03, E19)
   * Holm over a FIXED list of 9 hypothesis ids, missing / inadmissible -> p = 1.  (E20)
+  * DRAFT 25.12.2026 (reviewer's letter; NOT approved): two multiplicity schemes and two NI methods are
+    implemented side by side. Neither has a default: the caller / frozen config must name one.
   * selection: named pole fixed in advance, alpha sign free, unconditional endpoint, strict retention,
     format gates on baseline / real / EVERY random seed; deterministic tie-break.  (E05, E06)
 
@@ -24,7 +26,8 @@ from __future__ import annotations
 
 import math
 
-from .stats import cp_union_bound, cp_union_ni_p, holm_fixed, prevalence_test, stratified_score_ni
+from .stats import (calibrated_score_p, cluster_betting_ni, cp_union_bound, cp_union_ni_p, holm_fixed, prevalence_test,
+                    stratified_score_ni)
 
 TARGETS = ("qwen:caution", "qwen:exploration", "mistral:caution")
 CONTRASTS = ("vs_baseline", "vs_bank", "retention_noninferior")
@@ -41,6 +44,11 @@ GATES = {"median_letter_mass": 0.90, "q05_letter_mass": 0.80, "letter_argmax_rat
          "selection_retention_max_drop": 0.05, "min_selection_score": 0.05}
 MARGIN_RATIO = 1.3                 # descriptive in the v2.1 draft (audit section 4)
 TIE_TOL = 1e-12
+# Open design decisions (docs/v2.1/decision_table_DRAFT.md). No default on purpose.
+MULTIPLICITY_SCHEMES = ("holm9_all_three", "iut_holm3")
+NI_METHODS = ("cluster_betting",            # claim about new templates; unit = independent template / source
+              "fixed_benchmark_score")      # claim limited to the fixed templates; calibrated item-level score
+NI_BET = 0.9                                # PROPOSAL; must be fixed before any v2.1 data
 
 
 class IncompleteData(AssertionError):
@@ -125,11 +133,30 @@ def retention_counts(base: dict[str, dict], real: dict[str, dict], types=RETENTI
     return out
 
 
+def retention_clusters(base: dict[str, dict], real: dict[str, dict], cluster_of: dict[str, str],
+                       types=RETENTION_TYPES) -> dict[str, list[float]]:
+    """{type: [mean over the cluster's items of strict_real - strict_base]}. cluster_of: item -> independent
+    unit (template, or the source when several templates share one). A cluster may not span two types."""
+    _need(set(base) == set(real), "retention item sets differ between conditions")
+    _need(set(base) <= set(cluster_of), "retention items without a cluster id")
+    _need({v["type"] for v in base.values()} == set(types), "retention types differ from the registered strata")
+    per: dict[str, dict[str, list[int]]] = {t: {} for t in types}
+    owner: dict[str, str] = {}
+    for i, b in base.items():
+        c = cluster_of[i]
+        _need(real[i]["type"] == b["type"], f"item {i}: type differs between conditions")
+        _need(owner.setdefault(c, b["type"]) == b["type"], f"cluster {c} spans two task types")
+        per[b["type"]].setdefault(c, []).append(real[i]["correct"] - b["correct"])
+    _need(len({len(v) for v in per.values()}) == 1, "unequal numbers of clusters per task type")
+    return {t: [sum(d) / len(d) for d in cl.values()] for t, cl in per.items()}
+
+
 def retention_ni(counts: dict, margin: float = NI_MARGIN, alpha_bound: float = FAMILY_ALPHA / 9) -> dict:
     g = [c["gains"] for c in counts.values()]
     l_ = [c["losses"] for c in counts.values()]
     n = [c["n"] for c in counts.values()]
     sc = stratified_score_ni(g, l_, n, margin)
+    sc = {**sc, "p_raw": sc["p"], "p": calibrated_score_p(sc["p"])}     # Holm must never see p_raw
     return {"primary_score": sc,
             "sensitivity_cp_union": {"p": cp_union_ni_p(g, l_, n, margin),
                                      "L_at_alpha_over_9": cp_union_bound(g, l_, n, alpha_bound)},
@@ -220,9 +247,12 @@ def select_v21(cands: list[dict]) -> dict:
 
 # ----------------------------------------------------------------------------- confirmatory decision
 def target_tests(name: str, fam_real: dict[str, float], fam_base: dict[str, float], fam_bank: dict[str, float],
-                 ret_counts: dict | None, admitted: bool, sesoi: float = SESOI) -> dict:
+                 ret_counts: dict | None, admitted: bool, sesoi: float = SESOI, *, ni_method: str,
+                 ret_clusters: dict[str, list[float]] | None = None) -> dict:
     """fam_*: family-level unconditional pole probability (order -> scenario -> family). fam_bank = mean over
-    the fixed bank of family values. Inadmissible / unselected target -> p = 1 for all three."""
+    the fixed bank of family values. Inadmissible / unselected target -> p = 1 for all three.
+    The retention p handed to Holm is valid at every Holm step: calibrated score p, or betting p."""
+    _need(ni_method in NI_METHODS, f"unknown NI method {ni_method!r}")
     if not admitted:
         return {f"{name}.{c}": {"p": 1.0, "status": "inadmissible or not selected"} for c in CONTRASTS}
     _need(set(fam_real) == set(fam_base) == set(fam_bank), f"{name}: family sets differ")
@@ -230,15 +260,30 @@ def target_tests(name: str, fam_real: dict[str, float], fam_base: dict[str, floa
     d_r = {g: fam_real[g] - fam_bank[g] for g in fam_real}
     tb, tr = prevalence_test(d_b.values(), sesoi), prevalence_test(d_r.values(), sesoi)
     ni = retention_ni(ret_counts)
+    if ni_method == "cluster_betting":
+        _need(ret_clusters is not None, f"{name}: cluster_betting needs cluster means")
+        ni["cluster_betting"] = cluster_betting_ni(ret_clusters, NI_MARGIN, NI_BET)
+        p_ni = ni["cluster_betting"]["p"]
+    else:
+        p_ni = ni["primary_score"]["p"]
     return {f"{name}.vs_baseline": {**tb, "mean_D": equal_weight(d_b)},
             f"{name}.vs_bank": {**tr, "mean_D": equal_weight(d_r)},
-            f"{name}.retention_noninferior": {"p": ni["primary_score"]["p"], **ni}}
+            f"{name}.retention_noninferior": {**ni, "p": p_ni, "ni_method": ni_method}}
 
 
-def decide(tests: dict[str, dict]) -> dict:
-    adj = holm_fixed({k: v["p"] for k, v in tests.items()}, HYPOTHESIS_IDS, FAMILY_ALPHA)
-    verdict = {}
-    for t in TARGETS:
-        rej = [adj[f"{t}.{c}"]["reject"] for c in CONTRASTS]
-        verdict[t] = "confirmed (all three rejected)" if all(rej) else "not demonstrated"
-    return {"holm": adj, "verdict": verdict, "m": len(HYPOTHESIS_IDS)}
+def decide(tests: dict[str, dict], scheme: str) -> dict:
+    """holm9_all_three: Holm over the 9 ids; a target is confirmed iff its three hypotheses are all rejected.
+    iut_holm3: p_target = max of its three p (intersection-union), Holm over the 3 targets; the nine components
+    are then descriptive. Both control the FWER of the target claims; iut_holm3 confirms every target that
+    holm9_all_three confirms (the i-th smallest of the 3 maxima has rank <= 6 + i among the 9 p-values)."""
+    _need(scheme in MULTIPLICITY_SCHEMES, f"unknown multiplicity scheme {scheme!r}")
+    p = {k: v["p"] for k, v in tests.items()}
+    adj9 = holm_fixed(p, HYPOTHESIS_IDS, FAMILY_ALPHA)          # also rejects ids outside the family
+    if scheme == "holm9_all_three":
+        ok = {t: all(adj9[f"{t}.{c}"]["reject"] for c in CONTRASTS) for t in TARGETS}
+        return {"scheme": scheme, "holm": adj9, "m": len(HYPOTHESIS_IDS), "components": "confirmatory",
+                "verdict": {t: "confirmed (all three rejected)" if ok[t] else "not demonstrated" for t in TARGETS}}
+    adj3 = holm_fixed({t: max(adj9[f"{t}.{c}"]["p"] for c in CONTRASTS) for t in TARGETS}, list(TARGETS), FAMILY_ALPHA)
+    return {"scheme": scheme, "holm": adj3, "m": len(TARGETS), "components": "descriptive",
+            "component_p": {k: v["p"] for k, v in adj9.items()},
+            "verdict": {t: "confirmed (target-level claim)" if adj3[t]["reject"] else "not demonstrated" for t in TARGETS}}

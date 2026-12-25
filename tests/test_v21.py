@@ -120,9 +120,10 @@ def test_unconditional_other_letter_uses_letter_mass():
 def test_decide_inadmissible_target_keeps_m9():
     tests = {}
     for t in C21.TARGETS:
-        tests.update(C21.target_tests(t, {}, {}, {}, None, admitted=False))
-    d = C21.decide(tests)
-    assert d["m"] == 9 and all(v == "not demonstrated" for v in d["verdict"].values())
+        tests.update(C21.target_tests(t, {}, {}, {}, None, admitted=False, ni_method="cluster_betting"))
+    for scheme, m in (("holm9_all_three", 9), ("iut_holm3", 3)):
+        d = C21.decide(tests, scheme)
+        assert d["m"] == m and all(v == "not demonstrated" for v in d["verdict"].values())
 
 
 # ----------------------------------------------------------------------------- readout / hooks / log
@@ -219,7 +220,8 @@ def test_freeze_gate_refusals(monkeypatch, tmp_path):
           "targets": {}, "authors": ["A", "B"], "approvals": [{"name": "A", "role": "r", "date": "d",
                                                                "receipt_sha256": "3f9a17c2" * 8}],
           "hashes": {k: "2" * 64 for k in R.HASH_KEYS}, "models": {}, "intervention": {}, "format": {},
-          "bank_seeds": list(C21.BANK_SEEDS), "sesoi": 0.05, "ni_margin": 0.05}
+          "bank_seeds": list(C21.BANK_SEEDS), "sesoi": 0.05, "ni_margin": 0.05,
+          "multiplicity_scheme": "iut_holm3", "ni_method": "cluster_betting", "ni_bet": 0.9}
     with pytest.raises(SystemExit, match="no approval from"):
         R.check_schema(fz)                                      # author B has not approved
     monkeypatch.setenv("NMVEC_TARGETS", "qwen:caution")
@@ -276,6 +278,7 @@ def test_freeze_gate_env_and_receipts(monkeypatch):
           "targets": {}, "authors": ["A"], "approvals": [{"name": "A", "role": "r", "date": "d",
                                                          "receipt_sha256": "0" * 64}],
           "hashes": {k: "2" * 64 for k in R.HASH_KEYS}, "models": {}, "intervention": {}, "format": {},
-          "bank_seeds": list(C21.BANK_SEEDS), "sesoi": 0.05, "ni_margin": 0.05}
+          "bank_seeds": list(C21.BANK_SEEDS), "sesoi": 0.05, "ni_margin": 0.05,
+          "multiplicity_scheme": "iut_holm3", "ni_method": "cluster_betting", "ni_bet": 0.9}
     with pytest.raises(SystemExit, match="receipt"):
         R.check_schema(fz)

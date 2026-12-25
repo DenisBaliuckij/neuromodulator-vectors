@@ -258,6 +258,40 @@ def stratified_score_ni(gains, losses, ns, margin: float = 0.05) -> dict:
     return {"estimate": mu, "z": z, "p": _norm_sf(z), "margin": -margin, "strata": H}
 
 
+# The normal-approximation score p is slightly liberal: its largest simulated size at nominal .05/9 is .00562, and
+# .005 is the level at which it stays below .05/9 (v21_power.py D). Holm compares p with .05/m, .05/(m-1), ..., so
+# the calibration has to be carried by the p-value itself, not by one threshold.
+SCORE_NI_CALIBRATION = (0.05 / 9) / 0.005
+
+
+def calibrated_score_p(p: float) -> float:
+    """score-test p on the scale that Holm may use: raw p <= .005 <=> calibrated p <= .05/9."""
+    return min(1.0, p * SCORE_NI_CALIBRATION)
+
+
+def cluster_betting_ni(clusters_by_type: dict[str, list[float]], margin: float = 0.05, bet: float = 0.9) -> dict:
+    """NI test on independent cluster means, valid in finite samples for ANY distribution of the means.
+
+    X_hj in [-1, 1] = mean over the items of cluster j (question template, or source if templates share one) of
+    strict_real - strict_base; mu_h = E X_hj for task type h. H0: mean_h mu_h <= -margin.
+      E = prod_hj (1 + bet * (X_hj + margin)),  0 < bet < 1 / (1 - margin) fixed in advance,  p = min(1, 1 / E).
+    Under H0, with J independent clusters in each of H types, E[E] = prod_h (1 + bet (mu_h + margin))^J
+    <= (1 + bet * (mean_h mu_h + margin))^(HJ) <= 1 (AM-GM), so P(p <= a) <= a for every a (Markov). Rare, skewed
+    and type-specific losses are covered; dependence of items inside a cluster is arbitrary. NOT covered:
+    dependence BETWEEN clusters. Equal cluster numbers per type are required by the proof -> fail closed."""
+    if not 0.0 < bet < 1.0 / (1.0 - margin):
+        raise ValueError(f"bet must lie in (0, {1.0 / (1.0 - margin):.4f})")
+    sizes = {len(v) for v in clusters_by_type.values()}
+    if len(sizes) != 1 or 0 in sizes:
+        raise ValueError(f"equal, non-zero cluster numbers per type required, got {sorted(sizes)}")
+    x = [float(v) for vs in clusters_by_type.values() for v in vs]
+    if any(not (-1.0 - 1e-12 <= v <= 1.0 + 1e-12) for v in x):          # NaN fails too
+        raise ValueError("cluster means must be finite and lie in [-1, 1]")
+    log_e = math.fsum(math.log1p(bet * (v + margin)) for v in x)
+    return {"estimate": sum(x) / len(x), "log_e": log_e, "p": min(1.0, math.exp(-log_e)), "margin": -margin,
+            "bet": bet, "types": len(clusters_by_type), "clusters_per_type": sizes.pop()}
+
+
 def holm_fixed(pvals: dict[str, float], ids: list[str], alpha: float = 0.05) -> dict[str, dict]:
     """Holm over a FIXED list of hypothesis ids: a missing / inadmissible / NaN p is set to 1 (m never shrinks)."""
     full = {}

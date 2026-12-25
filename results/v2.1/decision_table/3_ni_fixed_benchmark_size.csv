@@ -1,0 +1,7 @@
+templates,items,fixed_scenario_true_loss_5pp,score_cal_a3,score_cal_a9,betting_a3,betting_a9
+30,10,"none bad, homogeneous",0.01497,0.00485,0.00048,5e-05
+30,10,10% fixed templates lose 50 pp,0.00539,0.00131,0,0
+30,10,20% fixed templates lose 25 pp,0.01058,0.00272,0,0
+60,10,"none bad, homogeneous",0.01456,0.00478,0.00187,0.00037
+60,10,10% fixed templates lose 50 pp,0.00542,0.00119,0,0
+60,10,20% fixed templates lose 25 pp,0.01012,0.00273,0,0

@@ -4,6 +4,9 @@
 (Claude) по существующим данным v2 validation и результатам `results/v2.1/`; без новых модельных прогонов,
 без test items. Ничего здесь не разрешает test run, подпись frozen_config или отправку рукописи.
 
+**25.12.2026:** ответы на Q3 (G = 64, gate 22/32), Q5 (score-тест, 8 шаблонов) и Q7 в части «два генератора» заменены
+таблицей решений `docs/v2.1/decision_table_DRAFT.md`. Текст ниже сохранён без изменений как история.
+
 Новое число, на которое опираются ответы Q2, Q3 и Q8, — `results/v2.1/questions/q2_random_direction_effects*.csv`
 (скрипт `experiments/v21_questions.py`): эффект случайных направлений той же нормы относительно baseline по всей
 сетке v2 validation (pole named, 5 seeds, все слои).

@@ -1,0 +1,10 @@
+G_sealed,families_per_axis_all_splits,families_two_axes,sources_two_axes_1_per_source,sources_two_axes_2_per_source,assumption,min_author,min_per_review_x2,share_rejected,hours_families_two_axes,hours_templates_T30,hours_templates_T50,hours_templates_T60
+64,136,272,272,136,low,20,5,0.1,151.111,25,41.6667,50
+64,136,272,272,136,mid,40,10,0.25,362.667,60,100,120
+64,136,272,272,136,high,60,15,0.4,680,112.5,187.5,225
+96,168,336,336,168,low,20,5,0.1,186.667,25,41.6667,50
+96,168,336,336,168,mid,40,10,0.25,448,60,100,120
+96,168,336,336,168,high,60,15,0.4,840,112.5,187.5,225
+128,200,400,400,200,low,20,5,0.1,222.222,25,41.6667,50
+128,200,400,400,200,mid,40,10,0.25,533.333,60,100,120
+128,200,400,400,200,high,60,15,0.4,1000,112.5,187.5,225

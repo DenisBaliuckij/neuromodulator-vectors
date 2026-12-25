@@ -51,7 +51,8 @@ TEST_ENV_DENIED = {"PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE"
 FROZEN_REQUIRED = {
     "schema": str, "execution_id": str, "hypothesis_ids": list, "targets": dict, "authors": list,
     "approvals": list, "hashes": dict, "models": dict, "intervention": dict, "format": dict,
-    "bank_seeds": list, "sesoi": float, "ni_margin": float,
+    "bank_seeds": list, "sesoi": float, "ni_margin": float, "multiplicity_scheme": str, "ni_method": str,
+    "ni_bet": float,
 }
 HASH_KEYS = ("preregistration", "protocol", "dev_split", "sealed_test", "tracked_source")
 
@@ -118,6 +119,10 @@ def check_schema(fz: dict) -> None:
             refuse(f"frozen config '{k}' must be {t.__name__}")
     if fz["hypothesis_ids"] != C21.HYPOTHESIS_IDS:
         refuse("hypothesis ids differ from the registered family of 9")
+    if fz["multiplicity_scheme"] not in C21.MULTIPLICITY_SCHEMES or fz["ni_method"] not in C21.NI_METHODS:
+        refuse("multiplicity_scheme / ni_method must name one registered option (open decision, no default)")
+    if (fz["sesoi"], fz["ni_margin"], fz["ni_bet"]) != (C21.SESOI, C21.NI_MARGIN, C21.NI_BET):
+        refuse("sesoi / ni_margin / ni_bet differ from the values in the code")
     if not re.fullmatch(r"[0-9a-f]{32}", fz["execution_id"]):
         refuse("execution_id must be a 32-hex one-use id")
     for k in HASH_KEYS:

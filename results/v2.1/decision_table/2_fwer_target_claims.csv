@@ -1,0 +1,22 @@
+case,G,ni_test,FWER_holm9,FWER_iut3,limit,mc_se_at_limit
+3 false (bank),64,-,0.048565,0.048565,0.05,0.00048734
+3 false (bank),96,-,0.046325,0.046325,0.05,0.00048734
+3 false (bank),128,-,0.039325,0.039325,0.05,0.00048734
+"3 false (retention, rare loss)",64,betting,0.00728,0.00728,0.05,0.000974679
+"3 false (retention, rare loss)",96,max_rule_24_12,0.11012,0.11012,0.05,0.000974679
+"3 false (retention, rare loss)",96,betting,0.00756,0.00756,0.05,0.000974679
+"3 false (retention, rare loss)",128,betting,0.00664,0.00664,0.05,0.000974679
+"1 false (bank), 2 true",64,-,0.03063,0.03063,0.05,0.00048734
+"1 false (bank), 2 true",96,-,0.040985,0.040985,0.05,0.00048734
+"1 false (bank), 2 true",128,-,0.04561,0.04561,0.05,0.00048734
+"1 false (retention, rare loss), 2 true",64,betting,0.00632,0.00632,0.05,0.000974679
+"1 false (retention, rare loss), 2 true",96,max_rule_24_12,0.07538,0.07538,0.05,0.000974679
+"1 false (retention, rare loss), 2 true",96,betting,0.0069,0.0069,0.05,0.000974679
+"1 false (retention, rare loss), 2 true",128,betting,0.00628,0.00628,0.05,0.000974679
+"caution false (bank), exploration false (retention), Mistral out",64,betting,0.00962,0.01808,0.05,0.000974679
+"caution false (bank), exploration false (retention), Mistral out",96,max_rule_24_12,0.0375,0.05358,0.05,0.000974679
+"caution false (bank), exploration false (retention), Mistral out",96,betting,0.01084,0.01838,0.05,0.000974679
+"caution false (bank), exploration false (retention), Mistral out",128,betting,0.00976,0.01636,0.05,0.000974679
+"caution false (bank), exploration true, Mistral out",64,-,0.00871,0.016575,0.05,0.00048734
+"caution false (bank), exploration true, Mistral out",96,-,0.00906,0.015545,0.05,0.00048734
+"caution false (bank), exploration true, Mistral out",128,-,0.008005,0.02067,0.05,0.00048734
