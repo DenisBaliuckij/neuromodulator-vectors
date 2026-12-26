@@ -1,0 +1,8 @@
+a,b,kind,status,evidence,url
+C01,C02,shared_generator,confirmed,README choices13k: формат и пространство задач CPC15/CPC18,https://github.com/jcpeterson/choices13k
+C01,C06,contains,confirmed,choices13k входит в Psych-101,https://arxiv.org/html/2410.20268v3
+C02,C06,contains,confirmed,CPC18 входит в Psych-101,https://arxiv.org/html/2410.20268v3
+C06,C07,shared_author,confirmed,Schulz — соавтор обеих работ,https://discovery-pp.ucl.ac.uk/id/eprint/10090576/1/manuscript.pdf
+C08,C09,derived,confirmed,"SVAMP создан вариациями примеров ASDiv-A (статья, §5.1)",https://arxiv.org/abs/2103.07191
+C08,C10,shared_items,confirmed,229 из 2305 задач совпали дословно с точностью до чисел (experiments/v21_lineage.py overlap),https://github.com/arkilpatel/SVAMP/tree/main/data/cv_mawps
+C10,C12,shared_author,confirmed,"Amini, Koncel-Kedziorski и Hajishirzi — соавторы MAWPS и MathQA",https://math-qa.github.io/
