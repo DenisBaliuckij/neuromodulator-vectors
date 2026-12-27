@@ -1,0 +1,41 @@
+retention,true_loss_pp,thB,thR,G,P_qwen_caution
+descriptive (two tests),any,0.8,0.8,64,0.99815
+"fixed templates 5x60, score",1.0,0.8,0.8,64,0.9574
+"fixed templates 5x60, score",2.0,0.8,0.8,64,0.78825
+"sources 60x10, betting",1.0,0.8,0.8,64,0.9842
+"sources 60x10, betting",2.0,0.8,0.8,64,0.82695
+descriptive (two tests),any,0.8,0.8,96,0.9996
+"fixed templates 5x60, score",1.0,0.8,0.8,96,0.95885
+"fixed templates 5x60, score",2.0,0.8,0.8,96,0.7896
+"sources 60x10, betting",1.0,0.8,0.8,96,0.98565
+"sources 60x10, betting",2.0,0.8,0.8,96,0.82815
+descriptive (two tests),any,0.75,0.75,64,0.9617
+"fixed templates 5x60, score",1.0,0.75,0.75,64,0.9215
+"fixed templates 5x60, score",2.0,0.75,0.75,64,0.7573
+"sources 60x10, betting",1.0,0.75,0.75,64,0.94815
+"sources 60x10, betting",2.0,0.75,0.75,64,0.7958
+descriptive (two tests),any,0.75,0.75,96,0.99215
+"fixed templates 5x60, score",1.0,0.75,0.75,96,0.95125
+"fixed templates 5x60, score",2.0,0.75,0.75,96,0.7835
+"sources 60x10, betting",1.0,0.75,0.75,96,0.97825
+"sources 60x10, betting",2.0,0.75,0.75,96,0.8217
+descriptive (two tests),any,0.8,0.7,64,0.85
+"fixed templates 5x60, score",1.0,0.8,0.7,64,0.8137
+"fixed templates 5x60, score",2.0,0.8,0.7,64,0.6669
+"sources 60x10, betting",1.0,0.8,0.7,64,0.8367
+"sources 60x10, betting",2.0,0.8,0.7,64,0.69895
+descriptive (two tests),any,0.8,0.7,96,0.93785
+"fixed templates 5x60, score",1.0,0.8,0.7,96,0.899
+"fixed templates 5x60, score",2.0,0.8,0.7,96,0.7387
+"sources 60x10, betting",1.0,0.8,0.7,96,0.92405
+"sources 60x10, betting",2.0,0.8,0.7,96,0.77475
+descriptive (two tests),any,0.7,0.7,64,0.7583
+"fixed templates 5x60, score",1.0,0.7,0.7,64,0.72405
+"fixed templates 5x60, score",2.0,0.7,0.7,64,0.5917
+"sources 60x10, betting",1.0,0.7,0.7,64,0.7465
+"sources 60x10, betting",2.0,0.7,0.7,64,0.62285
+descriptive (two tests),any,0.7,0.7,96,0.9162
+"fixed templates 5x60, score",1.0,0.7,0.7,96,0.87785
+"fixed templates 5x60, score",2.0,0.7,0.7,96,0.7214
+"sources 60x10, betting",1.0,0.7,0.7,96,0.9032
+"sources 60x10, betting",2.0,0.7,0.7,96,0.7569

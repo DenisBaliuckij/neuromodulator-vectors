@@ -1,0 +1,5 @@
+level,minimum_K,smallest_p,K_that_tolerates_one_better_random_direction
+"a/3, three targets",59,0.0166667,119
+"a/2, two targets",39,0.025,79
+"a, one target",19,0.05,39
+current bank,20,0.047619,
