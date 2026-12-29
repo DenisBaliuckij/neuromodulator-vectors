@@ -39,6 +39,12 @@ def test_bad_register_is_refused():
         L.groups_for("t", [c("a", known="")], [])
 
 
+def test_groups_for_refuses_a_duplicate_id():
+    """A dict built before the check would silently keep the last record: here the rejected one would hide the usable one."""
+    with pytest.raises(ValueError, match="duplicate candidate id"):
+        L.groups_for("t", [c("a"), c("a", verdict="rejected"), c("b")], [])
+
+
 def test_leak_is_found_through_an_unassigned_middle():
     ln = [k("a", "m"), k("m", "s")]
     assert L.leaks({"a": "dev", "s": "sealed", "z": "sealed"}, ln, "amsz") == [{"a", "m", "s"}]

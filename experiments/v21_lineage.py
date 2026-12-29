@@ -41,6 +41,9 @@ def clusters(ids, links) -> list[set[str]]:
 def groups_for(test: str, cands, links) -> dict:
     """Clusters are built over ALL candidates first (a link may run through one that serves another test). A cluster
     counts for the test only through a non-rejected member with known origin."""
+    ids = [c["id"] for c in cands]
+    if len(set(ids)) != len(ids):            # before the dict: it would keep only the last record of a repeated id
+        raise ValueError(f"duplicate candidate id: {sorted({i for i in ids if ids.count(i) > 1})}")
     by = {c["id"]: c for c in cands}
     bad = [c["id"] for c in cands if c["verdict"] not in VERDICTS or c["origin_known"] not in ("yes", "no")]
     if bad:
